@@ -447,6 +447,7 @@
           "slug": "vias",
           "title": "High-Speed Vias: Stubs, Resonance, and Backdrilling",
           "status": "live",
+          "viz": "viaTransition",
           "keywords": [
             "via stub",
             "backdrill",
@@ -454,9 +455,15 @@
             "resonance",
             "layer transition",
             "through via",
-            "blind via"
+            "blind via",
+            "buried via",
+            "ground via",
+            "stitching via",
+            "return via",
+            "via TDR",
+            "via impedance"
           ],
-          "reviewed": "2026-09-14",
+          "reviewed": "2026-11-29",
           "reviewer": "Geetansh Arora"
         }
       ]

@@ -667,7 +667,7 @@
        spatial plot: it is the one that looks like a scope, it is what the time
        scrubber drives, and it is the only view whose meaning survives being 356 px
        wide. The wide layout shows every panel, so this only decides the phone. */
-    const defaults = { labWaves: 'probe', labChannel: 'eye', labPdn: 'z', cdr: 'transfer', coupling: 'time', adcLab: 'spectrum', tdr: 'profile', ddr5: 'eye', ddr5Flyby: 'dimm', lpddr6: 'wide', lpddr6Packet: 'packet', crossSection: 'section', irPlane: 'map', returnPath: 'board', displayLink: 'ladder', cphyTrio: 'eye' };
+    const defaults = { labWaves: 'probe', labChannel: 'eye', labPdn: 'z', cdr: 'transfer', coupling: 'time', adcLab: 'spectrum', tdr: 'profile', ddr5: 'eye', ddr5Flyby: 'dimm', lpddr6: 'wide', lpddr6Packet: 'packet', crossSection: 'section', irPlane: 'map', returnPath: 'board', displayLink: 'ladder', cphyTrio: 'eye', viaTransition: 'tdr' };
 
     /* Controls that earn a place directly under the chart on a phone, by lab.
        A lab with no entry keeps its rails as they are. Every set here was chosen
@@ -724,7 +724,10 @@
       displayLink: ['dl-cable', 'dl-awg', 'dl-rt'],
       /* Under the eye, the three that close it: the rate, a late wire and the loss.
          Same provenance as displayLink. */
-      cphyTrio: ['cp-rate', 'cp-skew', 'cp-loss']
+      cphyTrio: ['cp-rate', 'cp-skew', 'cp-loss'],
+      /* Under the TDR: what kind of via it is, where the first ground via sits, and
+         how much a backdrill leaves (Claude proposed, Geetansh accepted, 28 Nov 2026). */
+      viaTransition: ['vt-type', 'vt-d1', 'vt-res']
     };
     const SCENARIOS_FIRST = ['displayLink', 'cphyTrio'];
     if (!(el.dataset.viz in defaults)) return;
@@ -758,7 +761,7 @@
       option.value = String(i);
       /* These name their own panels; the table above predates that and
          would call their 'time', 'spec' and 'sweep' something else. */
-      const own = ['coupling', 'adcLab', 'tdr', 'ddr5', 'ddr5Flyby', 'lpddr6', 'lpddr6Packet', 'crossSection', 'irPlane', 'returnPath', 'displayLink', 'cphyTrio'].includes(el.dataset.viz) && panel.dataset.labName;
+      const own = ['coupling', 'adcLab', 'tdr', 'ddr5', 'ddr5Flyby', 'lpddr6', 'lpddr6Packet', 'crossSection', 'irPlane', 'returnPath', 'displayLink', 'cphyTrio', 'viaTransition'].includes(el.dataset.viz) && panel.dataset.labName;
       option.textContent = own || titles[cv.dataset.cv] || (caption ? caption.textContent : cv.getAttribute('aria-label') || cv.dataset.cv).trim().split(/[—.]/)[0];
       select.appendChild(option);
       if (cv.dataset.cv === defaults[el.dataset.viz]) active = i;
@@ -794,7 +797,8 @@
       irPlane: [['drop', 'Plane drop'], ['neck', 'Worst neck']],
       returnPath: [['L', 'Loop L'], ['band', 'Within 2 mm']],
       displayLink: [['rate', 'Trains at'], ['margin', 'Margin']],
-      cphyTrio: [['ew', 'Eye width'], ['three', 'Three trios']] }[el.dataset.viz];
+      cphyTrio: [['ew', 'Eye width'], ['three', 'Three trios']],
+      viaTransition: [['swing', 'Swing'], ['notch', 'Notch']] }[el.dataset.viz];
     const outputs = fields.map(([key, title]) => {
       const source = el.querySelector('[data-out="' + key + '"]');
       const item = document.createElement('span');

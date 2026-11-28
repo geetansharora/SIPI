@@ -59,7 +59,7 @@ function loadSite() {
                  'js/viz/spectrum.js', 'js/viz/pdn-extras.js',
                  'js/viz/lab-waves.js', 'js/viz/lab-channel.js', 'js/viz/lab-pdn.js',
                  'js/viz/cdr.js', 'js/models/adc-model.js', 'js/models/plane-cavity-model.js', 'js/models/return-path-model.js', 'js/models/cross-section-model.js', 'js/models/ir-plane-model.js', 'js/models/termination-model.js', 'js/viz/termination.js', 'js/models/diffpair-model.js', 'js/viz/diffpair.js',
-                 'js/models/pcie-eq-model.js', 'js/viz/pcie-eq.js', 'js/models/flit-fec-model.js', 'js/viz/flit-fec.js', 'js/models/ssc-model.js', 'js/viz/ssc.js', 'js/models/ufs-burst-model.js', 'js/viz/ufs-burst.js', 'js/models/cphy-model.js', 'js/viz/cphy-trio.js', 'js/models/display-link-model.js', 'js/viz/display-link.js',
+                 'js/models/pcie-eq-model.js', 'js/viz/pcie-eq.js', 'js/models/flit-fec-model.js', 'js/viz/flit-fec.js', 'js/models/ssc-model.js', 'js/viz/ssc.js', 'js/models/ufs-burst-model.js', 'js/viz/ufs-burst.js', 'js/models/cphy-model.js', 'js/viz/cphy-trio.js', 'js/models/display-link-model.js', 'js/viz/display-link.js', 'js/models/via-model.js', 'js/viz/via-transition.js',
                  'js/viz/home-showcase.js', 'js/search.js'];
   for (const f of files) {
     // eslint-disable-next-line no-eval
@@ -6599,6 +6599,178 @@ suite('Display link — loss at each Nyquist, the training ladder and the payloa
     const by = (n) => DL.segmentDb(segs.filter((e) => e.name === n), 6e9, c);
     ok('prose guard: the TV link at 6 GHz is about 6 dB of cable, 3.3 and 4.4 of board', Math.round(by('cable')) === 6 && r1(by('source board')) === 3.3 && r1(by('sink board')) === 4.4);
   }
+});
+
+suite('Via transition — the plane pair, the field solve, the two-port and its readings', () => {
+  const V = MODELS.via;
+  if (!V) { ok('the via model loads', false); return; }
+  const MIL = V.MIL, EPS = 8.8541878128e-12 * V.DK, MU = 4e-7 * Math.PI;
+  const a = V.BARREL / 2 * MIL, ag = V.GROUND / 2 * MIL;
+
+  // INDEPENDENT: the Bessel functions against the Wronskian J1 Y0 - J0 Y1 = 2/(pi x), which none of them uses.
+  let wr = 0;
+  for (const x of [1e-4, 0.05, 0.3, 1, 2.4048, 2.999, 3.001, 5, 12, 40]) {
+    const b = V.bessel(x);
+    wr = Math.max(wr, Math.abs((b.j1 * b.y0 - b.j0 * b.y1) * Math.PI * x / 2 - 1));
+  }
+  ok('Bessel J0, Y0, J1, Y1 satisfy the Wronskian to 1e-6', wr < 1e-6, `worst ${wr.toExponential(2)}`);
+  nearAbs('J0 has its first zero at 2.404826', V.bessel(2.404825557695773).j0, 0, 1e-7);
+
+  // INDEPENDENT: a line current between two planes radiates R = omega mu h / 4 per unit height, and its
+  // reactance is omega (mu / 2 pi)(ln(2 / ka) - gamma) while ka << 1 (the small-argument Hankel function).
+  for (const f of [1e9, 5e9]) {
+    const z = V.pairPerHeight(f, []), w = 2 * Math.PI * f, k = w * Math.sqrt(V.DK) / 299792458;
+    nearRel(`no ground via, ${f / 1e9} GHz: the plane pair radiates omega mu h / 4`, z[0], w * MU / 4, 1e-3);
+    nearRel(`no ground via, ${f / 1e9} GHz: its inductance is the small-argument radial-wave value`, z[1] / w, MU / (2 * Math.PI) * (Math.log(2 / (k * a)) - 0.5772156649), 1e-3);
+  }
+
+  // INDEPENDENT: at low frequency the plane pair is a 2D magnetostatic problem. One ground via gives the
+  // two-wire loop (mu/2pi) ln(s^2/(a ag)); two either side, each carrying half, give (mu/2pi) ln(s^1.5/(a sqrt(2 ag))).
+  // The plane pair stays in parallel as a path that only vanishes logarithmically, so the error shrinks as f falls.
+  const s = 1e-3, L1 = MU / (2 * Math.PI) * Math.log(s * s / (a * ag)), L2 = MU / (2 * Math.PI) * Math.log(Math.pow(s, 1.5) / (a * Math.sqrt(2 * ag)));
+  const lf = (f, posts) => V.pairPerHeight(f, posts)[1] / (2 * Math.PI * f);
+  const e1 = [1e4, 1e2, 1].map((f) => Math.abs(lf(f, [{ x: s, y: 0 }]) / L1 - 1));
+  ok('one ground via tends to the two-wire loop inductance as f falls (within 5% at 1 Hz, error shrinking)',
+     e1[2] < 0.05 && e1[2] < e1[1] && e1[1] < e1[0], e1.map((e) => (100 * e).toFixed(2) + '%').join(', '));
+  const e2 = Math.abs(lf(1, [{ x: s, y: 0 }, { x: -s, y: 0 }]) / L2 - 1);
+  ok('two ground vias either side give the half-and-half return inductance at 1 Hz (within 1.5%)', e2 < 0.015, (100 * e2).toFixed(2) + '%');
+
+  // INDEPENDENT (monotonicity, with its precondition): while the ground via is in the near field (ks below about
+  // 0.5, here to 5 GHz at 2.5 mm), moving it closer never raises the loop inductance; it never raises the leak
+  // into the planes to 10 GHz. Above that the reflected radial wave can add, and the gate does not claim it.
+  for (const f of [1e9, 2e9, 5e9, 10e9]) {
+    let pl = Infinity, pr = Infinity, monoL = true, monoR = true;
+    const z0 = V.pairPerHeight(f, []);
+    for (const d of [2.5, 2, 1.5, 1.2, 1, 0.8, 0.6, 0.5]) {
+      const z = V.pairPerHeight(f, [{ x: d * 1e-3, y: 0 }]);
+      if (z[1] > pl + 1e-12) monoL = false;
+      if (z[0] > pr + 1e-12 || z[0] > z0[0]) monoR = false;
+      pl = z[1]; pr = z[0];
+    }
+    if (f <= 5e9) ok(`${f / 1e9} GHz: a nearer ground via never raises the loop inductance`, monoL);
+    ok(`${f / 1e9} GHz: a nearer ground via never raises the leak into the planes`, monoR);
+  }
+  { const f = 2e9, one = V.pairPerHeight(f, [{ x: 1e-3, y: 0 }]), two = V.pairPerHeight(f, [{ x: 1e-3, y: 0 }, { x: -1e-3, y: 0 }]);
+    ok('a second ground via lowers the loop inductance and the leak', two[1] < one[1] && two[0] < one[0]); }
+
+  // INDEPENDENT: the field solve. Charge leaving the barrel arrives on the planes; the grid does not decide the
+  // answer; a long barrel through thick copper is a coax, 2 pi eps / ln(b/a) per length; a big pad over a small
+  // antipad is two parallel plates plus a little fringing.
+  const p0 = Object.assign({}, V.defaults);
+  for (const c of [0, 1, 2, 5]) {
+    const r = V.cellCap(V.cellSpec(p0, c));
+    nearRel(`pair ${c}: charge on the barrel equals the charge on the planes`, r.total, r.up + r.down, 1e-3);
+  }
+  { const sp = V.cellSpec(p0, 2), c1 = V.cellCap(sp).total, c2 = V.cellCap(sp, 2).total;
+    nearRel('halving the grid moves the capacitance by under 2%', c1, c2, 0.02); }
+  { const cell = (tcu) => ({ h: 6, height: tcu + 13.2, antipad: 30, barrel: [0, tcu + 13.2], pad: null, bottomPlane: true, planes: [0, 2], tcu });
+    const per = (V.cellCap(cell(60)).total - V.cellCap(cell(30)).total) / (30 * MIL);
+    nearRel('through thick copper the barrel is a coax: 2 pi eps / ln(b/a) per length', per, 2 * Math.PI * EPS / Math.log(3), 0.04); }
+  { const h = 6, pp = { h, height: 2 * (1.2 + h), antipad: 12, rap: 6, rpad: 300, barrel: [0, 2 * (1.2 + h)], pad: [h + 0.6, h + 1.8], bottomPlane: true, planes: [0, 2] };
+    const want = 2 * EPS * Math.PI * ((300 * MIL) ** 2 - (6 * MIL) ** 2) / (h * MIL), got = V.cellCap(pp).total;
+    ok('a 600 mil pad between planes 6 mil away is two parallel plates, plus under 5% fringing', got >= want && got < 1.05 * want, `${(got / want).toFixed(4)} of eps A / h`); }
+  { const cs = [24, 30, 40, 50, 60, 70].map((ap) => V.caps(Object.assign({}, p0, { antipad: ap })).total);
+    ok('a larger antipad never raises the via capacitance', cs.every((c, i) => i === 0 || c < cs[i - 1]), cs.map((c) => (c * 1e15).toFixed(0)).join(' > ') + ' fF'); }
+
+  // INDEPENDENT (geometry): a ground via is never placed inside the antipad clearance or on top of the other.
+  { const q = { antipad: 60, n: 2, d1: 0.1, a1: 90, d2: 0.1, a2: 90 };
+    const ps = V.posts(q), minD = (60 / 2 + V.GROUND / 2) * MIL * 1e3;
+    ok('a ground via asked to sit inside the antipad is placed just clear of it', ps.every((x) => x.dMm > minD), ps.map((x) => x.dMm.toFixed(3)).join(', ') + ' mm');
+    const same = V.posts({ antipad: 40, n: 2, d1: 1, a1: 45, d2: 1, a2: 45 });
+    const sep = Math.hypot(same[0].x - same[1].x, same[0].y - same[1].y) * 1e3;
+    ok('two ground vias asked for the same spot end up at least a drill apart', sep >= V.GROUND * MIL * 1e3, sep.toFixed(3) + ' mm');
+    const r = V.run({ type: 'buried', n: 2, d1: 1, a1: 45, d2: 1, a2: 45 }), e = V.extremes(r);
+    ok('and the reading stays finite', Number.isFinite(e.lo) && Number.isFinite(e.hi) && Number.isFinite(V.pairL({ board: 93, antipad: 40, n: 2, d1: 1, a1: 45, d2: 1, a2: 45 }, 10e9)), `${e.lo}–${e.hi}`); }
+
+  // INDEPENDENT (the network, before any physics): at low frequency the barrel is one node and the planes,
+  // tied by the ground vias, another, so both ports see every barrel capacitance in parallel: Z21 -> 1/(j omega sum C).
+  // And with the barrel's capacitance open, the series impedance between the ports is the return current's path
+  // through the planes: each trace's return is split half and half, so the pair between the traces' outer planes
+  // carries all of it and each half-used pair a half, and the loop is (1/2)^2 + 1 + (1/2)^2 = 1.5 pair impedances.
+  for (const c of [{ n: 2, d1: 0.8, d2: 0.8 }, { type: 'buried', n: 1, d1: 1 }, { type: 'backdrill', board: 125, n: 2, d1: 1.2, d2: 0.9, a2: 200 }]) {
+    const p = Object.assign({}, V.defaults, c), net = V.network(p);
+    const f1 = 1e6, Z1 = net.z(f1), sumC = Object.values(net.caps.byPlane).reduce((a2, b2) => a2 + b2, 0);
+    nearRel(`${p.type}, ${p.n} ground via(s): Z21 at 1 MHz is 1/(j omega sum C)`, -Z1.z21[1] * 2 * Math.PI * f1 * sumC, 1, 0.01);
+    const f2 = 100e6, Z2 = net.z(f2), zp = V.pairPerHeight(f2, V.posts(p)), hp = V.stack(p.board).pair * MIL;
+    const ser = Z2.z11[1] + Z2.z22[1] - Z2.z12[1] - Z2.z21[1];
+    nearRel(`${p.type}, ${p.n} ground via(s): the series loop at 100 MHz is 1.5 pair impedances`, ser, 1.5 * zp[1] * hp, 0.01);
+  }
+
+  // INDEPENDENT (the time axis): with no stub, the via's reflection lies within the via's own round trip.
+  // L1 to L5 is about 0.85 mm, some 6 ps each way in Dk 4 and slower loaded by the planes, so its weight
+  // must fall between the via marker and about 25 ps after it, not before it and not a feature-width later.
+  for (const c of [{ type: 'buried', n: 2, d1: 1, d2: 1 }, { type: 'backdrill', residual: 4, n: 2, d1: 0.7, d2: 0.7, tr: 15 }]) {
+    const r = V.run(Object.assign({}, V.defaults, c));
+    let w = 0, m = 0;
+    for (let t = -100; t <= 150; t++) { const a2 = Math.abs(r.rho[r.viaAt + t]); w += a2; m += a2 * t; }
+    const centre = m / w;
+    ok(`${r.p.type} via: its reflection sits within the via's own round trip (0 to 25 ps after the marker)`, centre > 0 && centre < 25, centre.toFixed(1) + ' ps');
+  }
+
+  // INDEPENDENT: the assembled two-port is reciprocal and passive in every configuration.
+  const cfgs = [{}, { n: 2, d1: 0.7, d2: 0.7 }, { type: 'buried' }, { type: 'backdrill', n: 1, d1: 0.9 }, { board: 125, antipad: 60, n: 2, d1: 1.2, d2: 0.9, a2: 200 }];
+  let recip = 0, gain = 0;
+  for (const c of cfgs) {
+    const p = Object.assign({}, V.defaults, c), net = V.network(p), via = V.sections(p, net).slice(2, 3);
+    for (let f = 0.5e9; f <= 100e9; f += 0.5e9) {
+      const Z = net.z(f);
+      recip = Math.max(recip, Math.hypot(Z.z12[0] - Z.z21[0], Z.z12[1] - Z.z21[1]) / Math.hypot(Z.z21[0], Z.z21[1]));
+      const S = K.cascadeS(via, f, 50);
+      gain = Math.max(gain, S.s11r ** 2 + S.s11i ** 2 + S.s21r ** 2 + S.s21i ** 2);
+    }
+  }
+  ok('the via is reciprocal, Z12 = Z21, to 1e-10', recip < 1e-10, recip.toExponential(2));
+  ok('the via never returns more energy than it is given, |S11|^2 + |S21|^2 <= 1', gain <= 1 + 1e-9, gain.toFixed(9));
+
+  // INDEPENDENT: the TDR chain. The area under a small discontinuity's reflection is the slope of S11 at low
+  // frequency, dS11/d(j omega) = L/(2 Z0) - Z0 C/2, whatever the edge. Here the plane pair stays in parallel
+  // with the ground vias as a path whose inductance grows like ln(1/f), so the area over a window T matches
+  // the slope near f ~ 1/T rather than at DC: 500 ps of record against the slope at 200 MHz. (With no ground
+  // via that term dominates and the area has no limit at all, so the check needs them.)
+  for (const c of [{ n: 2, d1: 0.7, d2: 0.7 }, { type: 'buried', n: 2, d1: 1, d2: 1 }, { type: 'backdrill', n: 2, d1: 0.9, d2: 0.9, tr: 10 }]) {
+    const p = Object.assign({}, V.defaults, c), r = V.run(p);
+    let area = 0;
+    for (let i = r.viaAt - 200; i < r.viaAt + 500; i++) area += r.rho[i];
+    const f0 = 200e6, S = K.cascadeS(V.sections(p, r.net).slice(2, 3), f0, 50);
+    nearRel(`${p.type} via, two ground vias, ${p.tr} ps edge: the TDR's area is the slope of S11 at low frequency`, area, S.s11i / (2 * Math.PI * f0) * 1e12, 0.02, ' ps');
+  }
+
+  // INDEPENDENT: no stub, nothing left ringing; with the return close by, nothing left leaking.
+  { const r = V.run({ type: 'buried', n: 2, d1: 1, d2: 1 });
+    let worst = 0;
+    for (let t = 150; t < 1500; t++) worst = Math.max(worst, Math.abs(r.z[r.viaAt + t] - 50));
+    ok('a buried via with its return beside it settles to 50 ohm within 150 ps', worst < 0.1, `worst ${worst.toFixed(3)} ohm`); }
+
+  // INDEPENDENT: a stub is a resonator. Longer stubs resonate lower; loading by the planes and the end pad only
+  // ever slows it, so the notch is never above the bare quarter-wave c / (4 L sqrt(Dk)); no stub, no notch.
+  { const fs = [62, 93, 125].map((board) => {
+      const p = Object.assign({}, V.defaults, { board, antipad: 40, n: 2, d1: 0.7, d2: 0.7 });
+      const n = V.notch(p, 120e9);
+      return { L: V.stubMil(p), f: n ? n.f : NaN };
+    });
+    ok('a longer stub resonates lower', fs[0].f > fs[1].f && fs[1].f > fs[2].f, fs.map((x) => (x.f / 1e9).toFixed(1) + ' GHz').join(' > '));
+    ok('the loaded stub never resonates above its bare quarter wave', fs.every((x) => x.f < V.quarterWave(x.L)), fs.map((x) => (x.f / V.quarterWave(x.L)).toFixed(3)).join(', ')); }
+  ok('a buried via has no notch below 80 GHz', V.notch(Object.assign({}, V.defaults, { type: 'buried' }), 80e9) === null);
+  ok('backdrilled to 8 mil, no notch below 80 GHz', V.notch(Object.assign({}, V.defaults, { type: 'backdrill', residual: 8 }), 80e9) === null);
+  ok('the stub below L5 is the board below L5: through, backdrilled and buried', Math.abs(V.stubMil({ type: 'through', board: 93 }) - (93 - V.stack(93).bot(5))) < 1e-9
+     && Math.abs(V.stubMil({ type: 'backdrill', board: 93, residual: 8 }) - 8) < 1e-9 && V.stubMil({ type: 'buried', board: 93 }) === 0);
+
+  // PROSE GUARDS: the numbers the scenario notes and the page state.
+  const VT = SIPI.viz && SIPI.viz.viaTransition;
+  if (!VT) { ok('the via panel module loads', false); return; }
+  const at = (k) => { const q = Object.assign({}, VT.BASE, VT.PRESETS[k].set); q.tr = VT.EDGES[q.ti]; const r = V.run(q); return { e: V.extremes(r), n: V.notch(q, 80e9), q }; };
+  const th = at('through');
+  ok('prose guard: the through via reads down to about 43 ohm', Math.abs(th.e.lo - 43) < 0.5, th.e.lo.toFixed(2));
+  ok('prose guard: the through via resonates near 22 GHz', th.n && Math.abs(th.n.f / 1e9 - 22) < 0.7, th.n && (th.n.f / 1e9).toFixed(2));
+  ok('prose guard: the through via has 50 mil of stub', Math.round(V.stubMil(th.q)) === 50);
+  ok('prose guard: backdrilling takes the notch away', at('backdrill').n === null);
+  ok('prose guard: even 20 mil left after a backdrill shows no notch below 80 GHz', V.notch(Object.assign({}, V.defaults, { type: 'backdrill', residual: 20 }), 80e9) === null);
+  { const o = at('one'); ok('prose guard: one ground via at 0.8 mm brings the bump to about 50.6 ohm', Math.abs(o.e.hi - 50.6) < 0.1, o.e.hi.toFixed(2)); }
+  { const b = at('balanced'); ok('prose guard: two ground vias at 1 mm read within about 45.7 to 50.4 ohm', Math.abs(b.e.lo - 45.7) < 0.1 && Math.abs(b.e.hi - 50.4) < 0.1, b.e.lo.toFixed(2) + '–' + b.e.hi.toFixed(2)); }
+  { const c = at('tooClose'), b = at('balanced'); ok('prose guard: too close deepens the dip to about 41.7 ohm', Math.abs(c.e.lo - 41.7) < 0.1 && c.e.lo < b.e.lo, c.e.lo.toFixed(2)); }
+  { const g = at('ringing'); ok('prose guard: ground vias beside a through via make it dip further and notch deeper', g.e.lo < th.e.lo - 3 && g.n && th.n && g.n.db < th.n.db - 3, `${g.e.lo.toFixed(1)} ohm, ${g.n && g.n.db.toFixed(1)} dB`); }
+  { const rs = [62, 93, 125].map((board) => { const p = Object.assign({}, V.defaults, { board, antipad: 40, n: 2, d1: 0.7, d2: 0.7 }), n = V.notch(p, 120e9); return n ? n.f / V.quarterWave(V.stubMil(p)) : NaN; });
+    ok('prose guard: on this stackup the notch sits roughly 20 to 30 percent below the quarter-wave formula', rs.every((x) => x > 0.68 && x < 0.82), rs.map((x) => x.toFixed(3)).join(', ')); }
 });
 
 if (!PASS && !FAILS.length && !PENDING.length) {

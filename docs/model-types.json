@@ -1468,5 +1468,31 @@
     "version": "1.2",
     "reviewed": "2026-11-01",
     "reviewer": "Geetansh Arora"
+  },
+  "viaTransition": {
+    "kind": "numerical",
+    "evidence": "independent",
+    "purpose": "Show how a signal via between L1 and L5 of a twelve-layer board reads on a TDR and as insertion loss, and how the via type (through, backdrilled, buried), the antipad and up to two ground vias beside it change that reading: ground vias set the return path's inductance and how much energy leaks into the plane pairs, antipads and pads set the capacitance, and a stub resonates.",
+    "topology": "A 50 ohm launch and a 50 ohm stripline on L1, the via, and a 50 ohm stripline on L5 into a matched load. Twelve copper layers, ground planes on the even layers, eleven equal dielectrics of Dk 4.0, 10 mil barrel, 20 mil pads on L1 and L5 (and L11 when the barrel reaches it), no non-functional pads, ground vias of 10 mil through every plane.",
+    "planes": "The instrument's reference plane at the start of the launch line; the via sits at round trip 2 (launch + trace), and the TDR is drawn in round-trip time from it.",
+    "equations": [
+      "plane pair seen by the via: Z = (omega mu h / 4) H0(2)(k a), k = omega sqrt(Dk) / c (an outgoing radial wave between two planes)",
+      "with ground vias shorting the pair: Z_pair = Z_ss - z_s^T Z_gg^-1 z_s, Z_ij = (omega mu h / 4) H0(2)(k d_ij)",
+      "barrel and pad capacitance to each plane: axisymmetric Laplace solve, del . (eps grad phi) = 0, charge by flux",
+      "via two-port: nodal analysis of the barrel node and one node per plane, each trace's return split evenly between its two planes; Z_pq = w_p . Y^-1 w_q",
+      "TDR: S11 of the cascade, inverse FFT, raised-cosine edge of 10-90% rise t_r; Z = Z0 (1 + rho)/(1 - rho)",
+      "textbook stub estimate drawn for comparison: f = c / (4 L sqrt(Dk))"
+    ],
+    "units": "ohm, ps, GHz, dB, mil, mm, pH, fF",
+    "validity": "Lossless dielectric and copper; infinite, perfectly conducting planes; one fundamental (TEM) wave in each plane pair, which holds while a pair is much thinner than half a wavelength (to about 150 GHz here); single-ended.",
+    "numerics": "Capacitance on a grid uniform in height (a quarter of the copper thickness) and geometric in radius (5% steps), finite volumes, SOR (over-relaxation 1.95) to a largest update of 1e-6; Bessel functions by Abramowitz and Stegun 9.4.1-9.4.6; S11 on an 8192-point grid at 1 ps; notch found on a 250 MHz grid and refined.",
+    "limitations": "No board edges, so no plane-pair resonances (Layer transitions shows a finite board); no loss; ground vias change the inductance and the radiation but not the capacitance, which holds while they sit outside the antipad; a plane pair the barrel only partly crosses is treated as carrying its current over the full height; no resin-rich region round the barrel; the traces do not block a ground via, so one ground via's angle makes no difference; every plane at the via site carries the antipad, including those over a buried via's pads; no differential pair. Mechanism and proportion, not a sign-off number.",
+    "verified": "check-models.js — Via transition (the Bessel functions satisfy the Wronskian; one ground via gives the two-wire loop inductance at low frequency and no ground via the radial-wave resistance omega mu h / 4; a nearer or an added ground via never raises the loop inductance or the leak; the field solve conserves charge, converges with the grid, and gives the coaxial capacitance per length and the parallel-plate limit; a larger antipad never raises the capacitance; the via is reciprocal and passive; at low frequency its ports see every barrel capacitance in parallel, and its series loop is 1.5 pair impedances (the return split evenly between each trace's two planes); a ground via is never placed inside the antipad or on the other; the reflection sits within the via's own round trip; the TDR's area equals the network's low-frequency L/(2 Z0) - Z0 C/2; a buried via settles to 50 ohm; a shorter stub resonates higher, and no stub has no notch).",
+    "suites": [
+      "Via transition"
+    ],
+    "version": "1.0",
+    "reviewed": "2026-11-29",
+    "reviewer": "Geetansh Arora"
   }
 }

@@ -665,8 +665,8 @@ const MUTATIONS = [
   },
   {
     id: 'tdr-no-time-shift',
-    file: 'js/models/tdr-model.js',
-    find: '    const shift = Math.round(ramp / 2);',
+    file: 'js/viz-kit.js',
+    find: '    const shift = Math.round(ramp / 2 / dtPs);',
     with: '    const shift = 0;',
     suite: 'TDR page',
     expect: 'a section appears at its round-trip time',
@@ -686,8 +686,8 @@ const MUTATIONS = [
   },
   {
     id: 'tdr-rise-as-full-ramp',
-    file: 'js/models/tdr-model.js',
-    find: "  const RAMP_PER_1090 = 1 / 0.5903; // a raised cosine's 10-90% is 0.5903 of its full ramp",
+    file: 'js/viz-kit.js',
+    find: "  const RAMP_PER_1090 = 1 / 0.5903;   // a raised cosine's 10-90% is 0.5903 of its full ramp",
     with: '  const RAMP_PER_1090 = 1;',
     suite: 'TDR page',
     expect: "rises in the edge's own",
@@ -1487,6 +1487,100 @@ const MUTATIONS = [
     why: 'Against a fixed multiple of the edge, a 300 ps edge hides a tap stranded for a nanosecond.',
     active: true, fast: true
   },
+  {
+    id: 'via-incoming-wave',
+    file: 'js/models/via-model.js',
+    find: '  function h0(x) { const b = V.bessel(x); return [b.j0, -b.y0]; }',
+    with: '  function h0(x) { const b = V.bessel(x); return [b.j0, b.y0]; }',
+    suite: 'Via transition',
+    expect: 'its inductance is the small-argument radial-wave value',
+    why: 'H0(1) instead of H0(2) is an incoming wave under e^(j omega t): the plane pair turns capacitive '
+       + 'and the via reads the wrong way round on a TDR.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-ground-via-ignored',
+    file: 'js/models/via-model.js',
+    find: '      z = csub(z, cdiv(cmul(zs, zs), zg));',
+    with: '      void zs; void zg;',
+    suite: 'Via transition',
+    expect: 'one ground via tends to the two-wire loop inductance',
+    why: 'A ground via that never shorts the plane pair leaves the panel’s main control doing nothing.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-ground-vias-uncoupled',
+    file: 'js/models/via-model.js',
+    find: '      const gm = h0(k * Math.max(sep, MIN_SEP * 1e-3));      // never closer than V.posts allows',
+    with: '      const gm = [0, 0];',
+    suite: 'Via transition',
+    expect: 'two ground vias either side give the half-and-half return inductance',
+    why: 'Two ground vias share one plane pair; dropping their mutual term counts each as if it were alone '
+       + 'and makes a pair look far better than it is.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-capacitance-in-vacuum',
+    file: 'js/models/via-model.js',
+    find: '    const e = EPS0 * DK * MIL;            // conductances are in mil',
+    with: '    const e = EPS0 * MIL;            // conductances are in mil',
+    suite: 'Via transition',
+    expect: 'through thick copper the barrel is a coax',
+    why: 'Forgetting the laminate’s permittivity cuts every pad and antipad capacitance by four.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-through-loses-its-stub',
+    file: 'js/models/via-model.js',
+    find: '    return { z0: 0, z1: S.board, pads: [1, 5, 11] };',
+    with: '    return { z0: 0, z1: S.bot(5), pads: [1, 5] };',
+    suite: 'Via transition',
+    expect: 'prose guard: the through via resonates near 22 GHz',
+    why: 'A through via drawn without its stub teaches that through and buried vias are the same.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-return-on-one-plane',
+    file: 'js/models/via-model.js',
+    find: '    const w2 = [1, 0, -0.5, -0.5, 0, 0];',
+    with: '    const w2 = [1, 0, -1, 0, 0, 0];',
+    suite: 'Via transition',
+    expect: 'the series loop at 100 MHz is 1.5 pair impedances',
+    why: 'A stripline returns on both its planes; putting the L5 trace’s return on L4 alone drops a quarter '
+       + 'of the pair below it from the loop and moves the stub’s return.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-capacitance-stamped-twice',
+    file: 'js/models/via-model.js',
+    find: '          if (c > 0) stamp(0, node(L), 0, w * c);',
+    with: '          if (c > 0) stamp(0, node(L), 0, w * 2 * c);',
+    suite: 'Via transition',
+    expect: 'Z21 at 1 MHz is 1/(j omega sum C)',
+    why: 'Counting each barrel-to-plane capacitance twice in the network, after the field solve got it right, '
+       + 'makes every via read twice as capacitive.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-time-offset',
+    file: 'js/models/via-model.js',
+    find: '    const viaAt = 2 * (LAUNCH_PS + TRACE_PS);',
+    with: '    const viaAt = 2 * (LAUNCH_PS + TRACE_PS) - 20;',
+    suite: 'Via transition',
+    expect: "its reflection sits within the via's own round trip",
+    why: 'A via marker 20 ps off its reflection teaches the reader to read a TDR in the wrong place.',
+    active: true, fast: true
+  },
+  {
+    id: 'via-ground-via-unclamped',
+    file: 'js/models/via-model.js',
+    find: "      let d = Math.min(D_MAX, Math.max(minD, p['d' + i]));",
+    with: "      let d = p['d' + i];",
+    suite: 'Via transition',
+    expect: 'placed just clear of it',
+    why: 'A ground via inside the antipad would short the planes through the clearance the antipad exists to keep.',
+    active: true, fast: true
+  }
 ];
 
 /* A deliberately UNDETECTABLE mutation, used only by --selftest.

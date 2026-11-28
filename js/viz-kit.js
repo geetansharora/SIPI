@@ -1198,6 +1198,9 @@
 
   K.sectionABCD = function (sec, f, fRef) {
     const w = 2 * Math.PI * f;
+    /* A two-port solved elsewhere — a via from its own field model — that only
+       needs to sit in the chain. It answers its own matrix at each frequency. */
+    if (sec.type === 'abcd') return sec.at(f);
     if (sec.type === 'line') {
       /* Clause 2 — gamma and Zc from ONE pair of per-unit-length quantities, and
          all four ABCD entries complex. B and C are a complex product and a
@@ -1321,6 +1324,49 @@
       rho[i] = acc;
     }
     return rho;
+  };
+
+  /* A whole TDR measurement of a cascade, the way an instrument makes it: S11
+     looking in with the far end loaded by zl, over the full FFT grid; an inverse
+     FFT to the impulse response; that integrated against a raised-cosine edge of
+     the given 10-90% rise time. Time zero is the edge's 50% point, so a feature at
+     one-way delay T reads at round-trip time 2T.
+
+     Shared by the TDR page and the via panel, so the two read a channel the same
+     way. zl may be Infinity (open) or 0 (short); both are taken exactly. */
+  const RAMP_PER_1090 = 1 / 0.5903;   // a raised cosine's 10-90% is 0.5903 of its full ramp
+  K.tdrSweep = function (secs, opt) {
+    const z0 = opt.z0 || 50, zl = opt.zl === undefined ? z0 : opt.zl;
+    const nfft = opt.nfft || 8192, dt = opt.dt || 1e-12, fRef = opt.fRef || 10e9;
+    const re = new Float64Array(nfft), im = new Float64Array(nfft);
+    for (let k = 0; k <= nfft / 2; k++) {
+      const f = Math.max(k / (nfft * dt), 1e6);
+      const M = K.cascadeS(secs, f, z0, fRef).abcd;
+      // Gamma = (N - z0 D') / (N + z0 D'), with Zin = N / D' = (A zl + B) / (C zl + D)
+      let nr, ni, dr2, di2;
+      if (zl === Infinity) { nr = M.ar; ni = M.ai; dr2 = M.cr; di2 = M.ci; }
+      else if (zl === 0) { nr = M.br; ni = M.bi; dr2 = M.dr; di2 = M.di; }
+      else { nr = M.ar * zl + M.br; ni = M.ai * zl + M.bi; dr2 = M.cr * zl + M.dr; di2 = M.ci * zl + M.di; }
+      const ur = nr - z0 * dr2, ui = ni - z0 * di2, vr = nr + z0 * dr2, vi = ni + z0 * di2;
+      const m = vr * vr + vi * vi;
+      const gr = (ur * vr + ui * vi) / m, gi = (ui * vr - ur * vi) / m;
+      re[k] = gr; im[k] = gi;
+      if (k > 0 && k < nfft / 2) { re[nfft - k] = gr; im[nfft - k] = -gi; }
+    }
+    K.fft(re, im, true);                                  // S11 impulse response, per sample
+    const dtPs = dt * 1e12, ramp = opt.tr * RAMP_PER_1090;  // full ramp, ps
+    const rhoRaw = K.tdrReflection(re, ramp / dtPs, nfft);
+    const shift = Math.round(ramp / 2 / dtPs);
+    const n = nfft - shift;
+    const t = new Float64Array(n), rho = new Float64Array(n), z = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      t[i] = i * dtPs;                                    // round-trip time, ps
+      const r = rhoRaw[i + shift];
+      rho[i] = r;
+      const rc = Math.max(-0.999, Math.min(0.999, r));
+      z[i] = z0 * (1 + rc) / (1 - rc);
+    }
+    return { t, rho, z };
   };
 
   K.tdrProfile = function (s11Imp, z0, trSamples, nOut) {

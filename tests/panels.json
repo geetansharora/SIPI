@@ -192,6 +192,22 @@
       ]
     },
     {
+      "url": "topics/fundamentals/vias.html",
+      "panels": [
+        "viaTransition"
+      ],
+      "presets": [
+        "backdrill",
+        "balanced",
+        "buried",
+        "leak",
+        "one",
+        "ringing",
+        "through",
+        "tooClose"
+      ]
+    },
+    {
       "url": "topics/fundamentals/when-is-a-trace-a-transmission-line.html",
       "panels": [
         "criticalLength"
@@ -728,8 +744,8 @@
     }
   ],
   "totals": {
-    "pages": 60,
-    "panels": 65,
-    "presets": 253
+    "pages": 61,
+    "panels": 66,
+    "presets": 261
   }
 }

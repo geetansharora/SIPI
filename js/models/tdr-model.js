@@ -36,7 +36,6 @@
   const LAUNCH_PS = 150;            // the reference line before the first feature
   const LOSS_REF = 10e9;            // trace loss is quoted at 10 GHz
   const DIEL_FRAC = 0.55;           // share of that loss that is dielectric
-  const RAMP_PER_1090 = 1 / 0.5903; // a raised cosine's 10-90% is 0.5903 of its full ramp
   T.Z0 = Z0; T.PS_PER_IN = PS_PER_IN; T.LAUNCH_PS = LAUNCH_PS;
 
   T.defaults = {
@@ -86,48 +85,14 @@
     return { secs, truth, marks, end: t, zl };
   };
 
-  /* Input reflection with an arbitrary load, from the cascade's ABCD:
-       Zin = (A·ZL + B) / (C·ZL + D),  Gamma = (Zin − Z0) / (Zin + Z0).
-     Open and short are the two limits, taken exactly rather than through a large
-     or small resistor. */
-  function gammaIn(abcd, zl) {
-    const { ar, ai, br, bi, cr, ci, dr, di } = abcd;
-    let nr, ni, dr2, di2;
-    if (zl === Infinity) { nr = ar; ni = ai; dr2 = cr; di2 = ci; }
-    else if (zl === 0) { nr = br; ni = bi; dr2 = dr; di2 = di; }
-    else { nr = ar * zl + br; ni = ai * zl + bi; dr2 = cr * zl + dr; di2 = ci * zl + di; }
-    // Gamma = (N − Z0·D') / (N + Z0·D'), N/D' = Zin; no division by a zero D'
-    const ur = nr - Z0 * dr2, ui = ni - Z0 * di2, vr = nr + Z0 * dr2, vi = ni + Z0 * di2;
-    const m = vr * vr + vi * vi;
-    return [(ur * vr + ui * vi) / m, (ui * vr - ur * vi) / m];
-  }
-
   T.run = function (pIn) {
     const p = Object.assign({}, T.defaults, pIn);
     const ch = T.channel(p);
-    const re = new Float64Array(NFFT), im = new Float64Array(NFFT);
-    const fs = 1 / DT;
-    for (let k = 0; k <= NFFT / 2; k++) {
-      const f = Math.max(k * fs / NFFT, 1e6);
-      const S = K.cascadeS(ch.secs, f, Z0, LOSS_REF);
-      const [gr, gi] = gammaIn(S.abcd, ch.zl);
-      re[k] = gr; im[k] = gi;
-      if (k > 0 && k < NFFT / 2) { re[NFFT - k] = gr; im[NFFT - k] = -gi; }
-    }
-    K.fft(re, im, true);                              // S11 impulse response, per sample
-    const ramp = p.tr * RAMP_PER_1090;                // full ramp, ps
-    const rhoRaw = K.tdrReflection(re, ramp / (DT * 1e12), NFFT);
-    /* shift so t = 0 is the edge's 50% point */
-    const shift = Math.round(ramp / 2);
-    const n = NFFT - shift;
-    const t = new Float64Array(n), rho = new Float64Array(n), z = new Float64Array(n);
-    for (let i = 0; i < n; i++) {
-      t[i] = i * DT * 1e12;                           // round-trip time, ps
-      const r = rhoRaw[i + shift];
-      rho[i] = r;
-      const rc = Math.max(-0.999, Math.min(0.999, r));
-      z[i] = Z0 * (1 + rc) / (1 - rc);
-    }
+    /* The measurement itself is the kit's, shared with the via panel: S11 with the
+       load on the far end, an inverse FFT, a raised-cosine edge, time zero at its
+       50% point. Open and short are taken exactly, not through a large or small R. */
+    const { t, rho, z } = K.tdrSweep(ch.secs, { z0: Z0, zl: ch.zl, tr: p.tr, nfft: NFFT, dt: DT, fRef: LOSS_REF });
+    const n = t.length;
     return {
       p, channel: ch, t, rho, z,
       /* the edge occupies tr·v; the round trip halves what that resolves */

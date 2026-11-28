@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Why an unused via stub notches the channel, where the resonance lands, and what backdrilling actually buys.">
   <meta name="twitter:image" content="https://sipi.work/assets/og/fundamentals/vias.png">
   <meta name="twitter:image:alt" content="High-Speed Vias: Stubs, Resonance, and Backdrilling: a figure from the page, on SIPI">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"High-Speed Vias: Stubs, Resonance, and Backdrilling","description":"Why an unused via stub notches the channel, where the resonance lands, and what backdrilling actually buys.","url":"https://sipi.work/topics/fundamentals/vias.html","articleSection":"Fundamentals","isPartOf":{"@type":"WebSite","name":"SIPI","url":"https://sipi.work/"},"author":{"@type":"Person","name":"Geetansh Arora","jobTitle":"Principal SI/PI Engineer","url":"https://www.linkedin.com/in/geetansh-arora-a645714a/","sameAs":["https://www.linkedin.com/in/geetansh-arora-a645714a/"]},"publisher":{"@type":"Person","name":"Geetansh Arora"},"dateModified":"2026-09-14","image":"https://sipi.work/assets/og/fundamentals/vias.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"High-Speed Vias: Stubs, Resonance, and Backdrilling","description":"Why an unused via stub notches the channel, where the resonance lands, and what backdrilling actually buys.","url":"https://sipi.work/topics/fundamentals/vias.html","articleSection":"Fundamentals","isPartOf":{"@type":"WebSite","name":"SIPI","url":"https://sipi.work/"},"author":{"@type":"Person","name":"Geetansh Arora","jobTitle":"Principal SI/PI Engineer","url":"https://www.linkedin.com/in/geetansh-arora-a645714a/","sameAs":["https://www.linkedin.com/in/geetansh-arora-a645714a/"]},"publisher":{"@type":"Person","name":"Geetansh Arora"},"dateModified":"2026-11-29","image":"https://sipi.work/assets/og/fundamentals/vias.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SIPI","item":"https://sipi.work/"},{"@type":"ListItem","position":2,"name":"Fundamentals","item":"https://sipi.work/#fundamentals"},{"@type":"ListItem","position":3,"name":"High-Speed Vias: Stubs, Resonance, and Backdrilling"}]}</script>
   <!-- meta:end -->
 </head>
@@ -54,7 +54,7 @@
     <p class="crumb"><a href="../../index.html#fundamentals">Fundamentals</a> / 17</p>
     <h1>High-Speed Vias: Stubs, Resonance, and Backdrilling</h1>
     <p class="byline">
-      <!-- review:start --><span>By <a href="https://www.linkedin.com/in/geetansh-arora-a645714a/" target="_blank" rel="author noopener">Geetansh Arora</a> — Principal SI/PI Engineer</span><time datetime="2026-09-14" title="Technical review by Geetansh Arora on this date">14 Sep 2026</time><span>10 min</span><!-- review:end -->
+      <!-- review:start --><span>By <a href="https://www.linkedin.com/in/geetansh-arora-a645714a/" target="_blank" rel="author noopener">Geetansh Arora</a> — Principal SI/PI Engineer</span><time datetime="2026-11-29" title="Technical review by Geetansh Arora on this date">29 Nov 2026</time><span>10 min</span><!-- review:end -->
     </p>
     <!-- share:head:start --><div class="share share--head" data-share data-share-url="https://sipi.work/topics/fundamentals/vias.html" data-share-title="High-Speed Vias: Stubs, Resonance, and Backdrilling"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fvias.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fvias.html&amp;text=High-Speed%20Vias%3A%20Stubs%2C%20Resonance%2C%20and%20Backdrilling" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=High-Speed%20Vias%3A%20Stubs%2C%20Resonance%2C%20and%20Backdrilling&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fvias.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:head:end -->
     <p class="answer">
@@ -225,6 +225,152 @@
       most via problems, the fix is only as good as the return path you leave next to it.
     </div>
 
+    <h2 class="section-rule" id="via-on-a-tdr"><span>Reading a via on a TDR</span></h2>
+
+    <p>
+      A TDR sees a via as two things in quick succession. The pads, and the barrel's coupling to
+      every plane it passes, are a capacitance, so the reading dips. The return current is the other
+      half. When the signal moves from L1 to L5, its return has to move from the planes beside L1 to
+      the planes beside L5, and between two planes there are only two ways across: a ground via, or
+      the plane pair itself. With no ground via nearby the loop is large, and the reading bumps.
+    </p>
+    <p>
+      Make a prediction before you touch anything. A ground via moved closer makes that loop smaller.
+      Will the reading get flatter? Try it on the buried via first, where no stub gets in the way, then
+      on the through via.
+    </p>
+
+  </div>
+
+  <!-- mobilenote:start -->
+  <p class="mobile-note" role="note">
+    <b>Best viewed on a laptop or desktop.</b>
+    These panels are built so you can move a slider and watch several charts
+    answer at once. A phone has no room to put them side by side.
+  </p>
+  <!-- mobilenote:end -->
+  <section class="instrument lab" data-viz="viaTransition" aria-label="Interactive model of a signal via from L1 to L5 of a twelve-layer board: choose a through, backdrilled or buried via, set the antipad and the board thickness, and place up to two ground vias beside it; read the result as a TDR and as insertion loss">
+    <script type="application/json" data-contract>{"kind":"numerical","evidence":"independent","purpose":"Show how a signal via between L1 and L5 of a twelve-layer board reads on a TDR and as insertion loss, and how the via type (through, backdrilled, buried), the antipad and up to two ground vias beside it change that reading: ground vias set the return path's inductance and how much energy leaks into the plane pairs, antipads and pads set the capacitance, and a stub resonates.","equations":["plane pair seen by the via: Z = (omega mu h / 4) H0(2)(k a), k = omega sqrt(Dk) / c (an outgoing radial wave between two planes)","with ground vias shorting the pair: Z_pair = Z_ss - z_s^T Z_gg^-1 z_s, Z_ij = (omega mu h / 4) H0(2)(k d_ij)","barrel and pad capacitance to each plane: axisymmetric Laplace solve, del . (eps grad phi) = 0, charge by flux","via two-port: nodal analysis of the barrel node and one node per plane, each trace's return split evenly between its two planes; Z_pq = w_p . Y^-1 w_q","TDR: S11 of the cascade, inverse FFT, raised-cosine edge of 10-90% rise t_r; Z = Z0 (1 + rho)/(1 - rho)","textbook stub estimate drawn for comparison: f = c / (4 L sqrt(Dk))"],"units":"ohm, ps, GHz, dB, mil, mm, pH, fF","validity":"Lossless dielectric and copper; infinite, perfectly conducting planes; one fundamental (TEM) wave in each plane pair, which holds while a pair is much thinner than half a wavelength (to about 150 GHz here); single-ended.","numerics":"Capacitance on a grid uniform in height (a quarter of the copper thickness) and geometric in radius (5% steps), finite volumes, SOR (over-relaxation 1.95) to a largest update of 1e-6; Bessel functions by Abramowitz and Stegun 9.4.1-9.4.6; S11 on an 8192-point grid at 1 ps; notch found on a 250 MHz grid and refined.","limitations":"No board edges, so no plane-pair resonances (Layer transitions shows a finite board); no loss; ground vias change the inductance and the radiation but not the capacitance, which holds while they sit outside the antipad; a plane pair the barrel only partly crosses is treated as carrying its current over the full height; no resin-rich region round the barrel; the traces do not block a ground via, so one ground via's angle makes no difference; every plane at the via site carries the antipad, including those over a buried via's pads; no differential pair. Mechanism and proportion, not a sign-off number.","suites":["Via transition"],"version":"1.0","reviewed":"2026-11-29","panel":"viaTransition"}</script>
+<div class="lab-frame">
+<div class="instrument__bar">
+      <span class="instrument__title">One via, three ways to build it</span>
+      <span data-evidence="independent" data-model-version="1.0" class="model-tag model-tag--numerical" title="Each plane pair the barrel crosses is a radial transmission line the via drives and the ground vias short; the barrel's capacitance to each plane comes from an axisymmetric field solve. Infinite planes, no loss.">numerical</span>
+      <span class="instrument__readout readout--fixed" role="status" aria-live="off" aria-label="Current values">
+        <span>reads <b data-out="reads" style="min-width:12ch">&#8212;</b></span>
+        <span>swing <b data-out="swing" style="min-width:7ch">&#8212;</b></span>
+        <span>stub <b data-out="stub" style="min-width:6ch">&#8212;</b></span>
+        <span>notch <b data-out="notch" style="min-width:13ch">&#8212;</b></span>
+        <span>return loop <b data-out="loop" style="min-width:6ch">&#8212;</b></span>
+      </span>
+    <button type="button" class="tool-btn lab-full" data-lab-full aria-pressed="false">full screen</button>
+</div>
+<aside class="lab-rail lab-rail--left" aria-label="Scenarios and how the via is built">
+<p class="lab-rail__side">The via <span>how it is built</span></p>
+<details class="control-group lab-group" open><summary class="lab-group__title" id="vt-left-0">Scenarios</summary><div class="control-group__grid lab-group__body"><div class="presets">
+      <button class="preset" type="button" data-preset="through" aria-pressed="true">Through via</button>
+      <button class="preset" type="button" data-preset="backdrill" aria-pressed="false">Backdrilled</button>
+      <button class="preset" type="button" data-preset="buried" aria-pressed="false">Buried</button>
+      <button class="preset" type="button" data-preset="leak" aria-pressed="false">No return</button>
+      <button class="preset" type="button" data-preset="one" aria-pressed="false">One ground via</button>
+      <button class="preset" type="button" data-preset="balanced" aria-pressed="false">Two, balanced</button>
+      <button class="preset" type="button" data-preset="tooClose" aria-pressed="false">Too close</button>
+      <button class="preset" type="button" data-preset="ringing" aria-pressed="false">Stub rings</button>
+    </div>
+    <div class="transport"><span data-out="note">&#8212;</span></div></div></details>
+<details class="control-group lab-group" open><summary class="lab-group__title" id="vt-left-1">Build</summary><div class="control-group__grid lab-group__body"><div class="ctl">
+        <div class="ctl__head"><label for="vt-type">Via</label></div>
+        <select id="vt-type"><option value="through">Through</option><option value="backdrill">Backdrilled</option><option value="buried">Buried L1&#8211;L5</option></select>
+        <span class="ctl__note">Through leaves a stub below L5; buried has none</span>
+      </div><div class="ctl">
+        <div class="ctl__head"><label for="vt-res">Left after backdrill</label><output id="vt-res-out" for="vt-res">&#8212;</output></div>
+        <input type="range" id="vt-res" min="0" max="20" step="1" value="8">
+        <span class="ctl__note">Below L5; moving it backdrills the via</span>
+      </div><div class="ctl">
+        <div class="ctl__head"><label for="vt-board">Board</label></div>
+        <select id="vt-board"><option value="62">62 mil</option><option value="93">93 mil</option><option value="125">125 mil</option></select>
+        <span class="ctl__note">Thicker board, longer stub</span>
+      </div><div class="ctl">
+        <div class="ctl__head"><label for="vt-ap">Antipad</label><output id="vt-ap-out" for="vt-ap">40 mil</output></div>
+        <input type="range" id="vt-ap" min="24" max="70" step="2" value="40">
+        <span class="ctl__note">Wider clearance, less capacitance</span>
+      </div></div></details>
+<p class="lab-help" aria-hidden="true">Point at or focus a control to see what it changes.</p>
+</aside>
+<div class="lab-stage">
+<div class="lab-row lab-row--anchor" style="--anchor-columns: minmax(0, 1fr)">
+<div data-lab-unit="via" data-lab-name="Via" class="panel">
+        <div class="lab-panel-head"><span class="panel__label">The via &#183; side view along the trace, and from above, where the ground vias can be dragged</span><button type="button" class="tool-btn lab-expand" data-lab-expand aria-pressed="false" aria-label="Expand the via">expand</button></div>
+        <canvas data-cv="via" role="img" aria-label="Left, a side view of the twelve-layer board: ground planes on the even layers with antipads cut round the signal via, the trace arriving on L1 and leaving on L5, the barrel, its pads, any stub below L5 and any ground vias at their distance. Right, the same via from above, with rings at half-millimetre steps, the antipad, both traces, and the ground vias, which can be dragged or added by clicking."></canvas>
+        <div class="legend"><span><i style="background:var(--signal)"></i>signal path</span><span><i style="background:var(--alarm)"></i>stub</span><span><i style="background:var(--muted)"></i>ground plane</span><span><i style="background:var(--ink-2)"></i>ground via</span></div>
+      </div>
+</div>
+<div class="lab-row lab-row--anchor" style="--anchor-columns: minmax(0, 1.3fr) minmax(0, 1fr)">
+<div data-lab-unit="tdr" data-lab-name="TDR" class="panel">
+        <div class="lab-panel-head"><span class="panel__label">TDR &#183; impedance against round-trip time, from the via</span><button type="button" class="tool-btn lab-expand" data-lab-expand aria-pressed="false" aria-label="Expand the TDR">expand</button></div>
+        <canvas data-cv="tdr" role="img" aria-label="TDR impedance in ohms against round-trip time in picoseconds, from 60 ps before the via to 240 ps after it, with a dashed line at 50 ohms."></canvas>
+        <div class="legend"><span><i style="background:var(--signal)"></i>TDR</span><span><i class="dash" style="color:var(--muted)"></i>50 &#937;</span></div>
+      </div>
+<div data-lab-unit="loss" data-lab-name="Loss" class="panel">
+        <div class="lab-panel-head"><span class="panel__label">Insertion loss &#183; |S21| of the via alone</span><button type="button" class="tool-btn lab-expand" data-lab-expand aria-pressed="false" aria-label="Expand the insertion loss">expand</button></div>
+        <canvas data-cv="loss" role="img" aria-label="Insertion loss of the via in decibels against frequency up to 60 GHz, with the stub's notch marked and a dashed line at the textbook quarter-wave frequency of the stub."></canvas>
+        <div class="legend"><span><i style="background:var(--signal)"></i>|S21|</span><span><i style="background:var(--alarm)"></i>notch</span><span><i class="dash" style="color:var(--muted)"></i>&#955;/4 estimate</span></div>
+      </div>
+</div>
+</div>
+<aside class="lab-rail lab-rail--right" aria-label="Ground vias and the edge">
+<p class="lab-rail__side">The return <span>ground vias and the edge</span></p>
+<details class="control-group lab-group" open><summary class="lab-group__title" id="vt-right-0">Ground vias</summary><div class="control-group__grid lab-group__body"><div class="ctl">
+        <div class="ctl__head"><label for="vt-n">How many</label></div>
+        <select id="vt-n"><option value="0">None</option><option value="1">One</option><option value="2">Two</option></select>
+        <span class="ctl__note">Or click in the top view to add one</span>
+      </div><div class="ctl">
+        <div class="ctl__head"><label for="vt-d1">Ground via 1</label><output id="vt-d1-out" for="vt-d1">&#8212;</output></div>
+        <input type="range" id="vt-d1" min="30" max="250" step="5" value="100">
+        <span class="ctl__note">From the signal via; moving it adds the via</span>
+      </div><div class="ctl">
+        <div class="ctl__head"><label for="vt-a1">Its angle</label><output id="vt-a1-out" for="vt-a1">&#8212;</output></div>
+        <input type="range" id="vt-a1" min="0" max="355" step="5" value="90">
+        <span class="ctl__note">Matters only against the second via</span>
+      </div><div class="ctl">
+        <div class="ctl__head"><label for="vt-d2">Ground via 2</label><output id="vt-d2-out" for="vt-d2">&#8212;</output></div>
+        <input type="range" id="vt-d2" min="30" max="250" step="5" value="100">
+        <span class="ctl__note">From the signal via; moving it adds the via</span>
+      </div><div class="ctl">
+        <div class="ctl__head"><label for="vt-a2">Its angle</label><output id="vt-a2-out" for="vt-a2">&#8212;</output></div>
+        <input type="range" id="vt-a2" min="0" max="355" step="5" value="270">
+        <span class="ctl__note">Opposite the first shares the return best</span>
+      </div></div></details>
+<details class="control-group lab-group" open><summary class="lab-group__title" id="vt-right-1">Measurement</summary><div class="control-group__grid lab-group__body"><div class="ctl">
+        <div class="ctl__head"><label for="vt-tr">Edge</label><output id="vt-tr-out" for="vt-tr">25 ps</output></div>
+        <input type="range" id="vt-tr" min="0" max="3" step="1" value="2">
+        <span class="ctl__note">Faster edges separate the dip from the bump</span>
+      </div></div></details>
+<p class="lab-help" aria-hidden="true">Point at or focus a control to see what it changes.</p>
+</aside>
+</div>
+  </section>
+
+  <div class="prose">
+
+    <p>
+      Whatever you found, a few things hold across every combination:
+    </p>
+    <ul class="tight">
+      <li><strong>Ground vias set the inductance; antipads set the capacitance.</strong> A via reads
+        flat when the two balance, not when either one is removed. Pull ground vias in close to a via
+        with tight antipads and it reads as the capacitor it mostly is.</li>
+      <li><strong>A missing return leaks.</strong> With no ground via, part of the energy goes into the
+        plane pair and does not come back. On the TDR it is the slow tail after the bump. On a real
+        board it is noise at every other via sharing those planes, which
+        <a href="../package-board/layer-transitions.html">Layer Transitions</a> follows across the board.</li>
+      <li><strong>No ground via fixes a stub.</strong> Beside a through via, ground vias make the stub
+        ring harder, because the plane pair no longer soaks up its energy. Remove the stub first, then
+        place the return.</li>
+      <li><strong>A faster edge sees more.</strong> At the fastest edge the pads and the loop separate
+        into a dip and a bump; at the slowest they blur together. Judge a via at the edge
+        your link actually has.</li>
+    </ul>
+
     <h2 class="section-rule"><span>Why this decides how your board behaves</span></h2>
 
     <ul class="tight">
@@ -315,10 +461,15 @@
       </div>
 
       <p>
-        Two refinements matter in practice. First, the effective D<sub>k</sub> a via sees is not the
-        laminate's bulk value — the field in the antipad region is partly in the resin-rich area
-        around the barrel — so measured resonances usually land a little above the formula. Second,
-        the notch has finite depth because the stub is lossy and because the junction is not ideal;
+        Two refinements matter in practice. First, the formula treats the stub as a bare line in the
+        laminate, and a real one is not. Two effects pull in opposite directions. The resin-rich area
+        around the barrel has a lower D<sub>k</sub> than the bulk laminate, which raises the resonance.
+        The capacitance of every plane the stub passes, and of the pad at its end, loads it and lowers
+        the resonance. The panel above models the loading but not the resin, and on its stackup puts the
+        notch roughly 20 to 30 percent below the formula. Which effect wins on a real board is a
+        question for a field solver or a measurement. Second,
+        the notch has finite depth because the stub is lossy and because the junction is not ideal
+        (in the panel above, which has no loss, it is energy leaking into the plane pairs that sets it);
         a very short stub gives a shallow notch that reads as ripple rather than as a null.
       </p>
 
@@ -329,6 +480,31 @@
         return current must take around it (bad, always), and on a dense field it merges with its
         neighbours into a slot (very bad). The first effect is local and modelled; the second and
         third are global and usually are not.
+      </p>
+
+      <p>
+        <b>How the panel models a via.</b> Between two ground planes, a vertical current is a
+        two-dimensional problem: the planes mirror it endlessly, so the field does not change with
+        height. A via drives each plane pair it crosses the way a stone drives a pond, launching a
+        radial wave outwards, and the voltage it sees across the pair is
+      </p>
+
+      <div class="eq">
+        <span class="eq__main"><i class="var">Z</i><sub>pair</sub> = ( <i class="var">&#969;</i> <i class="var">&#956;</i> <i class="var">h</i> / 4 ) · <i class="var">H</i><sub>0</sub><sup>(2)</sup>( <i class="var">k</i> <i class="var">a</i> )</span>
+        <span class="eq__note">h the spacing of the pair, a the barrel radius, k = &#969;&#8730;D<sub>k</sub>/c</span>
+      </div>
+
+      <p>
+        Its imaginary part is the via's loop inductance. Its real part is energy carried away into
+        the plane pair, which is the slow tail on the TDR when no ground via is near. A ground via
+        through every plane shorts the pair at its own position and reflects part of that wave
+        straight back. At low frequency the result tends to the familiar two-wire loop inductance,
+        and it grows only logarithmically with the spacing, which is why a ground via has to be close
+        to matter. The barrel's capacitance to each plane, through its antipad, and that of the pads,
+        come from an electrostatic solve of each plane pair. The barrel, the planes and the two traces
+        are then one small circuit, and the TDR is read from it the same way as on the
+        <a href="tdr.html">TDR page</a>. The planes are infinite, so there is no board edge to
+        resonate, and nothing is lossy; the model contract lists the rest.
       </p>
 
       <p>
@@ -394,6 +570,11 @@
 </footer>
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
+<script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
+<script src="../../js/models/via-model.js?v=7eefd424" defer></script>
+<script src="../../js/viz/via-transition.js?v=ce4e7c84" defer></script>
+<script src="../../js/lab-workspace.js?v=af1bf82d" defer></script>
+<script src="../../js/viz-loader.js?v=9c37afb3" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>
 </html>
