@@ -944,13 +944,50 @@
         track.style.height = want + 'px';
       }
     };
+    /* A glide the page started (picker, dot, arrow key) has a destination. On
+       its way it passes every chart in between, and the scroll listener below
+       used to take each one for the chart now showing: the picker ran 7, 0, 1 ...
+       7 and the track resized to each in turn, shoving the page below it up and
+       down by ~600 px (Lab C, 29 Nov 2026) -- and resizing a scroll container
+       mid-glide can cancel the glide. So until the glide arrives the listener
+       leaves both alone. A reader who grabs the track takes over at once, and
+       if the glide stops anywhere else the picker follows the track (settle, below). */
+    let steering = null, deadline = 0;
+    const release = () => { steering = null; clearTimeout(deadline); };
+    /* Where the track came to rest is the truth. A glide that stops short of its
+       chart (dropped, or cut off by a snap or a layout change) fires no further
+       scroll for the listener to correct, so the picker would keep naming the
+       chart it set out for. On scrollend, and at the deadline where scrollend is
+       not supported, the lock lets go and the picker follows the track -- once the
+       track has stopped. A scrollend can arrive late, after the next pick began:
+       the earlier glide's, landing while the new one has not moved yet (seen on
+       Lab B, picking 9 then 1 quickly: the picker went back to 9). So a scrollend
+       on a track still where this glide started is not this glide's ending. */
+    const settle = (atDeadline) => {
+      const s = steering;
+      if (!s || !onTrack) return;
+      const x = track.scrollLeft;
+      if (atDeadline !== true && Math.abs(x - s.from) < 1) return;
+      setTimeout(() => {
+        if (steering !== s || Math.abs(track.scrollLeft - x) >= 1) return;   // superseded, or still moving
+        release(); follow(nearest());
+      }, 100);
+    };
+    track.addEventListener('scrollend', settle);
+    ['pointerdown', 'touchstart', 'wheel'].forEach((ev) =>
+      track.addEventListener(ev, release, { passive: true }));
     const goTo = (i, smooth) => {
       active = Math.max(0, Math.min(panels.length - 1, i));
       select.value = String(active);
       fitHeight(active);
       if (onTrack) {
-        track.scrollTo({ left: panels[active].offsetLeft - track.offsetLeft,
-          behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+        const glide = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        release();
+        if (glide) {
+          steering = { to: active, from: track.scrollLeft, until: performance.now() + 3000 };
+          deadline = setTimeout(() => settle(true), 3100);
+        }
+        track.scrollTo({ left: panels[active].offsetLeft - track.offsetLeft, behavior: glide ? 'smooth' : 'auto' });
       }
       sync();
     };
@@ -1005,19 +1042,31 @@
 
     /* Whichever panel's centre is nearest the track's centre is the one showing.
        The only definition that stays right mid-swipe and at any panel width. */
+    const nearest = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bestD = Infinity;
+      panels.forEach((pn, i) => {
+        const c = pn.offsetLeft - track.offsetLeft + pn.offsetWidth / 2;
+        const d = Math.abs(c - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    };
+    const follow = (best) => {
+      if (best !== active) { active = best; select.value = String(active); sync(); }
+    };
     let ticking = 0;
     track.addEventListener('scroll', () => {
       if (ticking || !onTrack) return;
       ticking = requestAnimationFrame(() => {
         ticking = 0;
-        const mid = track.scrollLeft + track.clientWidth / 2;
-        let best = 0, bestD = Infinity;
-        panels.forEach((pn, i) => {
-          const c = pn.offsetLeft - track.offsetLeft + pn.offsetWidth / 2;
-          const d = Math.abs(c - mid);
-          if (d < bestD) { bestD = d; best = i; }
-        });
-        if (best !== active) { active = best; select.value = String(active); sync(); }
+        const best = nearest();
+        if (steering) {
+          if (best === steering.to) release();          // arrived: from here on, a swipe is a swipe
+          else if (performance.now() < steering.until) return;
+          else release();
+        }
+        follow(best);
       });
     }, { passive: true });
     track.addEventListener('keydown', (e) => {
