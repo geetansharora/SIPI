@@ -363,11 +363,11 @@
        This is only general because N4-4 gave every trace one shape. The loader
        does not know what a PDN branch current is; it knows that a trace has an
        id, an x with values, and a y. */
-    let pinnedResult = null, pinnedSnap = null;
+    let pinnedResult = null, pinnedSnap = null, pinnedShown = [];
 
     const clear = () => {
       el.querySelectorAll('.ghost').forEach((g) => g.remove());
-      pinned = null; pinnedResult = null; pinnedSnap = null;
+      pinned = null; pinnedResult = null; pinnedSnap = null; pinnedShown = [];
       btn.textContent = 'pin A'; note.hidden = true;
       el.classList.remove('has-pin');
     };
@@ -424,35 +424,84 @@
     /* What CHANGED between the reference and now, numerically. A picture of two
        curves says they differ; this says by how much, in which parameter, and
        whether either run is even valid. */
+    /* Two row shapes reach here. A panel that publishes its result (K.publish:
+       the four labs, CDR, real caps) gives [kind, name, text, raw value]; every
+       other panel is read off the page and gives [kind, label, text]. This used to
+       read the fourth column only, so on the 52 panels that have none every
+       comparison found nothing and the note said "nothing changed" whatever the
+       reader did. Now: compare raw numbers where both runs have them, and the text
+       a reader sees otherwise. Labels can repeat ("Its angle" under two ground
+       vias), so each is keyed with its occurrence. Prose readouts (a scenario's
+       note) are not readings and are left out. */
+    /* The readings a reader can SEE: each short [data-out] readout under its own
+       label ("eye height 514 mV"). A published result names its measurements by
+       internal key in SI units ("eyeHeight +0.26", "fNyq +3.50e+9"), which is right
+       for an export and wrong for a sentence on the panel, so the note compares
+       these first and falls back to the result only where a panel shows none.
+       Long prose readouts (a symbol inspection, a scenario note) are not readings. */
+    const shown = () => {
+      const rows = [];
+      el.querySelectorAll('[data-out]').forEach((o) => {
+        if (o.closest('[hidden]')) return;
+        const host = o.closest('span, li, div');
+        const label = (host ? host.textContent.replace(o.textContent, '') : '').replace(/\s+/g, ' ').trim();
+        const text = o.textContent.replace(/\s+/g, ' ').trim();
+        if (label && label.length <= 28 && text && text.length <= 32) rows.push(['read', label, text]);
+      });
+      /* Settings the same way: each control under its own label, with the value
+         its readout shows ("Mounting inductance 1.2 nH", not "lMount 1.199e-9"). */
+      el.querySelectorAll('.ctl').forEach((c) => {
+        const inp = c.querySelector('input, select');
+        const lab = c.querySelector('label, .ctl__label');
+        if (!inp || !lab || c.closest('[hidden]')) return;
+        const out = c.querySelector('output, .ctl__out');
+        const text = (out && out.textContent.trim())
+          || (inp.type === 'checkbox' ? (inp.checked ? 'on' : 'off')
+          : inp.tagName === 'SELECT' && inp.selectedOptions[0] ? inp.selectedOptions[0].textContent.trim() : inp.value);
+        rows.push(['set', lab.textContent.replace(/\s+/g, ' ').trim(), text]);
+      });
+      return rows;
+    };
+    const keyed = (rows, kind) => {
+      const out = new Map(), seen = {};
+      rows.forEach((r) => {
+        if (r[0] !== kind) return;
+        const n = (seen[r[1]] = (seen[r[1]] || 0) + 1);
+        out.set(n > 1 ? r[1] + ' (' + n + ')' : r[1], { text: String(r[2]), raw: r.length > 3 ? r[3] : undefined });
+      });
+      return out;
+    };
     const deltas = () => {
       if (!pinnedSnap) return '';
       const now = snapshot(el);
-      const bits = [];
-      const byKey = {};
-      pinnedSnap.rows.forEach((r) => { if (r[0] === 'set') byKey[r[1]] = r[3]; });
-      now.rows.forEach((r) => {
-        if (r[0] !== 'set') return;
-        const was = byKey[r[1]];
-        if (was === undefined || was === r[3]) return;
-        bits.push(r[1] + ' ' + was + ' → ' + r[3]);
+      const bits = [], reads = [];
+      const q = (t) => (t.indexOf('→') >= 0 ? '(' + t + ')' : t);   // a readout that is itself a range
+      const nowShown = shown();
+      const both = (kind) => pinnedShown.some((r) => r[0] === kind) && nowShown.some((r) => r[0] === kind);
+      const wasSet = keyed(both('set') ? pinnedShown : pinnedSnap.rows, 'set'),
+            nowSet = keyed(both('set') ? nowShown : now.rows, 'set');
+      nowSet.forEach((v, k) => {
+        const w = wasSet.get(k);
+        if (w && w.text !== v.text) bits.push(k + ' ' + q(w.text) + ' → ' + q(v.text));
       });
-      const m = {};
-      pinnedSnap.rows.forEach((r) => { if (r[0] === 'read') m[r[1]] = r[3]; });
-      const reads = [];
-      now.rows.forEach((r) => {
-        if (r[0] !== 'read' || typeof r[3] !== 'number') return;
-        const was = m[r[1]];
-        if (typeof was !== 'number' || was === r[3]) return;
-        const d = r[3] - was;
-        if (Math.abs(d) < Math.abs(was) * 1e-9) return;
-        reads.push(r[1] + ' ' + (d > 0 ? '+' : '') + K.fmt.num(d));
+      const wasRead = keyed(both('read') ? pinnedShown : pinnedSnap.rows, 'read'),
+            nowRead = keyed(both('read') ? nowShown : now.rows, 'read');
+      nowRead.forEach((v, k) => {
+        const w = wasRead.get(k);
+        if (!w) return;
+        if (typeof v.raw === 'number' && typeof w.raw === 'number') {
+          const d = v.raw - w.raw;
+          if (d !== 0 && Math.abs(d) >= Math.abs(w.raw) * 1e-9) reads.push(k + ' ' + (d > 0 ? '+' : '') + K.fmt.num(d));
+        } else if (w.text !== v.text && v.text.length <= 32 && w.text.length <= 32) {
+          reads.push(k + ' ' + q(w.text) + ' → ' + q(v.text));
+        }
       });
       const validity = (pinnedSnap.status && pinnedSnap.status !== 'ok')
                     || (now.status && now.status !== 'ok')
         ? ' · A ' + (pinnedSnap.status || '?') + ', B ' + (now.status || '?') : '';
       if (!bits.length && !reads.length) return 'nothing changed' + validity;
-      return (bits.length ? 'changed: ' + bits.join(', ') : '')
-           + (reads.length ? (bits.length ? ' · ' : '') + reads.slice(0, 4).join(', ') : '')
+      return (bits.length ? 'changed: ' + bits.slice(0, 3).join(', ') + (bits.length > 3 ? ', …' : '') : '')
+           + (reads.length ? (bits.length ? ' · ' : '') + reads.slice(0, 3).join(', ') : '')
            + validity;
     };
 
@@ -471,7 +520,13 @@
     btn.addEventListener('click', () => {
       if (pinned) { clear(); return; }
       pinned = [];
+      /* A picture laid over a drawing that is not a chart (a cross-section, a top
+         view) compares nothing and doubles its labels. Where the panel has charts
+         whose series can be redrawn, those carry the reference and the drawings are
+         left alone; a panel with no such chart keeps the picture as its only record. */
+      const charted = cvs.some((cv) => cv.__traces && cv.__traces.length);
       cvs.forEach((cv, i) => {
+        if (charted && !(cv.__traces && cv.__traces.length)) return;
         if (!cv.parentNode.classList.contains('probe-host')) {
           const host = document.createElement('div');
           host.className = 'probe-host';
@@ -492,7 +547,7 @@
         pinned[i] = sig(cv);
       });
       pinnedResult = K.published ? K.published(el) : null;
-      pinnedSnap = snapshot(el);
+      pinnedSnap = snapshot(el); pinnedShown = shown();
       renderGhosts();
       const drawable = [...el.querySelectorAll('canvas.ghost')]
         .filter((g) => g.__pinTraces && g.__pinTraces.length).length;
@@ -516,6 +571,15 @@
     const later = () => { check(); setTimeout(check, 0); };
     el.addEventListener('input', later);
     el.addEventListener('change', later);
+    /* A scenario, a mode button or a drag on a chart changes the result without an
+       input or change event, so the note went stale and the reference stayed drawn
+       on the old axes until something else moved. The pin's own button and the
+       other tool buttons are not changes to the result. */
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('.preset, .mode, [data-act], button');
+      if (b && !tools.contains(b)) later();
+    });
+    el.addEventListener('pointerup', (e) => { if (e.target && e.target.tagName === 'CANVAS') later(); });
     /* N4-3. A VIEW change — a zoom, a theme, a tab — moves the axes without any
        input event, and that is precisely the case the pixel ghost could not
        follow. Re-projecting on repaint is what makes "both runs on common axes"

@@ -111,6 +111,57 @@ function comparable(res) {
     params: res.params, measurements: res.measurements });
 }
 
+/* "Visible" means a reader can see it, not that it has a box. On a phone the
+   workspace moves every chart into one horizontal scroll-snap track
+   (viz-loader.js wireWorkspace), so all of them are laid out at full size and only
+   the one scrolled into the track's window shows. A canvas counts when more than
+   half of it lies inside every clipping ancestor -- which is also right for tabs,
+   where a hidden panel has no box at all. */
+function visibleViews(ctx, root) {
+  return [...root.querySelectorAll('.panel canvas[data-cv]')].filter((cv) => {
+    const b = cv.getBoundingClientRect();
+    if (!(b.width > 0 && b.height > 0)) return false;
+    let l = b.left, r = b.right, t = b.top, btm = b.bottom;
+    for (let a = cv.parentElement; a && a !== ctx.doc.documentElement; a = a.parentElement) {
+      const s = ctx.win.getComputedStyle(a);
+      if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+      const c = a.getBoundingClientRect();
+      l = Math.max(l, c.left); r = Math.min(r, c.right); t = Math.max(t, c.top); btm = Math.min(btm, c.bottom);
+    }
+    return r - l > b.width / 2 && btm - t > b.height / 2;
+  }).map((cv) => cv.dataset.cv);
+}
+
+function whereIs(root) {
+  const picker = root.querySelector('.workspace-picker select'), track = root.querySelector('.lab-swipe');
+  return (picker ? 'picker ' + picker.value : 'no picker') + (track ? ' at ' + Math.round(track.scrollLeft) + ' px' : '');
+}
+
+/* The view picker and the chart in view must name the same thing. */
+function agrees(root, shown, when) {
+  const picker = root.querySelector('.workspace-picker select');
+  if (!picker || picker.options.length < 2) return;
+  const chosen = [...root.querySelectorAll('.lab-swipe > .panel')][Number(picker.value)];
+  if (shown.length !== 1 || !chosen || !chosen.querySelector('canvas[data-cv="' + shown[0] + '"]'))
+    throw new Error('view picker and visible chart disagree ' + when + ': ' + shown.join('+') + ' (' + whereIs(root) + ')');
+}
+
+/* Choosing a view scrolls the phone track smoothly. This frame is parked off-screen,
+   and the test page may itself be in a hidden or background tab; the browser
+   throttles rendering there, so the scroll animation lands late or not at all
+   (measured 29 Nov 2026: CDR after ~1.8 s, Lab C never, the picker meanwhile
+   naming a chart that was not in view). What is under test is where the track
+   lands, not the animation, so the harness makes this one track jump -- the path
+   wireWorkspace already takes for a reader who prefers reduced motion. */
+function instantTrack(root) {
+  const track = root.querySelector('.lab-swipe');
+  if (!track) return;
+  const own = Object.getPrototypeOf(track).scrollTo;
+  track.scrollTo = function (opts) {
+    return own.call(this, opts && typeof opts === 'object' ? Object.assign({}, opts, { behavior: 'auto' }) : opts);
+  };
+}
+
 async function load(url) {
   const fr = document.querySelector('#fr');
   const done = new Promise((resolve, reject) => {
@@ -134,6 +185,7 @@ async function runCase(c) {
   let ctx = await load(c.url);
   const root = ctx.doc.querySelector('[data-viz="' + c.viz + '"]');
   if (!root) throw new Error('panel did not mount');
+  instantTrack(root);
   const K = ctx.win.SIPI && ctx.win.SIPI.kit;
   if (!K || !K.published(root)) throw new Error('no published model result');
 
@@ -282,7 +334,9 @@ async function runCase(c) {
       clientY:rect.top+50}));
     // Geometric midpoint of a 100 kHz..10 MHz log axis is exactly 1 MHz;
     // the native log grid has under 2% nearest-sample distance here.
-    if(Math.abs(Number(fc.value)-1e6)/1e6>.02)throw new Error('zoomed frequency pick used full-axis coordinates');
+    if(Math.abs(Number(fc.value)-1e6)/1e6>.02)throw new Error('zoomed frequency pick used full-axis coordinates: picked '
+      +fc.value+' Hz; axis '+zoomPlot.ax.min+'..'+zoomPlot.ax.max+'; box '+zoomPlot.box.L+'..'+zoomPlot.box.R+' of '+zoomPlot.box.w
+      +'; rect '+rect.left.toFixed(1)+'+'+rect.width.toFixed(1)+'; same plot '+(transferCanvas.__frequencyPlot===zoomPlot));
     root.querySelector('#pd-frequency-fit').click();
     const transferObserve=root.querySelector('#pd-transfer-observe');transferObserve.value='0';
     transferObserve.dispatchEvent(new ctx.win.Event('change',{bubbles:true}));
@@ -379,10 +433,9 @@ async function runCase(c) {
   /* Walkthrough modes are allowed to apply guide settings, so they are an
      experiment transition. Tabs and legend toggles are view-only operations. */
   const picker = root.querySelector('.workspace-picker select');
-  const visibleViews = () => [...root.querySelectorAll('.panel canvas[data-cv]')]
-    .filter((cv) => cv.getBoundingClientRect().width > 0 && cv.getBoundingClientRect().height > 0)
-    .map((cv) => cv.dataset.cv);
-  const beforeVisible = visibleViews();
+  const beforeVisible = visibleViews(ctx, root);
+  const beforeWhere = whereIs(root);
+  agrees(root, beforeVisible, 'before the switch');
   const view = root.querySelector('.panel-tab:not([aria-selected="true"])')
             || root.querySelector('.legend [role="switch"]');
   if (picker && picker.options.length > 1) {
@@ -391,10 +444,12 @@ async function runCase(c) {
   } else if (view) view.click();
   else throw new Error('no switchable view');
   await sleep(SETTLE);
-  const afterVisible = visibleViews();
+  const afterVisible = visibleViews(ctx, root);
   if (beforeVisible.length !== 1 || afterVisible.length !== 1 || beforeVisible[0] === afterVisible[0]) {
-    throw new Error('view switch must replace one visible plot with another');
+    throw new Error('view switch must replace one visible plot with another: '
+      + beforeVisible.join('+') + ' (' + beforeWhere + ') -> ' + afterVisible.join('+') + ' (' + whereIs(root) + ')');
   }
+  agrees(root, afterVisible, 'after the switch');
   const afterView = K.published(root);
   if (comparable(afterView) !== beforeView) throw new Error('view switch changed experiment');
 
