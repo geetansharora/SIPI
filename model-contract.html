@@ -1192,13 +1192,13 @@
       <h2>viaTransition</h2>
       <span class="model-tag model-tag--numerical">numerical model</span>
       <span class="ev ev--independent">independent</span>
-      <span class="contract__ver">v1.0 &#183; reviewed 2026-11-29</span>
+      <span class="contract__ver">v1.0 &#183; reviewed 2026-12-12</span>
     </div>
     <p class="contract__purpose">Show how a signal via between L1 and L5 of a twelve-layer board reads on a TDR and as insertion loss, and how the via type (through, backdrilled, buried), the antipad and up to two ground vias beside it change that reading: ground vias set the return path's inductance and how much energy leaks into the plane pairs, antipads and pads set the capacitance, and a stub resonates.</p>
     <dl class="contract__body">
       <dt>Topology</dt><dd>A 50 ohm launch and a 50 ohm stripline on L1, the via, and a 50 ohm stripline on L5 into a matched load. Twelve copper layers, ground planes on the even layers, eleven equal dielectrics of Dk 4.0, 10 mil barrel, 20 mil pads on L1 and L5 (and L11 when the barrel reaches it), no non-functional pads, ground vias of 10 mil through every plane.</dd>
       <dt>Reference planes</dt><dd>The instrument's reference plane at the start of the launch line; the via sits at round trip 2 (launch + trace), and the TDR is drawn in round-trip time from it.</dd>
-      <dt>Equations</dt><dd><ul class="tight"><li><code>plane pair seen by the via: Z = (omega mu h / 4) H0(2)(k a), k = omega sqrt(Dk) / c (an outgoing radial wave between two planes)</code></li><li><code>with ground vias shorting the pair: Z_pair = Z_ss - z_s^T Z_gg^-1 z_s, Z_ij = (omega mu h / 4) H0(2)(k d_ij)</code></li><li><code>barrel and pad capacitance to each plane: axisymmetric Laplace solve, del . (eps grad phi) = 0, charge by flux</code></li><li><code>via two-port: nodal analysis of the barrel node and one node per plane, each trace's return split evenly between its two planes; Z_pq = w_p . Y^-1 w_q</code></li><li><code>TDR: S11 of the cascade, inverse FFT, raised-cosine edge of 10-90% rise t_r; Z = Z0 (1 + rho)/(1 - rho)</code></li><li><code>textbook stub estimate drawn for comparison: f = c / (4 L sqrt(Dk))</code></li></ul></dd>
+      <dt>Equations</dt><dd><ul class="tight"><li><code>plane pair seen by the via: Z = (omega mu h / 4) H0(2)(k a), k = omega sqrt(Dk) / c (an outgoing radial wave between two planes)</code></li><li><code>with ground vias shorting the pair: Z_pair = Z_ss - z_s^T Z_gg^-1 z_s, Z_ij = (omega mu h / 4) H0(2)(k d_ij)</code></li><li><code>barrel and pad capacitance to each plane: axisymmetric Laplace solve, del . (eps grad phi) = 0, charge by flux</code></li><li><code>via two-port: nodal analysis of the barrel node and one node per plane, each trace's return split evenly between its two planes; Z_pq = w_p . Y^-1 w_q</code></li><li><code>TDR: S11 of the cascade, inverse FFT, raised-cosine edge of 10-90% rise t_r; Z = Z0 (1 + rho)/(1 - rho)</code></li><li><code>textbook stub estimate drawn for comparison: f = c / (4 L sqrt(Dk))</code></li><li><code>lost to planes: 1 - |S11|^2 - |S21|^2 of the via alone at 10 GHz, the power radiated into the plane pairs (the model has no loss)</code></li></ul></dd>
       <dt>Units</dt><dd>ohm, ps, GHz, dB, mil, mm, pH, fF</dd>
       <dt>Validity</dt><dd>Lossless dielectric and copper; infinite, perfectly conducting planes; one fundamental (TEM) wave in each plane pair, which holds while a pair is much thinner than half a wavelength (to about 150 GHz here); single-ended.</dd>
       <dt>Numerics</dt><dd>Capacitance on a grid uniform in height (a quarter of the copper thickness) and geometric in radius (5% steps), finite volumes, SOR (over-relaxation 1.95) to a largest update of 1e-6; Bessel functions by Abramowitz and Stegun 9.4.1-9.4.6; S11 on an 8192-point grid at 1 ps; notch found on a 250 MHz grid and refined.</dd>
@@ -1305,7 +1305,17 @@
 
 <footer class="site-foot">
   <span>SIPI &#8212; signal and power integrity, visualised.</span>
-  <span>Created and directed by <a href="https://www.linkedin.com/in/geetansh-arora-a645714a/" target="_blank" rel="author noopener">Geetansh Arora</a>. <a href="colophon.html">About, review &amp; AI assistance</a> &#183; <a href="model-contract.html">Model assumptions</a> &#183; <a href="docs/claims.md">Claim ledger</a></span>
+  <nav class="site-foot__nav" aria-label="Site, footer">
+    <a href="start.html">Start</a>
+    <a href="labs.html">Labs</a>
+    <a href="calculators.html">Calculators</a>
+    <a href="reference.html">Reference</a>
+    <a href="interview.html">Interview guide</a>
+    <a href="colophon.html">About &amp; AI disclosure</a>
+    <a href="model-contract.html">Model assumptions</a>
+    <a href="docs/claims.md">Claim ledger (Markdown)</a>
+  </nav>
+  <span>Created and directed by <a href="https://www.linkedin.com/in/geetansh-arora-a645714a/" target="_blank" rel="author noopener">Geetansh Arora</a>. Text <a href="LICENSE-CONTENT">CC BY 4.0</a>, code <a href="LICENSE-CODE">MIT</a>.</span>
 </footer>
 
 <script src="js/site.js?v=61b8ff31"></script>

@@ -1580,6 +1580,17 @@ const MUTATIONS = [
     expect: 'placed just clear of it',
     why: 'A ground via inside the antipad would short the planes through the clearance the antipad exists to keep.',
     active: true, fast: true
+  },
+  {
+    id: 'via-lost-as-amplitude',
+    file: 'js/models/via-model.js',
+    find: '    return Math.max(0, 1 - s.s21 * s.s21 - s.s11 * s.s11);',
+    with: '    return Math.max(0, 1 - s.s21 - s.s11);',
+    suite: 'Via transition',
+    expect: 'it loses R / Z0 into the planes',
+    why: 'Subtracting amplitudes where powers belong halves the loss at low frequency and misstates it '
+       + 'everywhere, so the readout meant to correct a misleading TDR would mislead in turn.',
+    active: true, fast: true
   }
 ];
 

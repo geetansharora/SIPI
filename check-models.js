@@ -6722,6 +6722,30 @@ suite('Via transition — the plane pair, the field solve, the two-port and its 
   ok('the via is reciprocal, Z12 = Z21, to 1e-10', recip < 1e-10, recip.toExponential(2));
   ok('the via never returns more energy than it is given, |S11|^2 + |S21|^2 <= 1', gain <= 1 + 1e-9, gain.toFixed(9));
 
+  // INDEPENDENT: what the "lost to planes" readout counts is power radiated into the plane pairs. At low
+  // frequency a buried via with no ground via is a small series resistance in a matched line: each pair's
+  // radiation resistance omega mu h / 4, over the 1.5 pair impedances of the return loop, and a series R in a
+  // matched line absorbs R / Z0 of the incident power.
+  for (const board of [62, 93, 125]) {
+    const f = 100e6, R = 1.5 * 2 * Math.PI * f * MU / 4 * V.stack(board).pair * MIL;
+    nearRel(`buried via, ${board} mil board, no ground via: at 100 MHz it loses R / Z0 into the planes`,
+            V.lost(Object.assign({}, V.defaults, { type: 'buried', board, n: 0 }), f), R / 50, 0.01);
+  }
+  // INDEPENDENT (monotonicity, within the range the pair-level check above claims): to 10 GHz, bringing two
+  // ground vias closer never raises what the via loses into the planes, and any two lose less than none.
+  for (const type of ['buried', 'through', 'backdrill']) {
+    for (const f of [5e9, 10e9]) {
+      const base = Object.assign({}, V.defaults, { type, antipad: 40 });
+      const none = V.lost(Object.assign({}, base, { n: 0 }), f);
+      const ls = [2.5, 2, 1.5, 1.2, 1, 0.8, 0.7].map((d) => V.lost(Object.assign({}, base, { n: 2, d1: d, a1: 90, d2: d, a2: 270 }), f));
+      ok(`${type} via, ${f / 1e9} GHz: nearer ground vias never lose more into the planes, and lose less than none`,
+         ls.every((x, i) => (i === 0 || x <= ls[i - 1] + 1e-9) && x < none), (100 * none).toFixed(1) + '% none; ' + ls.map((x) => (100 * x).toFixed(1)).join(' > ') + '%');
+    }
+  }
+  // REGRESSION GUARD (restates the definition): the readout is 1 - |S11|^2 - |S21|^2 of the via alone.
+  { const p = Object.assign({}, V.defaults, { n: 1, d1: 0.9 }), S = K.cascadeS(V.sections(p).slice(2, 3), 10e9, 50);
+    nearAbs('regression guard: lost to planes is what neither passes nor reflects', V.lost(p, 10e9), 1 - S.s11r ** 2 - S.s11i ** 2 - S.s21r ** 2 - S.s21i ** 2, 1e-9); }
+
   // INDEPENDENT: the TDR chain. The area under a small discontinuity's reflection is the slope of S11 at low
   // frequency, dS11/d(j omega) = L/(2 Z0) - Z0 C/2, whatever the edge. Here the plane pair stays in parallel
   // with the ground vias as a path whose inductance grows like ln(1/f), so the area over a window T matches
@@ -6769,6 +6793,10 @@ suite('Via transition — the plane pair, the field solve, the two-port and its 
   { const b = at('balanced'); ok('prose guard: two ground vias at 1 mm read within about 45.7 to 50.4 ohm', Math.abs(b.e.lo - 45.7) < 0.1 && Math.abs(b.e.hi - 50.4) < 0.1, b.e.lo.toFixed(2) + '–' + b.e.hi.toFixed(2)); }
   { const c = at('tooClose'), b = at('balanced'); ok('prose guard: too close deepens the dip to about 41.7 ohm', Math.abs(c.e.lo - 41.7) < 0.1 && c.e.lo < b.e.lo, c.e.lo.toFixed(2)); }
   { const g = at('ringing'); ok('prose guard: ground vias beside a through via make it dip further and notch deeper', g.e.lo < th.e.lo - 3 && g.n && th.n && g.n.db < th.n.db - 3, `${g.e.lo.toFixed(1)} ohm, ${g.n && g.n.db.toFixed(1)} dB`); }
+  { const lt = 100 * V.lost(th.q, 10e9), lg = 100 * V.lost(at('ringing').q, 10e9);
+    const s21 = (q) => V.sweep(q, [10e9])[0].s21db;
+    ok('prose guard: the through via loses about 39% to the planes at 10 GHz', Math.round(lt) === 39, lt.toFixed(2) + '%');
+    ok('prose guard: with two ground vias at 0.7 mm it loses about 2%, and passes more', Math.round(lg) === 2 && s21(at('ringing').q) > s21(th.q), lg.toFixed(2) + '%'); }
   { const rs = [62, 93, 125].map((board) => { const p = Object.assign({}, V.defaults, { board, antipad: 40, n: 2, d1: 0.7, d2: 0.7 }), n = V.notch(p, 120e9); return n ? n.f / V.quarterWave(V.stubMil(p)) : NaN; });
     ok('prose guard: on this stackup the notch sits roughly 20 to 30 percent below the quarter-wave formula', rs.every((x) => x > 0.68 && x < 0.82), rs.map((x) => x.toFixed(3)).join(', ')); }
 });

@@ -450,6 +450,15 @@
     });
   };
 
+  /* The share of the incident power that leaves through the plane pairs at one
+     frequency. The model has no loss, so whatever neither passes nor reflects has
+     radiated between the planes. A TDR never sees it: that is why a through via with
+     no ground via can read calmer than one with two, while passing far less. */
+  V.lost = function (p, f, net) {
+    const s = V.sweep(p, [f], net)[0];
+    return Math.max(0, 1 - s.s21 * s.s21 - s.s11 * s.s11);
+  };
+
   /* The deepest dip in |S21| below fMax, refined; null when the response has no
      notch (it only falls). */
   V.notch = function (p, fMax, net) {

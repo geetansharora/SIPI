@@ -24,7 +24,7 @@
   const BASE = { type: 'through', board: 93, residual: 8, antipad: 40, n: 0, d1: 1.0, a1: 90, d2: 1.0, a2: 270, ti: 2 };
   const PRESETS = {
     through: { set: {},
-      note: 'A through via on a 93 mil board. The trace leaves on L5, and the barrel carries on to the bottom: 50 mil of stub. Its capacitance pulls the TDR down to about 43 Ω, and it resonates near 22 GHz — below the textbook quarter-wave estimate, because the planes load it.' },
+      note: 'A through via on a 93 mil board. The trace leaves on L5, and the barrel carries on to the bottom: 50 mil of stub. Its capacitance pulls the TDR down to about 43 Ω, and it resonates near 22 GHz — below the textbook quarter-wave estimate, because the planes load it. Watch lost to planes: about 39% of the power at 10 GHz leaves between the planes, where a TDR cannot see it.' },
     backdrill: { set: { type: 'backdrill' },
       note: 'The same via backdrilled, leaving 8 mil below L5. The stub’s dip and its notch are gone. What is left is the via itself: a dip at the pads, then a small bump and a slow tail. Slide the leftover up to 20 mil: the dip comes back a little, but no notch appears below 80 GHz. A leftover this short resonates far above the band.' },
     buried: { set: { type: 'buried' },
@@ -38,7 +38,7 @@
     tooClose: { set: { type: 'buried', antipad: 40, n: 2, d1: 0.7, d2: 0.7 },
       note: 'Tighter antipads and ground vias pulled in to 0.7 mm. The bump is gone, but the dip deepens to about 41.7 Ω: with less inductance left to balance it, the via reads as the capacitor it mostly is. Closer is not always flatter.' },
     ringing: { set: { n: 2, d1: 0.7, d2: 0.7 },
-      note: 'Back to the through via, now with two ground vias at 0.7 mm. They cannot remove a stub. They stop the planes soaking up its energy, so the stub rings harder: the TDR dips further and the notch is deeper. Backdrill first, then place the ground vias.' }
+      note: 'Back to the through via, now with two ground vias at 0.7 mm. They cannot remove a stub. They stop the planes soaking up its energy, so the stub rings harder: the TDR dips further and the notch is deeper. Yet the via passes more: only about 2% is lost to the planes at 10 GHz, against 39% without them. The calmer TDR was energy that never came back. Backdrill first, then place the ground vias.' }
   };
 
   /* Ticks on a 1, 2 or 5 step, four to seven of them: an ohm axis reads 44, 46, 48,
@@ -72,7 +72,7 @@
       const loss = M.sweep(q, fs, run.net);
       const notch = M.notch(q, 80e9, run.net);
       memo = { key, r: { run, loss, notch, ext: M.extremes(run), stub: M.stubMil(q), posts: M.posts(q),
-        loopL: M.pairL(q, 10e9) } };
+        loopL: M.pairL(q, 10e9), lost: M.lost(q, 10e9, run.net) } };
       return memo.r;
     }
 
@@ -253,6 +253,8 @@
       set('stub', r.stub > 0.5 ? r.stub.toFixed(0) + ' mil' : 'none');
       set('notch', r.notch ? (r.notch.f / 1e9).toFixed(1) + ' GHz' : 'none < 80 GHz');
       set('loop', Math.round(r.loopL) + ' pH');
+      const pc = 100 * r.lost;
+      set('lost', (pc >= 10 ? Math.round(pc) : pc.toFixed(1)) + '% at 10 GHz');
     }
     function syncControls(r) {
       $('#vt-type').value = p.type;

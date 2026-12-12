@@ -1481,7 +1481,8 @@
       "barrel and pad capacitance to each plane: axisymmetric Laplace solve, del . (eps grad phi) = 0, charge by flux",
       "via two-port: nodal analysis of the barrel node and one node per plane, each trace's return split evenly between its two planes; Z_pq = w_p . Y^-1 w_q",
       "TDR: S11 of the cascade, inverse FFT, raised-cosine edge of 10-90% rise t_r; Z = Z0 (1 + rho)/(1 - rho)",
-      "textbook stub estimate drawn for comparison: f = c / (4 L sqrt(Dk))"
+      "textbook stub estimate drawn for comparison: f = c / (4 L sqrt(Dk))",
+      "lost to planes: 1 - |S11|^2 - |S21|^2 of the via alone at 10 GHz, the power radiated into the plane pairs (the model has no loss)"
     ],
     "units": "ohm, ps, GHz, dB, mil, mm, pH, fF",
     "validity": "Lossless dielectric and copper; infinite, perfectly conducting planes; one fundamental (TEM) wave in each plane pair, which holds while a pair is much thinner than half a wavelength (to about 150 GHz here); single-ended.",
@@ -1492,7 +1493,7 @@
       "Via transition"
     ],
     "version": "1.0",
-    "reviewed": "2026-11-29",
+    "reviewed": "2026-12-12",
     "reviewer": "Geetansh Arora"
   }
 }
