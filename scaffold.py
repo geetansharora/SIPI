@@ -815,6 +815,27 @@ def author_link(name=None, cls=""):
     return f'<a{c} href="{url}" target="_blank" rel="author noopener">{name}</a>'
 
 
+def site_footer(prefix, who):
+    """The site footer every page carries. One builder, so `contract` and
+    `identity` cannot disagree and undo each other on every ./check run."""
+    return (f'<footer class="site-foot">\n'
+            f'  <span>SIPI &#8212; signal and power integrity, visualised.</span>\n'
+            f'  <nav class="site-foot__nav" aria-label="Site, footer">\n'
+            f'    <a href="{prefix}start.html">Start</a>\n'
+            f'    <a href="{prefix}labs.html">Labs</a>\n'
+            f'    <a href="{prefix}calculators.html">Calculators</a>\n'
+            f'    <a href="{prefix}reference.html">Reference</a>\n'
+            f'    <a href="{prefix}interview.html">Interview guide</a>\n'
+            f'    <a href="{prefix}colophon.html">About &amp; AI disclosure</a>\n'
+            f'    <a href="{prefix}model-contract.html">Model assumptions</a>\n'
+            f'    <a href="{prefix}docs/claims.md">Claim ledger (Markdown)</a>\n'
+            f'  </nav>\n'
+            f'  <span>Created and directed by {who}. '
+            f'Text <a href="{prefix}LICENSE-CONTENT">CC BY 4.0</a>, '
+            f'code <a href="{prefix}LICENSE-CODE">MIT</a>.</span>\n'
+            f'</footer>')
+
+
 def stamp_footer():
     """Keep authorship concise in the footer and detailed in the colophon."""
     n = 0
@@ -826,22 +847,7 @@ def stamp_footer():
         # text/markdown with nosniff -- so on all 67 pages that link downloaded a
         # file instead of opening one. _headers now serves markdown as plain text,
         # and the label says what the reader is getting.
-        footer = (f'<footer class="site-foot">\n'
-                  f'  <span>SIPI &#8212; signal and power integrity, visualised.</span>\n'
-                  f'  <nav class="site-foot__nav" aria-label="Site, footer">\n'
-                  f'    <a href="{prefix}start.html">Start</a>\n'
-                  f'    <a href="{prefix}labs.html">Labs</a>\n'
-                  f'    <a href="{prefix}calculators.html">Calculators</a>\n'
-                  f'    <a href="{prefix}reference.html">Reference</a>\n'
-                  f'    <a href="{prefix}interview.html">Interview guide</a>\n'
-                  f'    <a href="{prefix}colophon.html">About &amp; AI disclosure</a>\n'
-                  f'    <a href="{prefix}model-contract.html">Model assumptions</a>\n'
-                  f'    <a href="{prefix}docs/claims.md">Claim ledger (Markdown)</a>\n'
-                  f'  </nav>\n'
-                  f'  <span>Created and directed by {who}. '
-                  f'Text <a href="{prefix}LICENSE-CONTENT">CC BY 4.0</a>, '
-                  f'code <a href="{prefix}LICENSE-CODE">MIT</a>.</span>\n'
-                  f'</footer>')
+        footer = site_footer(prefix, who)
         html = f.read_text(encoding="utf-8")
         new, hits = re.subn(r'<footer class="site-foot">[\s\S]*?</footer>', footer, html, count=1)
         if hits and new != html:
@@ -2126,6 +2132,8 @@ def cmd_contract():
     page = CONTRACT_PAGE.format(n=len(order), tally=esc(tally), ledger=esc(ledger), author=author_link(),
                                 levels=levels, rows="".join(rows))
     page, _ = _stamp_one(page, "model-contract.html", {})
+    page = re.sub(r'<footer class="site-foot">[\s\S]*?</footer>',
+                  lambda _m: site_footer("", author_link()), page, count=1)
     # The metadata block belongs to `scaffold.py meta`. Carry over whatever it last
     # stamped rather than writing a second version here: two writers with two
     # descriptions undid each other on every run.

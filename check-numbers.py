@@ -320,6 +320,8 @@ CLAIMS = [
      10 ** (-20 / 20), r"20 dB means \|G\| = (\d+\.\d+)", 0.01),
     (T + "/return-loss-vswr", "reflected power at 20 dB return loss (%)",
      100 * (10 ** (-20 / 20)) ** 2, r"and ([\d.]+)% of the power", 0.01),
+    (T + "/return-loss-vswr", "10 dB load behind 3 dB of cable: measured return loss (dB)",
+     -20 * math.log10(10 ** (-10 / 20) * (10 ** (-3 / 20)) ** 2), r"through 3 dB of cable reads (\d+) dB", 1),
     (T + "/ber-q-jitter", "eye cost of 1 ps RMS jitter at 1e-12 (ps)",
      2 * qinv(1e-12), r"costs about ([\d.]+) ps of eye", 1.0),
     (T + "/ber-q-jitter", "2Q at 1e-12, transition density 1",

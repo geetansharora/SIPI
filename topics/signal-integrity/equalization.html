@@ -328,9 +328,11 @@
       <li><strong>Crosstalk.</strong> The DFE shown here has no model of the aggressor; the CTLE passes
         it along with the signal. Reduce coupling or aggressor excitation, or use a receiver method
         explicitly designed with the correlated aggressor information.</li>
-      <li><strong>Random noise.</strong> Every linear equaliser raises the noise with the signal, so
-        the signal-to-noise ratio at best stays put. Once you are noise-limited, more equalisation makes
-        things worse.</li>
+      <li><strong>Random noise.</strong> Every linear equaliser raises the noise with the signal at
+        each frequency, so it cannot improve the signal-to-noise ratio of the band it boosts. What it can
+        do is remove ISI, which on a lossy channel is usually the bigger impairment, so the eye-to-noise
+        ratio at the slicer can still rise. Once you are noise-limited rather than ISI-limited, more
+        equalisation makes things worse.</li>
     </ul>
 
     <p>

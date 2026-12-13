@@ -92,6 +92,7 @@
       <li>A higher return loss is a better match. 20 dB means |Γ| = 0.1: a tenth of the voltage, and 1% of the power, comes back.</li>
       <li><b>Mismatch loss</b> is the power the reflection keeps from the load. It stays small long after the reflection itself matters for signal integrity: the echo corrupts later bits even when the lost power is negligible.</li>
       <li>Starting from a load gives Γ its sign. Positive means the load is above Z<sub>0</sub> and the reflection has the same polarity as the incident step.</li>
+      <li><b>Loss in front of the load flatters it.</b> Measured through a cable or a lossy trace, the echo is attenuated on the way out and again on the way back, so return loss reads better than the load's own by twice the one-way loss. A 10 dB load seen through 3 dB of cable reads 16 dB. Calibrate or de-embed to the load before you judge it, and remember the loss is not a better match.</li>
     </ul>
     <p>Every value is in the address bar as you change it, so a link reproduces the calculation exactly.
       Type values with SI prefixes &#8212; <code>100n</code>, <code>2.2p</code>, <code>16G</code> &#8212; or

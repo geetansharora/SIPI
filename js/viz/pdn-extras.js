@@ -253,8 +253,8 @@
     const p = { nbits: 16, ibit: 13, tr: 150, lret: 50, budget: 100 };
     const PRESETS = {
       x16:  { nbits: 16, ibit: 13, tr: 150, lret: 50, budget: 100, note: 'A x16 bus switching together through 50 pH of shared return. The mean slope gives 69 mV, but a raised-cosine edge peaks at pi/2 times its mean — so the worst instantaneous bounce is 109 mV, which is what the readout shows, against a 100 mV budget.' },
-      dbi:  { nbits: 8,  ibit: 13, tr: 150, lret: 50, budget: 100, note: 'Halving the number of bits switching together halves the di/dt, and so the bounce. Data bus inversion is one way to bound that — though what a given DDR generation and mode actually limits (transitions, or bits at a level) needs checking against that spec, not assumed.' },
-      gnd:  { nbits: 16, ibit: 13, tr: 150, lret: 20, budget: 100, note: 'More ground balls interleaved with the signals: 20 pH instead of 50. This is the biggest single lever.' },
+      dbi:  { nbits: 8,  ibit: 13, tr: 150, lret: 50, budget: 100, note: 'Halving the number of bits switching together halves the di/dt, and so the bounce, at the cost of an extra DBI pin per byte. Data bus inversion is one way to bound that — though what a given DDR generation and mode actually limits (transitions, or bits at a level) needs checking against that spec, not assumed.' },
+      gnd:  { nbits: 16, ibit: 13, tr: 150, lret: 20, budget: 100, note: 'More ground balls interleaved with the signals: 20 pH instead of 50. This is the biggest single lever, paid for in balls that could have carried signals, or a larger package.' },
       slow: { nbits: 16, ibit: 13, tr: 300, lret: 50, budget: 100, note: 'Slew-rate control instead. Halving di/dt halves the bounce — but it costs timing margin.' }
     };
     function draw(T) {
@@ -318,8 +318,8 @@
     const p = { bw: 100, cbulk: 500, istep: 10, avp: 0 };   // kHz, µF, A, on/off
     const PRESETS = {
       base:  { bw: 100, cbulk: 500, istep: 10, avp: 0, note: 'A 100 kHz loop against a 10 A step. The capacitors hold the rail alone for the whole first ten microseconds.' },
-      fast:  { bw: 400, cbulk: 500, istep: 10, avp: 0, note: 'Four times the loop bandwidth. The capacitors are on their own for a quarter as long, so both the depth and the duration improve.' },
-      morec: { bw: 100, cbulk: 2000, istep: 10, avp: 0, note: 'Four times the capacitance instead. The same depth improvement — but the excursion still lasts as long, because the loop has not got faster.' },
+      fast:  { bw: 400, cbulk: 500, istep: 10, avp: 0, note: 'Four times the loop bandwidth. The capacitors are on their own for a quarter as long, so both the depth and the duration improve. The cost is not drawn here: with the loop at about a tenth of the switching frequency, 400 kHz asks for a converter switching near 4 MHz, and faster switching costs efficiency.' },
+      morec: { bw: 100, cbulk: 2000, istep: 10, avp: 0, note: 'Four times the capacitance instead. The same depth improvement — but the excursion still lasts as long, because the loop has not got faster. Not drawn here either: that capacitance sits inside the loop and can erode its phase margin, so a real rail may ring after the sag.' },
       avp:   { bw: 100, cbulk: 500, istep: 10, avp: 1, note: 'Load-line droop: the rail sits high at light load, so the same step has further to fall before it hits the limit.' }
     };
     function draw(T) {

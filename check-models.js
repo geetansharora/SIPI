@@ -6801,6 +6801,25 @@ suite('Via transition — the plane pair, the field solve, the two-port and its 
     ok('prose guard: on this stackup the notch sits roughly 20 to 30 percent below the quarter-wave formula', rs.every((x) => x > 0.68 && x < 0.82), rs.map((x) => x.toFixed(3)).join(', ')); }
 });
 
+suite('VRM load step — what the preset notes and control hints claim', () => {
+  // PROSE GUARDS on text the panel shows. The model is a closure in pdn-extras.js,
+  // so these read its source; they hold the claims to the page's own rules.
+  const src = fs.readFileSync(path.join(SRC, 'js', 'viz', 'pdn-extras.js'), 'utf8');
+  const page = fs.readFileSync(path.join(SRC, 'topics', 'power-integrity', 'vrm-loop-bandwidth.html'), 'utf8');
+  const fast = src.match(/fast:\s*\{\s*bw:\s*(\d+)[^}]*note:\s*'([^']*)'/);
+  ok('the 4x bandwidth preset is found', !!fast);
+  if (fast) {
+    const m = fast[2].match(/switching near (\d+) MHz/);
+    ok('prose guard: the page puts loop bandwidth at about a tenth of switching frequency', /typically a tenth/.test(page));
+    ok('prose guard: the fast preset names the switching it implies, ten times its loop bandwidth',
+       m && +m[1] === 10 * +fast[1] / 1000, m ? m[1] + ' MHz for ' + fast[1] + ' kHz' : 'no figure');
+  }
+  /* Sag = I * tau / C with tau = 1/(2 pi BW): bandwidth moves the depth as much as
+     capacitance does. A hint that says otherwise contradicts the readout beside it. */
+  const hint = page.match(/id="vr-bw"[^>]*>\s*<span class="ctl__note">([^<]*)</);
+  ok('prose guard: the bandwidth hint does not say it leaves the depth alone', hint && !/not depth/i.test(hint[1]), hint && hint[1]);
+});
+
 if (!PASS && !FAILS.length && !PENDING.length) {
   console.error('No model assertions ran' + (FILTER ? ': no suite matches "' + FILTER + '"' : '') + '.');
   process.exit(1);

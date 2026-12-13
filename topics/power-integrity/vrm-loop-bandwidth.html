@@ -88,12 +88,12 @@
       <div class="ctl">
         <div class="ctl__head"><label for="vr-bw">Loop bandwidth</label><output id="vr-bw-out" for="vr-bw">100 kHz</output></div>
         <input type="range" id="vr-bw" min="20" max="600" step="10" value="100">
-        <span class="ctl__note">Fixes duration, not depth</span>
+        <span class="ctl__note">Shortens the sag, and so makes it shallower</span>
       </div>
       <div class="ctl">
         <div class="ctl__head"><label for="vr-c">Bulk capacitance</label><output id="vr-c-out" for="vr-c">500 µF</output></div>
         <input type="range" id="vr-c" min="100" max="3000" step="50" value="500">
-        <span class="ctl__note">Fixes depth, not duration</span>
+        <span class="ctl__note">Makes the sag shallower, not shorter</span>
       </div>
       <div class="ctl">
         <div class="ctl__head"><label for="vr-i">Load step</label><output id="vr-i-out" for="vr-i">10 A</output></div>
@@ -407,7 +407,7 @@
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/pdn-extras.js?v=93fe589d" defer></script>
+<script src="../../js/viz/pdn-extras.js?v=4977b73a" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>
