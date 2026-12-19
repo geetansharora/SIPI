@@ -25,7 +25,7 @@ HTTP, and it hides itself when it cannot fetch `topics.json`.
 | | |
 |---|---|
 | Topic pages | **82**, all `live`, each with a `deeper` section and its own review date |
-| Words | 199778; median 2309 per page |
+| Words | 199895; median 2326 per page |
 | Interactive panels | **64**, including four labs and twelve calculators |
 | SVG figures | 109 |
 | Arithmetic claims checked | **811** across 58 pages (`check-numbers.py`) |

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=2e1f1ffa">
+<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/power-integrity/decoupling-capacitors.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -129,6 +129,19 @@
       <span data-out="note">—</span>
     </div>
   </section>
+
+  <!-- A plain link with a local thumbnail, not an embedded player: nothing is
+       requested from YouTube until the reader chooses to go there. -->
+  <a class="video-card" href="https://youtu.be/lLrKHF9OLO8" target="_blank" rel="noopener">
+    <span class="video-card__thumb"><img src="../../assets/video/more-decoupling-caps.webp" width="640" height="360" loading="lazy" decoding="async" alt=""></span>
+    <span class="video-card__text">
+      <span class="video-card__kind">Video &#183; 10 min &#183; opens YouTube</span>
+      <span class="video-card__title">More decoupling caps won&#8217;t fix your PDN (here&#8217;s what will)</span>
+      <span class="video-card__desc">We add a hundred capacitors to a rail, watch it still fail, then work out which changes
+        bring each peak down. The video uses its own example rail, with a 10 m&#937; target instead of
+        the 20 m&#937; in the panel above.</span>
+    </span>
+  </a>
 
   <div class="prose">
     <h2>Why a capacitor helps at all</h2>
