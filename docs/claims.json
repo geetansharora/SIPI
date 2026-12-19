@@ -541,7 +541,7 @@
       "source": "I. Novak, B. Williams, J. R. Miller, G. J. Blando, N. Shannon, 'DC and AC Bias Dependence of MLCC Capacitors and its Temperature Dependence', DesignCon East 2011",
       "conditions": "1 uF 0603 16 V parts from six vendors in X5R and X7R; DC stepped 0.2 V over -20 to +20 V; AC 10 mVrms and 500 mVrms",
       "status": "verified",
-      "note": "Read from the paper's own conclusions, not from its plotted curves. The authors anonymise the vendors, which is why this site names no part's derating curve. This claim is the reason the panel takes the retained fraction as an input. Retrieved 12 September 2026 from the authors' paper archive. The link is http, not https: the https endpoint on that host returns 404, so an upgraded URL silently fails.",
+      "note": "Read from the paper's own conclusions, not from its plotted curves. The authors anonymise the vendors, which is why the panel ships no derating curve. This claim is the reason the panel takes the retained fraction as an input. Retrieved 12 September 2026 from the authors' paper archive. The link is http, not https: the https endpoint on that host returns 404, so an upgraded URL silently fails.",
       "source_title": "Novak et al. — DC and AC Bias Dependence of MLCC Capacitors, DesignCon East 2011",
       "source_url": "http://electrical-integrity.com/Paper_download_files/DCE11_200.pdf",
       "owner": "Geetansh",
@@ -4334,6 +4334,44 @@
       "owner": "Geetansh",
       "sourceCheckedBy": "Claude Opus 5.5",
       "sourceCheckedOn": "2026-10-31",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-216",
+      "statement": "One 22 uF 0603 X5R part rated at 6.3 V keeps about 7.4 uF, 34% of its marking, at 3.15 V DC.",
+      "pages": [
+        "power-integrity/real-capacitors"
+      ],
+      "source_type": "measured",
+      "source": "TDK product page, C1608X5R0J226M080AC, DC Bias Characteristic graph",
+      "conditions": "TDK reference data for one part number; TDK states it does not guarantee product characteristics",
+      "status": "verified",
+      "note": "Read from the data behind the graph on the manufacturer's own page: 22.0 uF at 0 V, 9.31 uF at 2.5 V, 7.41 uF at 3.15 V, 4.21 uF at 5 V. Supports the page's 35% example as realistic. It is one part, and the panel does not use it.",
+      "source_title": "TDK — C1608X5R0J226M080AC product page, with DC bias graph",
+      "source_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X5R0J226M080AC",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-19",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-217",
+      "statement": "At the same value and voltage, a larger MLCC case usually keeps more of its capacitance: 4.7 uF X7R parts at 12 V kept about 33% in 0805 and 73% in 1206.",
+      "pages": [
+        "power-integrity/real-capacitors"
+      ],
+      "source_type": "measured",
+      "source": "M. Fortunato, 'Temperature and Voltage Variation of Ceramic Capacitors, or Why Your 4.7uF Capacitor Becomes a 0.33uF Capacitor', Maxim Integrated (now Analog Devices), 4 December 2012, Table 2",
+      "conditions": "4.7 uF X7R parts at 12 V DC bias, data the author took from Murata's online tool",
+      "status": "verified",
+      "note": "The same table shows no further gain from 1210 to 1812, so it is a tendency and not a rule.",
+      "source_title": "Analog Devices — Temperature and Voltage Variation of Ceramic Capacitors",
+      "source_url": "https://www.analog.com/en/resources/technical-articles/temperature-and-voltage-variation-ceramic-capacitor.html",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-19",
       "humanReviewedBy": null,
       "humanReviewedOn": null
     }

@@ -55,12 +55,14 @@ concluded that "the bias dependence for the same nominal part from different ven
 be very different", that "bias sensitivity of X7R parts is not necessarily better than
 that of X5R parts, sometimes not even from the same vendor", and that beyond the
 immediate change there is a slower settling that moves capacitance "by as much as 25%
-over the course of a few minutes". Their Figure 4 shows ten samples of a single part
-number — one vendor, one order code — spreading visibly.
+over the course of a few minutes". Their Figure 4 shows the
+opposite within one vendor: ten samples of a single 1 uF part, with the initial tolerance
+removed, show "a tight distribution" of percentage loss. The spread that matters is
+between vendors and between parts.
 
 A panel that shipped one curve and labelled it "22 uF X5R" would therefore teach the
 wrong thing: that derating is a property you look up. It is a property you **bound**, per
-part, per vendor, per lot, from the curve your vendor publishes for the part you are
+part and per vendor, from the curve your vendor publishes for the part you are
 actually buying.
 
 So the panel takes `retained` from the reader, marks the published brackets on the
@@ -79,12 +81,13 @@ plotted curve by eye.
 two-dimensional surface because the same paper found "the DC bias sensitivity of
 capacitance does not depend on the temperature" — so the two effects multiply and a
 single retained fraction carries both without loss. That is a measured finding, cited,
-not a modelling convenience.
+not a modelling convenience, but it was measured over -5 to +70 degC only. Treat it as an
+approximation outside that range: TDK's reference data for one 22 uF 0603 X5R part falls
+12% from 25 to 85 degC without bias and under 1% with 3.15 V applied.
 
 **What the reference condition means.** A marked capacitance is measured at a stated
-condition, which for Class II MLCCs is set by JEITA RCR-2335. This repository does not
-hold a copy of that standard; the reference is recorded as a normative claim awaiting a
-licensed read, in `docs/claims.json`, and the page states the condition qualitatively
+condition of temperature, AC level and near-zero DC bias. This repository holds no
+licensed copy of a standard that fixes it, so the page states the condition qualitatively
 rather than quoting a clause.
 
 ## 5. Inductance
@@ -93,13 +96,15 @@ rather than quoting a clause.
 board builds: pads, traces, vias, and the plane return. The model adds them, and adds
 nothing else — no mutual coupling to neighbouring parts, no plane spreading inductance.
 
-For a via pair the site computes the loop exactly, from `K.viaLoopInductance`:
+For a via pair the site computes the loop from the two-wire line formula, in `K.viaLoopInductance`:
 
 ```
 L = length * (mu0/pi) * acosh( spacing / (2*radius) )
 ```
 
-which is the same helper M7-4 introduced, so the two panels cannot drift apart.
+It is exact per unit length for a long pair, and a good model when the planes and the part
+close the loop at each end. It neglects end effects, which grow as the spacing approaches
+the length. It is the same helper M7-4 introduced, so the two panels cannot drift apart.
 
 **The model does not derive `eslPart` from a published SRF.** It could — `L = 1/((2*pi*f0)^2*C)`
 is exact — but the published SRF is itself measured at the marked capacitance, so
@@ -118,6 +123,9 @@ Dielectric loss falls with frequency; metal loss rises as `sqrt(f)` from the ski
 `Rd`, `Rm` and `p` are chosen so the minimum lands at `fEsrMin` with value `esrMin`;
 the shape between is **illustrative** and the panel says so.
 
+ESR is also held **independent of DC bias**. Novak et al. support that at and above the
+SRF; below it, they find ESR changing with capacitance, and this model does not show that.
+
 The model applies **no temperature coefficient to ESR**, although Novak et al. found one
 at high frequency and around the piezoelectric resonance. Declining to model it is
 recorded here rather than hidden: a panel that showed a temperature-independent ESR
@@ -130,7 +138,8 @@ without saying so would be making a claim it had not earned.
   Lab C's job, and Lab C is where that lesson lives.
 - Not valid above the first structural resonance of the part body, where a lumped
   `R + L + C` stops describing an MLCC at all.
-- Not a source of derating figures. Clause 4.
+- Not a source of derating figures. Clause 4. The page quotes one published TDK point, with
+  its link (C-216), to show that the 35% example is realistic; the model does not use it.
 
 ## 8. Sources
 
@@ -145,6 +154,6 @@ without saying so would be making a claim it had not earned.
    capacitors?", capacitor FAQ. The polarization mechanism quoted in clause 4's prose:
    DC bias ties spontaneous polarization to the field direction and inhibits independent
    reversal. Retrieved 12 September 2026.
-3. JEITA RCR-2335 C:2014, the specification governing Class II MLCC characterisation.
-   **Not held.** Cited as the reference condition only, and recorded in `docs/claims.json`
-   as awaiting a licensed read.
+3. TDK product page for C1608X5R0J226M080AC (22 uF, 0603, X5R, 6.3 V), characteristic
+   graphs: DC bias, temperature and ESR. Reference data, which TDK says does not guarantee
+   product characteristics. Read 19 December 2026.

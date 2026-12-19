@@ -64,9 +64,9 @@
       actually reach the load. A PDN simulated from datasheet values is therefore
       answering a question about a different circuit — and not always a
       flattering one. Less capacitance raises the floor where that bank was
-      supposed to work, which is worse; but it also moves the resonance against
-      its neighbour, and a higher ESR damps it, which at that frequency is
-      better. Which way any given peak moves is a property of the network, not a
+      supposed to work, which is worse; but it also moves
+      the resonance up, and near the new resonance the impedance is lower than
+      the simulation says, which is better. Which way any given peak moves is a property of the network, not a
       rule you can apply in advance.
     </p>
   </div>
@@ -116,7 +116,7 @@
       <div class="ctl">
         <div class="ctl__head"><label for="rc-band">How well you know it</label><output id="rc-band-out" for="rc-band">± 15 points</output></div>
         <input type="range" id="rc-band" min="0" max="40" step="1" value="15">
-        <span class="ctl__note">Lot spread, vendor spread, and the slow settling after bias is applied</span>
+        <span class="ctl__note">Tolerance, vendor spread, and the slow settling after bias is applied</span>
       </div>
       <div class="ctl">
         <div class="ctl__head"><label for="rc-esl">Part ESL</label><output id="rc-esl-out" for="rc-esl">600 pH</output></div>
@@ -126,7 +126,7 @@
       <div class="ctl">
         <div class="ctl__head"><label for="rc-spacing">Return via spacing</label><output id="rc-spacing-out" for="rc-spacing">1.00 mm</output></div>
         <input type="range" id="rc-spacing" min="400" max="3000" step="50" value="1000">
-        <span class="ctl__note">1.6 mm board, 0.3 mm barrels — loop computed exactly, not estimated</span>
+        <span class="ctl__note">1.6 mm board, 0.3 mm barrels — loop from the two-wire line formula</span>
       </div>
     </div>
 
@@ -161,10 +161,10 @@
       board. High-density multilayer ceramic capacitors (MLCCs) rely on ferroelectric barium titanate dielectrics
       (such as X5R and X7R) to achieve enormous capacitance in tiny packages. But that high permittivity comes with
       a steep physical penalty: when exposed to an electric field from a DC working voltage, the crystal domains
-      saturate, and effective capacitance plummets by 40% to 70% or more. Add manufacturing tolerances, thermal shifts
-      across operating corners, decades of aging, and the parasitic loop inductance of surface vias, and that nominal
-      22 &#181;F part may deliver less than 6 &#181;F of real capacitance behind an ESL three times higher than the
-      vendor's component datasheet.
+      saturate, and effective capacitance can plummet by 40% to 70% or more. Add manufacturing tolerances, thermal shifts
+      across operating corners, ageing, and the parasitic loop inductance of surface vias, and that nominal
+      22 &#181;F part may deliver less than 6 &#181;F, behind a total inductance three times the part's
+      own ESL.
     </p>
 
     <p>
@@ -191,8 +191,9 @@
       <li><strong>Temperature.</strong> X7R holds ±15% over −55 to +125 °C; X5R
         holds the same band over a narrower range. That tolerance is on top of
         the bias effect, not instead of it.</li>
-      <li><strong>Initial tolerance.</strong> ±10% or ±20% is typical, and it is
-        the smallest of these four.</li>
+      <li><strong>Initial tolerance.</strong> ±10% or ±20% is typical. It is
+        fixed when the part is made, and for a high-density part at working
+        voltage it is usually much smaller than the bias loss.</li>
       <li><strong>Ageing.</strong> Class II dielectrics lose capacitance
         logarithmically with time from their last thermal reset — a few percent
         per decade of hours. Soldering resets it, so the clock starts at assembly.</li>
@@ -281,7 +282,7 @@
   <text class="lbl-ref" x="301.0" y="140.0" text-anchor="middle">little left to respond</text>
 </svg></div>
       </div>
-      <figcaption><b>The capacitance of an X5R or X7R part comes from the dielectric&#8217;s ability to respond, and a DC bias uses that ability up.</b> Top: an MLCC is a stack of thin ceramic layers between interleaved electrodes. Bottom: a magnified layer. The barium titanate in class II dielectrics is ferroelectric: it is made of small polarised regions (domains) that can re-orient. With only a small signal across it, they are free to swing back and forth with the signal, and that swing is the high permittivity on the data sheet. A DC bias drives most of them into line with the field and holds them there, so the small signal on top has little left to move, and the effective capacitance falls. A thinner layer puts more volts per micron across it at the same voltage, which is why a smaller case loses more at the same rating. Class I (C0G) ceramics do not work this way and barely move with bias. Schematic: real domains are not arrows on a grid.</figcaption>
+      <figcaption><b>The capacitance of an X5R or X7R part comes from the dielectric&#8217;s ability to respond, and a DC bias uses that ability up.</b> Top: an MLCC is a stack of thin ceramic layers between interleaved electrodes. Bottom: a magnified layer. The barium titanate in class II dielectrics is ferroelectric: it is made of small polarised regions (domains) that can re-orient. With only a small signal across it, they are free to swing back and forth with the signal, and that swing is the high permittivity on the data sheet. A DC bias drives most of them into line with the field and holds them there, so the small signal on top has little left to move, and the effective capacitance falls. A thinner layer puts more volts per micron across it at the same voltage, which is why a smaller case usually loses more at the same value. Class I (C0G) ceramics do not work this way and barely move with bias. Schematic: real domains are not arrows on a grid.</figcaption>
     </figure>
 
 
@@ -289,12 +290,19 @@
 
     <p>
       Take the 22&nbsp;µF part in the panel above, mounted with a 1&nbsp;mm
-      return via, and derate it to 35% of its marking — the kind of loss a
-      high-density Class II part can show at a real rail voltage. Its delivered
-      capacitance falls to 7.70&nbsp;µF, and because the self-resonant frequency
+      return via, and derate it to 35% of its marking (press <b>High-density,
+      today</b>). That is a realistic loss: TDK's reference data for one 22&nbsp;µF
+      0603 X5R part rated at 6.3&nbsp;V reads 7.4&nbsp;µF at 3.15&nbsp;V, which is 34% of
+      the marking. It is one part from one vendor, so use the curve for yours.
+    </p>
+
+    <p>
+      At 35%, the capacitance falls to 7.70&nbsp;µF, and because the self-resonant frequency
       goes as one over the square root of capacitance, its resonance climbs from
       800&nbsp;kHz to 1.352&nbsp;MHz. Now compare the impedance the board actually
-      has against the impedance a simulation using the marking predicts:
+      has against the impedance a simulation using the marking predicts. The part's own ESL is 600&nbsp;pH and its
+      ESR bottoms out at 3&nbsp;mΩ. The two largest ratios depend strongly on that
+      ESR; the change of direction does not:
     </p>
 
     <div class="table-scroll">
@@ -304,10 +312,10 @@
         <tr><th>Frequency</th><th>Marked</th><th>Derated</th><th>Ratio</th><th></th></tr>
       </thead>
       <tbody>
-        <tr><td>10 kHz</td><td>723.63 mΩ</td><td>2066.94 mΩ</td><td>2.856×</td><td>worse, by exactly the capacitance you lost</td></tr>
-        <tr><td>751 kHz</td><td>3.56 mΩ</td><td>19.33 mΩ</td><td>5.436×</td><td>worst point — the marked model resonates here and the part does not</td></tr>
+        <tr><td>10 kHz</td><td>723.63 mΩ</td><td>2066.94 mΩ</td><td>2.856×</td><td>worse, by almost exactly 1 ÷ the fraction left</td></tr>
+        <tr><td>751 kHz</td><td>3.56 mΩ</td><td>19.33 mΩ</td><td>5.436×</td><td>worst ratio — the marked model is close to its resonance and the part is not</td></tr>
         <tr><td>1.111 MHz</td><td>6.81 mΩ</td><td>6.81 mΩ</td><td>1.000×</td><td>crossover</td></tr>
-        <tr><td>1.380 MHz</td><td>10.79 mΩ</td><td>3.11 mΩ</td><td>0.288×</td><td>best point — now the part resonates and the model does not</td></tr>
+        <tr><td>1.380 MHz</td><td>10.80 mΩ</td><td>3.11 mΩ</td><td>0.288×</td><td>best ratio — now the part is close to resonance and the model is not</td></tr>
         <tr><td>20 MHz</td><td>225.80 mΩ</td><td>225.13 mΩ</td><td>0.997×</td><td>both inductive; the capacitance has stopped mattering</td></tr>
       </tbody>
     </table>
@@ -317,14 +325,14 @@
       Three things in that table are worth more than the headline. Well below
       resonance the ratio approaches <strong>exactly</strong> one over the
       retained fraction — 1/0.35 = 2.857, against 2.856 measured at 10 kHz —
-      because there the part is nothing but its capacitance, so losing 65% of it
-      costs you 65% of it and not a decibel more. Around the marked resonance
+      because there the part is nothing but its capacitance, so keeping
+      35% of it multiplies the impedance by 2.857, or 9.1&nbsp;dB. Around the marked resonance
       the error is <strong>5.44×</strong>, and
       it is large precisely because the marked model predicts a deep null that
-      the real part does not have. And a little higher up the error
-      <em>reverses</em>: at 1.380&nbsp;MHz the real part is
+      the actual capacitor does not have. And a little higher up the error
+      <em>reverses</em>: at 1.380&nbsp;MHz the actual capacitor is
       <strong>3.47× better</strong> than the marked model says, because now it
-      is the real part that is resonating.
+      is the one that is resonating.
     </p>
 
     <p>
@@ -344,7 +352,9 @@
       same nominal part differs markedly between them, that X7R is not reliably
       better than X5R — sometimes not even within one vendor — and that beyond
       the immediate change there is a slow settling worth as much as another 25%
-      over a few minutes. Ten samples of a single order code spread visibly.
+      over a few minutes. Ten samples of one 1&nbsp;µF part from a
+      single vendor, by contrast, lost nearly the same percentage once their
+      initial tolerance was removed: the big differences are between vendors.
       A panel that shipped one curve and called it &ldquo;22&nbsp;µF X5R&rdquo;
       would be teaching you that derating is something you look up. It is
       something you bound, from your vendor&rsquo;s curve, for the part you are
@@ -378,8 +388,7 @@
 
     <p>
       The part's own ESL for an 0402 is a few hundred picohenries. The loop it
-      sits in — pad, via down to the plane pair, along the planes, and back — is
-      routinely two to three times that. So the mounting dominates, and it is
+      sits in — pad, via down to the plane pair, along the planes, and back — often adds more than that again. So the mounting can dominate, and it is
       geometry rather than a purchasing decision.
     </p>
 
@@ -398,13 +407,14 @@
 
     <ul class="tight">
       <li><strong>Closed-loop output impedance</strong> — approximately resistive
-        inside the loop bandwidth and rising like an inductor above it. Modelling
-        it as R + jωL <em>from DC</em> gives it an enormous apparent inductance at
-        low frequency and invents a resonance against the bulk capacitors that no
-        real rail has.</li>
+        inside the loop bandwidth and rising like an inductor above it. If you model
+        it as R + jωL, take L from the loop bandwidth, not from the converter's power
+        inductor. The power inductor is far larger, and using it invents a resonance
+        against the bulk capacitors that the real rail does not have.</li>
       <li><strong>Load line</strong> — many high-current rails deliberately regulate
-        to a voltage that falls with load. That halves the apparent transient
-        excursion and reduces power at heavy load, at the cost of a DC window that
+        to a voltage that falls with load. That can
+        reduce the peak-to-peak transient excursion, ideally by up to half, and it
+        reduces power at heavy load, at the cost of a DC window that
         is now load-dependent. Static and dynamic budgets then have to be
         evaluated together rather than separately.</li>
     </ul>
@@ -456,10 +466,9 @@
     </p>
 
     <p>
-      <strong>Model the mounting, not the part.</strong> For the short, wide,
-      via-in-pad geometries this page assumes, the loop adds a few hundred
-      picohenries to a part whose own ESL is a few hundred — so datasheet ESL
-      alone understates the total by roughly two to three times. A long thin
+      <strong>Model the mounting, not the part.</strong> In the panel's default geometry, the loop
+      adds 1.20&nbsp;nH to a part whose own ESL is 0.6&nbsp;nH, so datasheet ESL alone
+      understates the total by about three times. A long thin
       trace to a distant via makes it much worse than that; a part mounted
       directly over a via pair with a thin dielectric underneath makes it
       better. The factor is geometry, so measure or extract yours rather than
@@ -469,9 +478,10 @@
     <div class="note">
       <b>Using this to find a fault</b>
       <ul class="tight">
-        <li><b>Measured impedance consistently above simulated.</b> Check bias
-          derating first. It is the largest single discrepancy and it is
-          systematic, not random.</li>
+        <li><b>Measured impedance above simulated, below a bank's resonance.</b>
+          Check bias derating first. It is often the largest single discrepancy, and
+          it is systematic, not random. The measured resonance sitting higher in
+          frequency than the simulated one is the same clue.</li>
         <li><b>A rail that degrades over temperature more than the silicon
           explains.</b> Class II dielectric moving with temperature.</li>
         <li><b>Two boards, same BOM, different peaks.</b> Mounting, or actual
@@ -524,9 +534,10 @@
     <h2 class="section-rule"><span>In the real world</span></h2>
 
     <p>
-      This page exists because PDN simulation has a systematic bias, and the bias
-      is always optimistic. Marked capacitance, flat ESR, datasheet ESL and an
-      ideal regulator each flatter the design a little, and they compound.
+      This page exists because a PDN simulated from datasheet values carries
+      systematic errors. Datasheet ESL and an ideal regulator usually flatter the
+      design. Marked capacitance and flat ESR can err either way, depending on the
+      frequency, as the table above shows for capacitance. And the errors combine.
     </p>
 
     <p>
@@ -552,6 +563,8 @@
       <h2 class="section-rule"><span>Sources</span></h2>
       <ul class="sources__list">
       <li><a href="http://electrical-integrity.com/Paper_download_files/DCE11_200.pdf" target="_blank" rel="noopener">Novak et al. — DC and AC Bias Dependence of MLCC Capacitors, DesignCon East 2011</a> <span class="src__for">C-19</span></li>
+      <li><a href="https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X5R0J226M080AC" target="_blank" rel="noopener">TDK — C1608X5R0J226M080AC product page, with DC bias graph</a> <span class="src__for">C-216</span></li>
+      <li><a href="https://www.analog.com/en/resources/technical-articles/temperature-and-voltage-variation-ceramic-capacitor.html" target="_blank" rel="noopener">Analog Devices — Temperature and Voltage Variation of Ceramic Capacitors</a> <span class="src__for">C-217</span></li>
       </ul>
       <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
     </section>
@@ -582,7 +595,7 @@
 </footer>
 
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/real-caps.js?v=0e4dd229" defer></script>
+<script src="../../js/viz/real-caps.js?v=d9436716" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>

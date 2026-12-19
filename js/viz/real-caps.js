@@ -65,7 +65,7 @@
       today: { retained: 0.35, band: 0.15, spacing: 1.0e-3,
         note: 'Today’s high-density Class II. The same paper finds X5R and X7R now "exhibit capacitance drops, which were previously seen mostly from Class III ceramics" — losses of 60% and beyond. The band is wide because the spread between vendors is wide.' },
       badmount: { retained: 0.35, band: 0.15, spacing: 3.0e-3,
-        note: 'Same derating, the return via moved 3 mm away. Mounting inductance now dominates the loop, the resonance falls, and the floor above it rises everywhere — a placement error that no choice of part recovers.' }
+        note: 'Same derating, the return via moved 3 mm away. Mounting inductance is now about three-quarters of the total, the resonance falls, and well above it the impedance rises by about 40% — a placement error that a different capacitance does not recover.' }
     };
 
     function mountL() { return K.viaLoopInductance(BOARD_T, VIA_R, p.spacing); }
@@ -126,7 +126,9 @@
 
       const P = K.plot(s, T, {
         x: { min: F_LO, max: F_HI, log: true, fmt: K.fmt.hz, title: 'frequency' },
-        y: { min: 1e-3, max: 1e2, log: true, fmt: K.fmt.ohm, title: '|Z|' }
+        /* Whole decades without the zeroes: "100.00 Ω" does not fit the left margin. */
+        y: { min: 1e-3, max: 1e2, log: true, title: '|Z|',
+             fmt: (z) => K.fmt.ohm(z).replace(/\.0+ /, ' ') }
       });
       P.grid();
 

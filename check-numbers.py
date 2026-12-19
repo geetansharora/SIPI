@@ -479,6 +479,14 @@ CLAIMS = [
     (P + "/real-capacitors", "ratio actually reached at 10 kHz",
      _rc_z(1e4, 22e-6 * 0.35, _RC_L) / _rc_z(1e4, 22e-6, _RC_L),
      r"against ([\d.]+) measured at 10 kHz", 3),
+    (P + "/real-capacitors", "35% retained, impedance rise (dB)",
+     20 * math.log10(1 / 0.35), r"by 2.857, or ([\d.]+) dB", 1),
+    (P + "/real-capacitors", "TDK 22 uF at 3.15 V: 7.41 uF, share of marking (%)",
+     100 * 7.40983 / 22.0, r"3.15 V, which is ([\d.]+)% of", 1),
+    (P + "/real-capacitors", "marked |Z| at 1.380 MHz (mohm)",
+     1e3 * _rc_z(1.38e6, 22e-6, _RC_L), r"1.380 MHz ([\d.]+) m", 0.05),
+    (P + "/real-capacitors", "mounting loop at 1 mm (nH)",
+     _via_loop(1.6, 0.15, 1.0), r"the loop adds ([\d.]+) nH", 1),
     # M4-6 · C8. The 20-80 to 10-90 ratio is waveform-dependent, and the
     # widely-repeated 0.6 is wrong for every shape people actually mean.
     (G + "/units-and-conventions", "20-80/10-90 for a Gaussian edge",

@@ -331,9 +331,10 @@
       </div>
 
       <p>
-        Getting this shape right matters more than it sounds. Modelling the regulator as a plain
-        series R + jωL <em>from DC</em> gives it an enormous apparent inductance at low frequency and
-        invents a violent resonance against the bulk capacitors that no real rail has. The loop is
+        Getting this shape right matters more than it sounds. The L here comes from the loop
+        bandwidth, not from the converter's power inductor. Using the power inductor instead, as if
+        there were no loop, gives far too much inductance and invents a violent resonance against
+        the bulk capacitors that the real rail does not have. The loop is
         precisely what prevents that, and a model that omits the loop omits the reason the low
         frequencies are quiet.
       </p>
@@ -350,7 +351,8 @@
       <p>
         <strong>A load line is a deliberate choice, not a defect.</strong> Many high-current rails
         regulate to a voltage that falls with load on purpose — adaptive voltage positioning. It
-        halves the apparent transient excursion by starting high at light load, and it reduces power
+        can reduce the peak-to-peak transient excursion, ideally by up to half, by starting high at
+        light load, and it reduces power
         at heavy load. The cost is that the DC window is now load-dependent, so the static and
         dynamic budgets have to be evaluated together rather than separately.
       </p>
