@@ -249,7 +249,7 @@
         The board's capacitance looks inductive through the balls and vias, resonating against the
         package's own capacitance.</li>
       <li><strong>Package against die.</strong> Package inductance against on-die capacitance, usually
-        in the low hundreds of megahertz. This is the first-droop resonance, and it is the one that
+        somewhere between about 50 and 200&#160;MHz, depending on the package and the die. This is the first-droop resonance, and it is the one that
         shows up as periodic jitter.</li>
     </ul>
 
@@ -303,9 +303,9 @@
     </p>
 
     <p>
-      <strong>Reduce the inductance that created it.</strong> Lower L lowers both the peak frequency
-      and √(L/C), which is the peak's height scale. This is the only lever that improves both at
-      once, and it is a layout and stackup change rather than a BOM one.</p>
+      <strong>Reduce the inductance that created it.</strong> Lower L lowers √(L/C), which is the
+      peak's height scale, and moves the peak up in frequency. It is a layout and stackup change
+      rather than a BOM one.</p>
 
     <p>
       <strong>Resist the instinct to fill gaps with new values.</strong> The classic failure is
@@ -355,9 +355,9 @@
         <li><strong>Raise C</strong> — lowers the peak <em>and</em> moves it down in frequency. Two
           effects, and the second is why "add capacitance" sometimes helps and sometimes relocates
           the problem onto something else.</li>
-        <li><strong>Lower L</strong> — lowers the peak and moves it <em>up</em>. The only lever that
-          improves the height without a frequency trade you might regret, and the hardest to
-          change, because it is geometry.</li>
+        <li><strong>Lower L</strong> — lowers the peak and moves it <em>up</em>. Of L, C and ESR, it
+          is the only one that lowers the peak without either raising the floor or dragging it
+          down in frequency, and the hardest to change, because it is geometry.</li>
       </ul>
 
       <p>
@@ -373,11 +373,11 @@
           the dips. Modern high-density designs often achieve a flatter impedance profile by populating multiple copies
           of a <em>single</em> well-mounted value (such as 1 &#181;F or 100 nF), or by restricting value steps to no more
           than a factor of 2 or 3 to keep anti-resonant peaks shallow and damped.</li>
-        <li><strong>Targeting critical ESR damping:</strong> For a parallel LC tank formed by inductance
+        <li><strong>Targeting ESR damping:</strong> For a parallel LC tank formed by inductance
           <span class="num">L</span> and capacitance <span class="num">C</span>, the characteristic tank impedance is
           <span class="num">Z<sub>tank</sub> = &#8730;(L / C)</span>. If the branch ESR satisfies
-          <span class="num">R &#8776; &#8730;(L / C)</span>, the tank is critically damped (<span class="num">Q &#8776; 1</span>),
-          and the anti-resonant peak collapses completely into a smooth transitional plateau. Replacing high-ESR electrolytic
+          <span class="num">R &#8776; &#8730;(L / C)</span>, the tank is well damped (<span class="num">Q &#8776; 1</span>; critical damping would be
+          <span class="num">Q = 0.5</span>), and the sharp anti-resonant peak flattens into a low, smooth hump. Replacing high-ESR electrolytic
           or tantalum capacitors with ultra-low-ESR MLCCs without compensating for this loss is the single most common reason
           a revised PCB suddenly fails radiated emissions or transient ripple tests.</li>
       </ul>
@@ -466,14 +466,14 @@
         {
           "label": "Less inductance",
           "correct": true,
-          "note": "Yes — the only lever that improves height and frequency together."
+          "note": "Yes — of L, C and ESR, the only one that lowers the peak and moves it up together."
         },
         {
           "label": "A larger case size",
           "note": "That mainly changes capacitance and bias behaviour, not the loop inductance that matters here."
         }
       ],
-      "why": "Write the peak as |Z| ≈ L/(R·C). Raising R lowers the peak and leaves its frequency alone. Raising C lowers it and drags it down in frequency. Lowering L lowers it and pushes it up — the only lever that improves both, and the hardest to change, because it is geometry rather than a part number."
+      "why": "Write the peak as |Z| ≈ L/(R·C). Raising R lowers the peak and leaves its frequency alone. Raising C lowers it and drags it down in frequency. Lowering L lowers it and pushes it up — of the three, the only one that does both, and the hardest to change, because it is geometry rather than a part number."
     }
   ]
 }

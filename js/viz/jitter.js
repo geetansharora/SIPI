@@ -1,9 +1,9 @@
 /* SI & PI — viz/jitter.js
  * The dual-Dirac model, drawn two ways: as a distribution, and as a bathtub.
  *
- * Exact. Bounded jitter collapses to two impulses separated by DJ_pp; random
+ * Exact. Bounded jitter collapses to two impulses separated by DJ(dd); random
  * jitter is Gaussian with RMS σ. The convolution is a pair of Gaussians, and
- *     TJ(BER) = DJ_pp + 2·Q(BER)·RJ_rms
+ *     TJ(BER) = DJ(dd) + 2·Q(BER)·RJ_rms
  * The bathtub is the same model read as an error rate against sampling position:
  *     BER(t) = ½ [ Q((t − DJ/2)/σ) + Q((UI − DJ/2 − t)/σ) ]
  *
@@ -160,8 +160,8 @@
     const p = { rj: 1.0, dj: 12, ui: 62.5, meas: 8 };   // meas = decades actually measured
 
     const PRESETS = {
-      typical: { rj: 1.0, dj: 12, meas: 8, note: 'Wide floor, steep walls: a link limited by bounded jitter, and that is the fixable kind.' },
-      noisy:   { rj: 2.6, dj: 6,  meas: 8, note: 'Narrow floor, shallow walls. This is a noise problem, and it is far more expensive.' },
+      typical: { rj: 1.0, dj: 12, meas: 8, note: 'Steep walls pushed in: a link limited by bounded jitter, and that is the fixable kind.' },
+      noisy:   { rj: 2.6, dj: 6,  meas: 8, note: 'Walls that lean over. This is a noise problem, and it is far more expensive.' },
       clean:   { rj: 0.5, dj: 5,  meas: 8, note: 'Both small. Note how little of the curve you would ever measure directly.' },
       deep:    { rj: 1.0, dj: 12, meas: 12, note: 'If you could measure to 1e-12 directly. At 16 GT/s one point takes about a minute — a whole curve takes days.' }
     };

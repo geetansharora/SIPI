@@ -318,7 +318,8 @@
 
     <p>
       <strong>Check the frequency extent against your edge, not your data rate.</strong> A file
-      that stops at 20 GHz cannot support a time-domain simulation with a 20 ps edge. The rule from
+      that stops at 20 GHz is marginal for a 20 ps edge: the knee, 0.5 / t<sub>r</sub>, is at
+      25 GHz. The rule from
       <a href="edge-rate-not-clock-rate.html">edge rate</a> applies directly: you need the model to
       be accurate up to roughly the knee.
     </p>
@@ -344,9 +345,11 @@
           α·length — if it is higher than the trace explains, look at roughness or the laminate.</li>
         <li><b>Ripple on S<sub>21</sub> with a regular period.</b> A reflection between two
           discontinuities. The period in frequency gives you the delay between them:
-          Δf = 1/(2T<sub>d</sub>), which tells you how far apart they are.</li>
+          Δf = 1/(2T<sub>d</sub>), where T<sub>d</sub> is the one-way delay between the two
+          discontinuities, which tells you how far apart they are.</li>
         <li><b>A deep narrow null.</b> A resonance — usually a via stub. Invert
-          f = c/(4L√D<sub>k</sub>) to get its length.</li>
+          f = c/(4L√D<sub>k</sub>) to get its length. Real pads lower the notch, so treat this as
+          the longest the stub can be.</li>
         <li><b>S<sub>11</sub> good at low frequency and bad above a few GHz.</b> The trace
           impedance is fine and a discontinuity is not. Transform to the time domain and look at
           where it is.</li>

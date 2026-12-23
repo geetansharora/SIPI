@@ -69,7 +69,7 @@
       The fourth level is listed for reference and is currently unused. These model labels do not
       claim validation against a published specification. Where a page states a
       specification claim, it is recorded in the
-      <a href="docs/claims.md">claim ledger</a> with its status. Of its 227 claims, 106 have been read against the source they cite, 121 have been narrowed to what their source supports, and none still awaits a source. None of the verified ones rests on the normative text of a standard; they rest on vendor documents, public announcements and measured data, and the source checks were made by an AI model, not by a person.
+      <a href="docs/claims.md">claim ledger</a> with its status. Of its 230 claims, 108 have been read against the source they cite, 122 have been narrowed to what their source supports, and none still awaits a source. None of the verified ones rests on the normative text of a standard; they rest on vendor documents, public announcements and measured data, and the source checks were made by an AI model, not by a person.
     </p>
     <p>
       <em>Kind</em> and <em>evidence</em> answer different questions. A deliberately
@@ -248,7 +248,7 @@
     <dl class="contract__body">
       <dt>Topology</dt><dd>Dual-Dirac: two impulses separated by DJ, convolved with a Gaussian.</dd>
       <dt>Reference planes</dt><dd>Receiver decision point.</dd>
-      <dt>Equations</dt><dd><ul class="tight"><li><code>BER(t)=0.5[Q((t-DJ/2)/s)+Q((UI-DJ/2-t)/s)]</code></li><li><code>TJ=DJpp+2*Q(BER)*RJrms</code></li></ul></dd>
+      <dt>Equations</dt><dd><ul class="tight"><li><code>BER(t)=0.5[Q((t-DJ/2)/s)+Q((UI-DJ/2-t)/s)]</code></li><li><code>TJ=DJdd+2*Q(BER)*RJrms</code></li></ul></dd>
       <dt>Units</dt><dd>UI, s</dd>
       <dt>Validity</dt><dd>Dual-Dirac is a FIT, not a measurement of the deterministic width.</dd>
       <dt>Numerics</dt><dd>erfc below x=3, asymptotic series above; explicit empty result when no interval meets the target.</dd>
@@ -546,18 +546,18 @@
       <h2>crosstalk</h2>
       <span class="model-tag model-tag--analytical">analytical model</span>
       <span class="ev ev--independent">independent</span>
-      <span class="contract__ver">v2.0 &#183; reviewed 2026-09-12</span>
+      <span class="contract__ver">v2.1 &#183; reviewed 2026-12-23</span>
     </div>
     <p class="contract__purpose">Show why near-end saturates and far-end accumulates.</p>
     <dl class="contract__body">
       <dt>Topology</dt><dd>Single coupled pair, uniform section, weak coupling.</dd>
       <dt>Reference planes</dt><dd>Both ends of the victim.</dd>
-      <dt>Equations</dt><dd><ul class="tight"><li><code>Kb=(Lm/L0+Cm/C0)/4</code></li><li><code>Kfe proportional to (Lm/L0-Cm/C0)</code></li></ul></dd>
+      <dt>Equations</dt><dd><ul class="tight"><li><code>Kb=(Lm/L0+Cm/C0)/4</code></li><li><code>Kfe proportional to (Cm/C0-Lm/L0)</code></li><li><code>FEXT=(V(t-Te)-V(t-To))/2, Te and To the even and odd mode delays</code></li></ul></dd>
       <dt>Units</dt><dd>ps, mV</dd>
       <dt>Validity</dt><dd>Weak coupling, ratios &lt;= 0.30. One aggressor, not a bus.</dd>
-      <dt>Numerics</dt><dd>Closed form superposition over the coupled length.</dd>
+      <dt>Numerics</dt><dd>Closed form superposition over the coupled length; the far end from the even/odd mode split, so it tends to Kfe*Td*dV/dt for weak coupling and never exceeds half the swing.</dd>
       <dt>Known limitations</dt><dd>Weak coupling, ratios &lt;= 0.30. One aggressor, not a bus.</dd>
-      <dt>Evidence</dt><dd>check-models.js — Crosstalk (FEXT cancels when the ratios are equal; NEXT saturates past tr/2tpd).</dd>
+      <dt>Evidence</dt><dd>check-models.js — Crosstalk (FEXT cancels when the ratios are equal; NEXT saturates past tr/2tpd; FEXT is negative on microstrip, matches the weak-coupling formula where it applies and never exceeds half the swing).</dd>
     </dl>
   </section>
   <section class="contract" id="d2dCompare">

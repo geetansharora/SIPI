@@ -85,7 +85,7 @@
   <text class="lbl" x="0" y="196">each L is the fence: balls, vias, bumps, plane spreading</text>
   <text class="lbl-sig" x="716" y="196" text-anchor="end">V(f) = I(f) &#215; Z(f)</text>
 </svg></div>
-    <figcaption><b>The PDN is an impedance, not a supply.</b> A digital circuit draws a broadband transient, and the wobble on the rail is that current multiplied by whatever the network presents at each frequency. What makes it hard is that Z(f) is built from physically separate hardware handing off from one stage to the next &#8212; and every handoff is a series inductance. Read the bands as ceilings rather than assignments: each stage stops working where its own inductance takes over, and past that the next stage down is on its own. The blunt corollary is marked in red. A first-droop problem &#8212; nanoseconds, hundreds of megahertz &#8212; cannot be fixed by a board capacitor, however many you add or however close they sit. The charge physically cannot get there in time.</figcaption>
+    <figcaption><b>The PDN is an impedance, not a supply.</b> A digital circuit draws a broadband transient, and the wobble on the rail is that current multiplied by whatever the network presents at each frequency. What makes it hard is that Z(f) is built from physically separate hardware handing off from one stage to the next &#8212; and every handoff is a series inductance. Read the bands as ceilings rather than assignments: each stage stops working where its own inductance takes over, and past that the next stage down is on its own. The blunt corollary is marked in red. A first-droop problem &#8212; nanoseconds, roughly 50 to 200&#160;MHz depending on the package and the die &#8212; cannot be fixed by a board capacitor, however many you add or however close they sit. The charge physically cannot get there in time.</figcaption>
   </figure>
 
   <div class="prose">
@@ -208,7 +208,7 @@
 
     <div class="note">
       <b>The most common wasted afternoon</b>
-      A first-droop problem — nanosecond timescale, hundreds of megahertz — cannot be fixed by adding
+      A first-droop problem — a few nanoseconds, roughly 50 to 200&#160;MHz depending on the package and the die — cannot be fixed by adding
       board capacitors, no matter how many or how close. The current has to come from on-die or
       in-package capacitance, because those are the only sources inside the inductive fence. Confirm
       which droop you have before you touch the BOM.
@@ -252,7 +252,7 @@
 
     <p>
       <strong>Then fix the thing that owns that band.</strong> The table above is a map of who can
-      help. Adding board ceramics to fix a 300 MHz droop is the classic wasted afternoon; the
+      help. Adding board ceramics to fix a 150 MHz droop is the classic wasted afternoon; the
       inductance of the balls and vias between the board and the die isolates the two completely.
     </p>
 

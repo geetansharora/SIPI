@@ -155,7 +155,7 @@
     "planes": "Receiver decision point.",
     "equations": [
       "BER(t)=0.5[Q((t-DJ/2)/s)+Q((UI-DJ/2-t)/s)]",
-      "TJ=DJpp+2*Q(BER)*RJrms"
+      "TJ=DJdd+2*Q(BER)*RJrms"
     ],
     "units": "UI, s",
     "validity": "Dual-Dirac is a FIT, not a measurement of the deterministic width.",
@@ -198,18 +198,19 @@
     "planes": "Both ends of the victim.",
     "equations": [
       "Kb=(Lm/L0+Cm/C0)/4",
-      "Kfe proportional to (Lm/L0-Cm/C0)"
+      "Kfe proportional to (Cm/C0-Lm/L0)",
+      "FEXT=(V(t-Te)-V(t-To))/2, Te and To the even and odd mode delays"
     ],
     "units": "ps, mV",
     "validity": "Weak coupling, ratios <= 0.30. One aggressor, not a bus.",
-    "numerics": "Closed form superposition over the coupled length.",
+    "numerics": "Closed form superposition over the coupled length; the far end from the even/odd mode split, so it tends to Kfe*Td*dV/dt for weak coupling and never exceeds half the swing.",
     "limitations": "Weak coupling, ratios <= 0.30. One aggressor, not a bus.",
-    "verified": "check-models.js — Crosstalk (FEXT cancels when the ratios are equal; NEXT saturates past tr/2tpd).",
+    "verified": "check-models.js — Crosstalk (FEXT cancels when the ratios are equal; NEXT saturates past tr/2tpd; FEXT is negative on microstrip, matches the weak-coupling formula where it applies and never exceeds half the swing).",
     "suites": [
       "Crosstalk"
     ],
-    "version": "2.0",
-    "reviewed": "2026-09-12"
+    "version": "2.1",
+    "reviewed": "2026-12-23"
   },
   "spectrum": {
     "kind": "exact",

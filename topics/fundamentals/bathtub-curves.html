@@ -68,7 +68,7 @@
 
   <!-- ───────────── the picture ───────────── -->
   <section class="instrument" data-viz="bathtub" aria-label="Interactive bathtub curve showing bit error rate against sampling position, with the measured region and the extrapolated region distinguished">
-    <script type="application/json" data-contract>{"kind":"analytical","evidence":"independent","purpose":"Show the measured region and the extrapolated region as different things.","equations":["BER(t)=0.5[Q((t-DJ/2)/s)+Q((UI-DJ/2-t)/s)]","TJ=DJpp+2*Q(BER)*RJrms"],"units":"UI, s","validity":"Dual-Dirac is a FIT, not a measurement of the deterministic width.","numerics":"erfc below x=3, asymptotic series above; explicit empty result when no interval meets the target.","limitations":"Dual-Dirac is a FIT, not a measurement of the deterministic width.","suites":["Bathtub","Empty results"],"version":"2.0","reviewed":"2026-09-12","panel":"bathtub"}</script>
+    <script type="application/json" data-contract>{"kind":"analytical","evidence":"independent","purpose":"Show the measured region and the extrapolated region as different things.","equations":["BER(t)=0.5[Q((t-DJ/2)/s)+Q((UI-DJ/2-t)/s)]","TJ=DJdd+2*Q(BER)*RJrms"],"units":"UI, s","validity":"Dual-Dirac is a FIT, not a measurement of the deterministic width.","numerics":"erfc below x=3, asymptotic series above; explicit empty result when no interval meets the target.","limitations":"Dual-Dirac is a FIT, not a measurement of the deterministic width.","suites":["Bathtub","Empty results"],"version":"2.0","reviewed":"2026-09-12","panel":"bathtub"}</script>
     <div class="instrument__bar">
       <span class="instrument__title">BER vs where you sample &#183; and how much of it you could actually measure</span>
         <span data-evidence="independent" data-model-version="2.0" class="model-tag model-tag--analytical" title="Dual-Dirac read as BER vs sampling position. Extrapolated below the measured floor.">analytical</span>
@@ -94,7 +94,7 @@
       <div class="ctl">
         <div class="ctl__head"><label for="bt-dj">Deterministic jitter</label><output id="bt-dj-out" for="bt-dj">12 ps</output></div>
         <input type="range" id="bt-dj" min="0" max="40" step="1" value="12">
-        <span class="ctl__note">Sets how wide the floor is</span>
+        <span class="ctl__note">Sets how far the walls are pushed in</span>
       </div>
       <div class="ctl">
         <div class="ctl__head"><label for="bt-meas">Measured down to</label><output id="bt-meas-out" for="bt-meas">1e-8</output></div>
@@ -132,8 +132,9 @@
       quickly, like 10⁻⁶ or 10⁻⁸) with a statistical model that
       extrapolates those measured walls down to the target BER. The
       extrapolation assumes the error distribution is Gaussian in the
-      tails — a reasonable assumption for random jitter, and a dangerous
-      one if a deterministic component is lurking. Knowing which part of
+      tails — a reasonable assumption for random jitter. Bounded jitter
+      fitted as random makes the extrapolated total pessimistic; something
+      rare, hiding below the depth you measured, makes it optimistic. Knowing which part of
       a bathtub curve is measurement and which part is extrapolation is
       the whole skill.
     </p>
@@ -248,20 +249,24 @@
 
     <p>
       The two halves of the curve tell you different things. The <strong>width of the floor</strong> is
-      set by the bounded jitter — the flat region shrinks by exactly DJ<sub>pp</sub>. The
-      <strong>slope of the walls</strong> is set by RJ: steeper walls mean less random jitter, and the
-      slope is what the fit extracts σ from. A curve with a wide floor and steep walls is a link with an
-      ISI problem you can fix; a narrow floor with shallow walls is a noise problem, and it is much more
+      set by the bounded jitter, which pushes both walls in: the flat region shrinks by its dual-Dirac
+      value, DJ(δδ), which is smaller than the peak-to-peak DJ unless the jitter really is two spikes.
+      The <strong>slope of the walls</strong> is set by RJ: steeper walls mean less random jitter, and
+      the slope is what the fit extracts σ from. Steep walls pushed in: deterministic, usually an ISI
+      problem you can find and fix. Walls that lean over: random, a noise problem, and much more
       expensive.
     </p>
 
     <p>
       Two failure modes to watch for. If the two walls have different slopes, the jitter is not
-      symmetric — usually duty cycle distortion or an asymmetric threshold — and a single-σ fit will be
-      wrong on at least one side. And if the floor never really flattens, there is a jitter component
-      that is not separating cleanly into bounded and unbounded, which almost always means crosstalk or
-      a periodic aggressor being mis-fitted as Gaussian. In that case the extrapolated number is
-      optimistic, and the amount it is optimistic by is not bounded either.
+      symmetric — the two edges have different slew rates, the distribution is lopsided, or a rare event
+      sits on one side — and a single-σ fit will be wrong on at least one side. (A fixed duty-cycle error
+      or an offset threshold moves the walls in but leaves their slopes equal.) And if the floor never
+      really flattens, there is a jitter component that is not separating cleanly into bounded and
+      unbounded, which usually means crosstalk or a periodic aggressor being fitted as Gaussian.
+      Counting bounded jitter as random makes the extrapolated total pessimistic. The optimistic case is
+      a different one: something rare, below the depth you measured, that the fit never saw — and the
+      amount it is optimistic by is not bounded.
     </p>
 
     <h2 class="section-rule"><span>Why this decides how your board behaves</span></h2>
@@ -270,10 +275,10 @@
       <li><strong>The floor width is your actual timing margin.</strong> Not the eye width — the
         eye shows the common cases, and the floor at your target BER shows what survives the rare
         ones. That is the number a sign-off report should carry.</li>
-      <li><strong>The two halves point at different fixes.</strong> A narrow floor with steep walls
-        is a deterministic problem: something bounded is eating the middle, and it can be found and
-        removed. A wide floor with shallow walls is a noise problem, and noise is much more
-        expensive to fix.</li>
+      <li><strong>The two halves point at different fixes.</strong> Steep walls pushed in are a
+        deterministic problem: something bounded is eating the middle, and it can be found and
+        removed. Walls that lean over are a noise problem, and noise is much more expensive to
+        fix.</li>
       <li><strong>It tells you whether more decades are cheap or expensive.</strong> Because the
         walls are so steep, going from 10<sup>−12</sup> to 10<sup>−15</sup> usually costs
         remarkably little margin. If it costs a lot on your link, the walls are shallower than they
@@ -293,19 +298,22 @@
     <p>
       <strong>Check the fit against the histogram, not just the residual.</strong> The fit assumes
       the tails are Gaussian. If there is a periodic component in there, it is not Gaussian — it is
-      arcsine-shaped, with hard edges — and a Gaussian fit to it extrapolates optimistically. Look
-      at the distribution before trusting the number that came out of it.
+      arcsine-shaped, with hard edges — and a Gaussian fit to it counts bounded jitter as random, so it
+      extrapolates pessimistically. The dangerous direction is the other one: a rare event below the
+      depth you measured, which no fit can see. Look at the distribution before trusting the number
+      that came out of it.
     </p>
 
     <p>
       <strong>Measure both walls and compare their slopes.</strong> They should match. If they do
-      not, the jitter is asymmetric — duty-cycle distortion or an offset threshold — and a single-σ
-      fit is wrong on at least one side. That asymmetry is easy to see on a bathtub and nearly
+      not, the jitter is asymmetric — different slew rates on the two edges, a lopsided
+      distribution, or a rare event on one side — and a single-σ fit is wrong on at least one side. A
+      fixed offset or duty-cycle error moves the walls in without changing their slopes. That asymmetry is easy to see on a bathtub and nearly
       invisible on an eye.
     </p>
 
     <p>
-      <strong>Spend your time budget where the curve says to.</strong> If the floor is narrow,
+      <strong>Spend your time budget where the curve says to.</strong> If the walls are pushed in,
       attack DJ: loss, reflections, crosstalk. If the walls are shallow, attack RJ: supply noise,
       reference clock quality, receiver bandwidth. Doing the wrong one is the most common way a
       week disappears.
@@ -315,11 +323,12 @@
       <b>Using this to find a fault</b>
       <ul class="tight">
         <li><b>A floor that never really flattens.</b> Something is not separating cleanly into
-          bounded and unbounded — usually crosstalk or a periodic aggressor being mis-fitted as
-          Gaussian. The extrapolated number is optimistic, and by an amount that is not bounded
-          either.</li>
-        <li><b>Walls with different slopes.</b> Asymmetric jitter. Check the crossing levels and
-          the duty cycle before anything else.</li>
+          bounded and unbounded — usually crosstalk or a periodic aggressor being fitted as
+          Gaussian. That makes the extrapolated number pessimistic. If it is instead a rare event
+          below your measured depth, the number is optimistic, by an amount that is not bounded.</li>
+        <li><b>Walls with different slopes.</b> Asymmetric jitter. Compare the rising and falling
+          slew rates and each edge&#8217;s histogram, and look for a rare event on one side. A
+          threshold offset or duty-cycle error alone shifts the walls, not their slopes.</li>
         <li><b>A curve that changes shape with the data pattern.</b> The DJ is data-dependent, so
           it is the channel. Correlate against run length.</li>
         <li><b>A measured curve far worse than the simulated one, only in the tails.</b> The
@@ -429,7 +438,7 @@
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/jitter.js?v=c1de2ff8" defer></script>
+<script src="../../js/viz/jitter.js?v=8577be2f" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>

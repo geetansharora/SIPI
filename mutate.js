@@ -56,6 +56,39 @@ const TIMEOUT_MS = 120000;
  */
 const MUTATIONS = [
   {
+    id: 'crosstalk-fext-sign',
+    file: 'js/viz/crosstalk.js',
+    find: 'return 0.5 * (edge(t - Te, tr) - edge(t - To, tr));',
+    with: 'return 0.5 * (edge(t - To, tr) - edge(t - Te, tr));',
+    suite: 'Crosstalk',
+    expect: 'microstrip far-end pulse goes down for a rising edge',
+    why: 'Until 22 Dec 2026 the crosstalk panel drew microstrip FEXT upwards for a rising edge, '
+       + 'against its own negative K_fe readout and the physics.',
+    active: true,
+  },
+  {
+    id: 'crosstalk-fext-drawn-flipped',
+    file: 'js/viz/crosstalk.js',
+    find: 'const fext = (t) => fextAt(',
+    with: 'const fext = (t) => -fextAt(',
+    suite: 'Crosstalk',
+    expect: 'the panel reads the microstrip far-end pulse as negative',
+    why: 'The 22 Dec 2026 sign bug was in draw(), not in the model function, so a check of the '
+       + 'function alone passed with it in place.',
+    active: true,
+  },
+  {
+    id: 'crosstalk-fext-unbounded',
+    file: 'js/viz/crosstalk.js',
+    find: 'return 0.5 * (edge(t - Te, tr) - edge(t - To, tr));',
+    with: 'return 0.5 * (cm - lm) * Td * dEdge(t - Td, tr);',
+    suite: 'Crosstalk',
+    expect: 'far-end pulse never exceeds half the aggressor swing',
+    why: 'Until 22 Dec 2026 the panel used the linear far-end formula at every length, and drew '
+       + '-1.4 V from a 1 V aggressor at 150 mm and 20 ps.',
+    active: true,
+  },
+  {
     id: 'repaint-becomes-rebuild',
     file: 'js/viz-kit.js',
     find: '    if (ev.detail.handled) return true;',

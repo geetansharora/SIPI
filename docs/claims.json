@@ -4374,6 +4374,63 @@
       "sourceCheckedOn": "2026-12-19",
       "humanReviewedBy": null,
       "humanReviewedOn": null
+    },
+    {
+      "id": "C-218",
+      "statement": "Murata measures the DC bias characteristics in its SimSurfing data with an AC signal of 0.5 Vrms (1 Vrms for parts of 10 uF or less rated 10 V and over), at 120 Hz for parts above 10 uF and 1 kHz otherwise, at 25 degC.",
+      "pages": [
+        "power-integrity/real-capacitors"
+      ],
+      "source_type": "vendor",
+      "source": "Murata, 'SimSurfing Multilayer Ceramic Capacitors Characteristics Viewer: Measurement Conditions', September 2022, section 3, DC Bias Characteristics",
+      "conditions": "One manufacturer's published test conditions; the document notes that some items use a different measuring voltage",
+      "status": "verified",
+      "note": "Read from the PDF on 22 Dec 2026. The same document's AC voltage characteristics sweep 0.01 to 2.0 Vrms. The page uses this as an example of the test level, not as a rule for every vendor.",
+      "source_title": "Murata — SimSurfing MLCC measurement conditions",
+      "source_url": "https://ds.murata.com/simsurfing_data/pdf/en-us/mlcc/sim_mlcc_measuringcond_e.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-22",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-219",
+      "statement": "With low AC excitation across the part, a Class II MLCC's capacitance may be up to 20-30% less than the standard test procedure gives.",
+      "pages": [
+        "power-integrity/real-capacitors"
+      ],
+      "source_type": "measured",
+      "source": "I. Novak, 'How Much Capacitance Do We Really Get?', Signal Integrity Journal, 2017",
+      "conditions": "Worst-case allowance in a 1 uF 0603 16 V example; the article gives no AC level for this factor, and multiplies it with the DC-bias factor",
+      "status": "verified",
+      "note": "The article budgets the AC factor as 0.7 to 1, separately from the DC factor. Read on signalintegrityjournal.com on 22 Dec 2026. The page calls it an allowance, not a measurement.",
+      "source_title": "Signal Integrity Journal — Novak, How Much Capacitance Do We Really Get?",
+      "source_url": "https://www.signalintegrityjournal.com/articles/457-how-much-capacitance-do-we-really-get",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-22",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-220",
+      "statement": "For one 4.7 uF 0805 16 V X5R part, the AC bias dependence was biggest with no DC bias and became very small as the DC bias approached the rated voltage; capacitance changed little until the AC level rose above about 50 mVrms.",
+      "pages": [
+        "power-integrity/real-capacitors"
+      ],
+      "source_type": "measured",
+      "source": "I. Novak, B. Williams, J. R. Miller, G. J. Blando, N. Shannon, 'DC and AC Bias Dependence of MLCC Capacitors and its Temperature Dependence', DesignCon East 2011, section on AC bias dependence (EPCI reprint)",
+      "conditions": "One part from one anonymised vendor (Vendor-F); the text gives no percentages",
+      "status": "scoped",
+      "note": "Read in the EPCI reprint of the paper on 22 Dec 2026. Scoped because it is one part, which is why the page says 'on the part they examined'.",
+      "source_title": "EPCI — DC and AC Bias Dependence of MLCC Capacitors (reprint)",
+      "source_url": "https://passive-components.eu/dc-and-ac-bias-dependence-of-mlcc-capacitors-including-temperature-dependence",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-22",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
     }
   ]
 }

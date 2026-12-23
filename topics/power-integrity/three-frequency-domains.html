@@ -68,7 +68,7 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>One load step &#183; three droops, three owners</span></div>
-    <div class="figure__body"><svg viewBox="0 0 700 250" role="img" aria-label="Rail voltage against time on a logarithmic axis after a load step, showing three separate droops at roughly one nanosecond, tens of nanoseconds and microseconds, each held up by a different part of the power delivery network.">
+    <div class="figure__body"><svg viewBox="0 0 700 250" role="img" aria-label="Rail voltage against time on a logarithmic axis after a load step, showing three separate droops at a few nanoseconds, tens of nanoseconds and microseconds, each held up by a different part of the power delivery network.">
   <g class="tick">
     <path d="M56,30 L56,196"/><path d="M56,196 L676,196"/>
     <path d="M180,30 L180,196" stroke="var(--grid)"/>
@@ -81,16 +81,16 @@
   <path class="dash" d="M56,186 L676,186" stroke="var(--alarm)" fill="none"/>
   <text class="lbl-bad" x="672" y="178" text-anchor="end">lower limit</text>
 
-  <path class="flow" d="M56,60 L150,60 C168,60 172,138 186,138 C200,138 206,74 222,72
-                         C250,70 286,70 300,70 C316,70 322,126 340,126 C358,126 366,78 386,76
-                         C420,74 450,74 470,74 C492,74 500,116 520,116 C542,116 556,66 584,62
+  <path class="flow" d="M56,60 L218,60 C236,60 240,138 254,138 C268,138 274,74 290,72
+                         C312,70 330,70 340,70 C356,70 362,126 380,126 C398,126 406,78 426,76
+                         C446,74 458,74 470,74 C492,74 500,116 520,116 C542,116 556,66 584,62
                          C620,58 650,60 676,60" stroke-width="2.2"/>
 
   <g>
-    <circle cx="186" cy="138" r="4" fill="var(--reflect)"/><text class="lbl-ref" x="186" y="156" text-anchor="middle">first droop</text>
-    <text class="lbl" x="186" y="170" text-anchor="middle">on-die C</text>
-    <circle cx="340" cy="126" r="4" fill="var(--reflect)"/><text class="lbl-ref" x="340" y="144" text-anchor="middle">second droop</text>
-    <text class="lbl" x="340" y="158" text-anchor="middle">package + board caps</text>
+    <circle cx="254" cy="138" r="4" fill="var(--reflect)"/><text class="lbl-ref" x="254" y="156" text-anchor="middle">first droop</text>
+    <text class="lbl" x="254" y="170" text-anchor="middle">on-die C</text>
+    <circle cx="380" cy="126" r="4" fill="var(--reflect)"/><text class="lbl-ref" x="380" y="144" text-anchor="middle">second droop</text>
+    <text class="lbl" x="380" y="158" text-anchor="middle">package + board caps</text>
     <circle cx="520" cy="116" r="4" fill="var(--reflect)"/><text class="lbl-ref" x="520" y="134" text-anchor="middle">third droop</text>
     <text class="lbl" x="520" y="148" text-anchor="middle">bulk caps, then the VRM</text>
   </g>
@@ -105,7 +105,7 @@
   <g class="tick"><path d="M56,30 L56,26" stroke="var(--signal)"/></g>
   <text class="lbl-sig" x="62" y="26">load step</text>
 </svg></div>
-    <figcaption><b>The rail does not sag once.</b> Apply a current step and it dips three times on three timescales, because each stage of the network runs out of stored charge before the next takes over. Each dip has a different owner and a different fix, and they barely overlap: the <b>first droop</b> at around a nanosecond is held up by on-die capacitance and can only be fixed on the die or in the package; the <b>second</b> at tens of nanoseconds belongs to package capacitors and board ceramics; the <b>third</b> at microseconds is bulk capacitance and then the regulator's control loop. This is why identifying which droop you have is the first move. A first-droop problem cannot be fixed with a board capacitor no matter how many you add or how close they sit &#8212; the inductance between the board and the die is a fence, and the charge simply cannot get there in time.</figcaption>
+    <figcaption><b>The rail does not sag once.</b> Apply a current step and it dips three times on three timescales, because each stage of the network runs out of stored charge before the next takes over. Each dip has a different owner and a different fix, and they barely overlap: the <b>first droop</b> at a few nanoseconds is held up by on-die capacitance and can only be fixed on the die or in the package; the <b>second</b> at tens of nanoseconds belongs to package capacitors and board ceramics; the <b>third</b> at microseconds is bulk capacitance and then the regulator's control loop. This is why identifying which droop you have is the first move. A first-droop problem cannot be fixed with a board capacitor no matter how many you add or how close they sit &#8212; the inductance between the board and the die is a fence, and the charge simply cannot get there in time.</figcaption>
   </figure>
 
   <div class="prose">
@@ -114,7 +114,7 @@
     <p>
       When you capture a high-speed load transient on an oscilloscope, you do not see a single, smooth voltage
       sag. Instead, you see a jagged sequence of three distinct dips unfolding across vastly different timescales:
-      one in the first nanosecond, another tens of nanoseconds later, and a third stretching across microseconds.
+      one within the first few nanoseconds, another tens of nanoseconds later, and a third stretching across microseconds.
       To an untrained eye, this looks like random ringing or chaotic noise. But it is actually an orderly
       organizational chart of the system's power architecture.
     </p>
@@ -124,7 +124,7 @@
       capacitors, package planes, and on-die capacitors each &ldquo;own&rdquo; a specific frequency band. Because each
       tier is separated from the transistors by a different amount of physical distance and loop inductance, each
       tier runs out of stored charge before the next slower, larger tier can respond. Knowing which hardware tier
-      governs each timescale is the most critical diagnostic rule in PI: an engineer who tries to solve a 1 ns droop
+      governs each timescale is the most critical diagnostic rule in PI: an engineer who tries to solve a droop lasting a few nanoseconds
       with a board capacitor will spend weeks achieving nothing, because that event sits entirely outside the board's
       jurisdiction.
     </p>
@@ -174,7 +174,7 @@
       <table class="data">
         <thead><tr><th>Droop</th><th>Timescale</th><th>Frequency</th><th>Held up by</th><th>Fixed by</th></tr></thead>
         <tbody>
-          <tr><td>First</td><td>~1 ns</td><td>hundreds of MHz</td><td>on-die capacitance</td><td>die and package only</td></tr>
+          <tr><td>First</td><td>a few ns</td><td>about 50 to 200&#160;MHz</td><td>on-die capacitance</td><td>die and package only</td></tr>
           <tr><td>Second</td><td>~10–100 ns</td><td>tens of MHz</td><td>package caps, board ceramics</td><td>package, board mounting</td></tr>
           <tr><td>Third</td><td>~1–10 µs</td><td>~100 kHz</td><td>bulk caps, then the VRM</td><td>bulk capacitance, VRM loop</td></tr>
         </tbody>

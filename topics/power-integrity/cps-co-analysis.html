@@ -91,7 +91,7 @@
   <circle cx="474" cy="98" r="13" fill="var(--alarm)" opacity=".22"/>
   <text class="lbl-bad" x="218" y="168" text-anchor="middle">first-droop peak</text>
   <text class="lbl" x="218" y="182" text-anchor="middle">package L × on-die C</text>
-  <text class="lbl" x="218" y="196" text-anchor="middle">low hundreds of MHz</text>
+  <text class="lbl" x="218" y="196" text-anchor="middle">about 50–200 MHz</text>
   <text class="lbl-bad" x="474" y="168" text-anchor="middle">second peak</text>
   <text class="lbl" x="474" y="182" text-anchor="middle">board C × package L</text>
   <text class="lbl" x="474" y="196" text-anchor="middle">tens of MHz</text>
@@ -211,8 +211,8 @@
       <li><strong>The missing peak is not visible as missing.</strong> A truncated model produces a
         clean curve. There is no error message and no discontinuity — just a resonance that is not
         there.</li>
-      <li><strong>It is the peak that hurts.</strong> The package-to-die handoff sits in the
-        hundreds of megahertz, which is where a modern core's di/dt has real energy.</li>
+      <li><strong>It is the peak that hurts.</strong> The package-to-die handoff sits at
+        roughly 50 to 200&#160;MHz, depending on the package and the die, which is where a modern core's di/dt has real energy.</li>
       <li><strong>Assign ownership across the boundary.</strong> Board, package, and die teams often
         own separate models, so an interface resonance can surface late unless one person owns the
         combined result.</li>

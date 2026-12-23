@@ -142,7 +142,8 @@
     <p>
       Sometimes there is. Duty-cycle distortion moves an edge by a fixed amount. The ISI from a
       channel has a worst data pattern, and once you have found it, no pattern is worse. These are
-      <strong>bounded</strong>, and a peak-to-peak number describes them completely.
+      <strong>bounded</strong>, so a peak-to-peak number sets their worst case, though not how often
+      each value turns up.
     </p>
 
     <p>
@@ -259,7 +260,7 @@
     </div>
 
     <div class="eq">
-      <i class="var">TJ</i>(BER) = <i class="var">DJ</i><sub>pp</sub> + 2·<i class="var">Q</i>(BER)·<i class="var">RJ</i><sub>rms</sub>
+      <i class="var">TJ</i>(BER) = <i class="var">DJ</i>(δδ) + 2·<i class="var">Q</i>(BER)·<i class="var">RJ</i><sub>rms</sub>
       <span class="cap">Q = 7.034 at BER 10⁻¹², so the multiplier on RJ is 14.07σ. At 10⁻¹⁵ it is 15.88σ. Three extra decades of reliability cost you less than two extra sigma — the Gaussian tail is that steep.</span>
     </div>
 
@@ -351,7 +352,7 @@
       </p>
 
       <div class="eq">
-        <span class="eq__main">TJ(BER) = DJ<sub>pp</sub> + 2 · <i class="var">Q</i>(BER) · RJ<sub>rms</sub></span>
+        <span class="eq__main">TJ(BER) = DJ(δδ) + 2 · <i class="var">Q</i>(BER) · RJ<sub>rms</sub></span>
         <span class="eq__note">Q is the number of standard deviations for that BER — 7.03 at 1e-12, 7.94 at 1e-15</span>
       </div>
 
@@ -447,7 +448,7 @@
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/jitter.js?v=c1de2ff8" defer></script>
+<script src="../../js/viz/jitter.js?v=8577be2f" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>

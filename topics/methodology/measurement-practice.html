@@ -416,11 +416,13 @@
       <p>
         How far the approximation can be trusted is a question with a number
         attached, rather than a matter of intuition — and the useful range is relatively narrow.
-        To first order the simplified form overstates |Z| by 2|Z| ⁄ Z₀, so on a
+        To first order the simplified form <em>understates</em> |Z| by 2|Z| ⁄ Z₀:
+        it leaves out the divisor 1 − S₂₁, which is smaller than 1. So on a
         50 Ω instrument the error reaches <b>1% at 0.253 Ω</b> and <b>10% at
-        2.78 Ω</b>. At 1 Ω it is already <b>3.85%</b> wrong. Below a few hundred
-        milliohms — the range a PDN actually lives in — the two agree to 0.4% or
-        better and the choice genuinely does not matter. Above about a quarter of
+        2.78 Ω</b>. At 1 Ω it is already <b>3.85%</b> wrong, reading about
+        0.96 Ω. Below about 0.1 Ω — where many PDN targets sit — the two agree to
+        0.4% or better and the choice genuinely does not matter; at 0.3 Ω the gap
+        is already about 1.2% (resistive part). Above about a quarter of
         an ohm, use the full expression; it costs one division.
       </p>
 

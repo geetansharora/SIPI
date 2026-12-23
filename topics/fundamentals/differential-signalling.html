@@ -59,8 +59,8 @@
     <!-- share:head:start --><div class="share share--head" data-share data-share-url="https://sipi.work/topics/fundamentals/differential-signalling.html" data-share-title="Differential Signaling: Common Mode and Mode Conversion"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fdifferential-signalling.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fdifferential-signalling.html&amp;text=Differential%20Signaling%3A%20Common%20Mode%20and%20Mode%20Conversion" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=Differential%20Signaling%3A%20Common%20Mode%20and%20Mode%20Conversion&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fdifferential-signalling.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:head:end -->
     <p class="answer">
       Sending a signal on two wires instead of one buys you two things: noise that hits both
-      wires equally cancels out, and the return current has a defined path instead of wandering
-      through a plane. Both benefits depend entirely on the two halves being
+      wires equally cancels out, and the two halves&#8217; return currents are equal and opposite,
+      so they largely cancel instead of wandering through a plane. Both benefits depend entirely on the two halves being
       <em>identical</em> &#8212; and the interesting failures are all about what happens when
       they are not.
     </p>
@@ -225,10 +225,11 @@
       <li><strong>Noise that hits both wires equally cancels.</strong> Subtracting removes anything
         common to both — plane noise, an external field, a shared ground shift. This is the benefit
         people quote.</li>
-      <li><strong>The return current has somewhere defined to go.</strong> The current going out on
-        one wire comes back on the other, so the loop is the gap between the pair rather than
-        whatever route the plane offered. A smaller, defined loop radiates less and is less
-        susceptible.</li>
+      <li><strong>The return currents largely cancel.</strong> Over a nearby plane, each line&#8217;s
+        return current flows mostly in the plane beneath it. The two returns are equal and opposite,
+        so they largely cancel, and little net current is left to wander through the plane. (Only with
+        no nearby plane, as in a twisted pair, does the current going out on one wire simply come back
+        on the other.) Fields that cancel close to the pair radiate less and pick up less.</li>
     </ul>
 
     <p>

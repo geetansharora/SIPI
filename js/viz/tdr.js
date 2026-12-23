@@ -20,7 +20,7 @@
     resolve: { set: { via2: true, gap: 10, tr: 10 },
       note: 'The same two vias with a 10 ps edge. Now the edge is shorter than the 20 ps between their reflections, and they separate. Resolution is set by the edge, not by the sample rate. The ripple after them is real: an edge this fast bounces back and forth between the two vias before it leaks away.' },
     neck: { set: { via: 'none', zs: 35, sps: 10 },
-      note: 'A 35 Ω neck only 10 ps long. It is shorter than the edge, so the reading never reaches 35 Ω: it bottoms out well above it. A short feature’s apparent impedance is not its real one. Lengthen the section and watch the reading settle at the true value.' },
+      note: 'A 35 Ω neck only 10 ps long. Its 20 ps round trip is shorter than the 35 ps edge, so the reading never reaches 35 Ω: it bottoms out well above it. A short feature’s apparent impedance is not its real one. Lengthen the section and watch the reading settle at the true value.' },
     mask: { set: { via: 'none', zs: 30, sps: 150, load: 'r', rl: 70 },
       note: 'A 30 Ω section, then a 70 Ω load behind it. The section reads correctly, but what follows it is seen through its two boundaries, and the first level the load shows is not 70 Ω. That is masking: everything after a large mismatch is distorted by it, and only layer peeling or a model recovers it.' },
     loss: { set: { via: 'none', loss: 1.5, len1: 3, len2: 3 },

@@ -676,11 +676,76 @@ suite('Crosstalk — FEXT cancellation and NEXT saturation', () => {
     const Td = len * TPD;
     return { Td, Kb: 0.25 * (lm + cm), Kfe: 0.5 * (cm - lm), satLen: tr / (2 * TPD) };
   };
-  // INDEPENDENT: balanced ratios must cancel the far-end term exactly
-  ok('FEXT is exactly zero when the coupling ratios match',
-     model(0.14, 0.14, 25, 100).Kfe === 0);
-  ok('FEXT changes sign with the ratio imbalance',
-     Math.sign(model(0.14, 0.105, 25, 100).Kfe) === -Math.sign(model(0.105, 0.14, 25, 100).Kfe));
+  /* INDEPENDENT: balanced ratios must cancel the far-end term exactly, and swapping
+     the imbalance must flip its sign. Asked of the module's own far-end function, not
+     of a local restatement (which no change to the module could ever fail). */
+  {
+    const fx = MODELS.crosstalkFext, Td = 25 * TPD;
+    let mx = 0;
+    for (let i = 0; i <= 2000; i++) mx = Math.max(mx, Math.abs(fx((i / 2000) * (2 * Td + 200), 0.14, 0.14, Td, 100)));
+    ok('FEXT is exactly zero when the coupling ratios match', mx === 0, `largest ${mx}`);
+    const at = Td + 50;
+    ok('FEXT changes sign with the ratio imbalance',
+       Math.sign(fx(at, 0.14, 0.105, Td, 100)) === -Math.sign(fx(at, 0.105, 0.14, Td, 100)) && fx(at, 0.14, 0.105, Td, 100) !== 0);
+  }
+
+  /* The drawn far-end waveform. Since 22 Dec 2026 the module builds it from the
+     even/odd mode split, so restating that here would prove nothing. Instead:
+     INDEPENDENT (closed-form limit): while the mode delay difference is much
+     shorter than the edge it must reduce to the classic weak-coupling result,
+     V_fe = 1/2 (Cm/C0 - Lm/L0) * Td * dV/dt, which is NEGATIVE on microstrip for
+     a rising edge. (The module drew it positive until 22 Dec 2026.)
+     INDEPENDENT (physical bound): a matched, lossless pair cannot put more than
+     half the aggressor swing on the victim's far end, at any length or edge. */
+  {
+    const fx = MODELS.crosstalkFext;
+    const peak = (lm, cm, len, tr) => {
+      const Td = len * TPD; let pk = 0;
+      for (let i = 0; i <= 8000; i++) {
+        const t = (i / 8000) * (2 * Td + 2 * tr);
+        const v = fx(t, lm, cm, Td, tr);
+        if (Math.abs(v) > Math.abs(pk)) pk = v;
+      }
+      return pk;
+    };
+    const linear = (lm, cm, len, tr) => 0.5 * (cm - lm) * len * TPD * (0.5 * Math.PI / tr);
+    const dm = peak(0.14, 0.105, 25, 100), lin = linear(0.14, 0.105, 25, 100);
+    ok('microstrip far-end pulse goes down for a rising edge',
+       dm < 0 && lin < 0, `drawn ${fmt(dm * 1e3)} mV, weak-coupling ${fmt(lin * 1e3)} mV`);
+    nearRel('drawn far-end peak matches the weak-coupling formula where it applies', dm, lin, 0.03);
+    const ds = peak(0.105, 0.14, 25, 100);
+    ok('with the capacitive ratio larger the far-end pulse goes up', ds > 0, `drawn ${fmt(ds * 1e3)} mV`);
+    let worst = 0;
+    for (const len of [5, 25, 75, 150]) for (const tr of [20, 35, 100, 600])
+      for (const [lm, cm] of [[0.14, 0.105], [0.3, 0], [0, 0.3], [0.26, 0.195]])
+        worst = Math.max(worst, Math.abs(peak(lm, cm, len, tr)));
+    ok('far-end pulse never exceeds half the aggressor swing', worst <= 0.5 + 1e-9,
+       `largest ${fmt(worst * 1e3)} mV per volt`);
+    const sat = peak(0.14, 0.105, 150, 20);
+    ok('at 150 mm and 20 ps the far-end pulse flattens at half the swing, downward',
+       sat <= -0.49 && sat >= -0.5 - 1e-9,
+       `drawn ${fmt(sat * 1e3)} mV; the linear formula would give ${fmt(linear(0.14, 0.105, 150, 20) * 1e3)} mV`);
+  }
+
+  /* The panel itself, not just its model function: the 22 Dec 2026 sign bug was in
+     draw(), which the function-level checks above cannot see. Mount the module with
+     the kit's drawing calls stubbed out and read the FEXT readout it writes. */
+  {
+    const saved = {};
+    for (const k of ['axisMemo', 'stickyAxis', 'canvas', 'plot', 'text', 'line', 'mount']) saved[k] = K[k];
+    const els = {}, el = () => ({ style: {}, setAttribute() {}, addEventListener() {} });
+    const root = { querySelector: (q) => els[q] || (els[q] = el()), querySelectorAll: () => [] };
+    const plot = { box: { L: 0, R: 1, T: 0, B: 1 }, X: () => 0, Y: () => 0, trace() {}, frame() {} };
+    plot.grid = () => plot;
+    Object.assign(K, {
+      axisMemo: () => ({}), stickyAxis: (m, k, lo, hi) => ({ min: lo, max: hi }), canvas: () => ({ ctx: {} }),
+      plot: () => plot, text() {}, line() {},
+      mount: (o) => ({ render: () => o.draw({}), teardown() {} })
+    });
+    try { SIPI.viz.crosstalk(root); } finally { Object.assign(K, saved); }
+    const shown = parseFloat(root.querySelector('[data-out="fext"]').textContent);
+    nearAbs('the panel reads the microstrip far-end pulse as negative', shown, -47, 2, ' mV');
+  }
 
   // NEXT peak from the waveform, which is what the readout must report
   const nextPeak = (lm, cm, len, tr) => {

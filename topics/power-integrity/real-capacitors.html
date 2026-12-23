@@ -169,8 +169,8 @@
 
     <p>
       A 100 nF 0402 capacitor is characterised at a specific voltage,
-      temperature and signal level — usually near zero bias, 25 °C and a small
-      AC excitation. Your rail is none of those.
+      temperature and signal level — usually near zero bias, 25 °C and a fixed
+      AC test signal of 0.5 or 1&nbsp;V<sub>rms</sub>. Your rail is none of those.
     </p>
 
     <p>
@@ -198,6 +198,18 @@
         logarithmically with time from their last thermal reset — a few percent
         per decade of hours. Soldering resets it, so the clock starts at assembly.</li>
     </ul>
+
+    <p>
+      <strong>The signal level matters too.</strong> Vendors usually measure bias curves with a test
+      signal of 0.5 or 1&nbsp;V<sub>rms</sub>; Murata, for example, uses 0.5&nbsp;V<sub>rms</sub> at
+      120&nbsp;Hz for its parts above 10&nbsp;&#181;F. A decoupling capacitor on a quiet rail sees
+      only millivolts of ripple, and with a signal that small a Class&nbsp;II part delivers less:
+      Istvan Novak allows for up to 20&ndash;30% less than the standard test gives. He and his
+      co-authors also found, on the part they examined, that this effect is largest with no DC bias
+      and becomes very small as the bias approaches the rated voltage, so multiplying the two worst
+      cases together is likely to overstate the loss. It is one more reason to set <em>Capacitance retained</em> from a curve taken near
+      your own bias and ripple, or from your own measurement, rather than from the marking.
+    </p>
 
     <div class="note">
       <b>The practical consequence</b>
@@ -230,7 +242,7 @@
   <text class="lbl-sig" x="33.0" y="11.0" text-anchor="middle">+</text>
   <text class="lbl-ref" x="367.0" y="11.0" text-anchor="middle">&#8722;</text>
 </svg></div>
-        <div><span class="figure__label">one layer, magnified</span><svg viewBox="0 0 400 148" role="img" aria-label="Two magnified dielectric layers. With only a small signal applied, the polarised domains point in random directions and are free to swing with the signal. At rated DC bias most domains are pinned along the field, so they barely respond to the signal and the effective permittivity falls.">
+        <div><span class="figure__label">one layer, magnified</span><svg viewBox="0 0 400 148" role="img" aria-label="Two magnified dielectric layers. With no DC bias, the polarised domains point in random directions and are free to swing with the signal. At rated DC bias most domains are pinned along the field, so they barely respond to the signal and the effective permittivity falls.">
   <defs><marker id="dm-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="copper"/></marker><marker id="dm-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="copper-2"/></marker><marker id="dm-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="plane"/></marker></defs>
   <rect x="14" y="18" width="170" height="8" class="copper"/>
   <rect x="14" y="104" width="170" height="8" class="copper-2"/>
@@ -274,7 +286,7 @@
   <path d="M313.6,81.0 L315.4,99.0" class="flow" style="stroke: var(--ink-2); stroke-width: 1.4" marker-end="url(#dm-k)"/>
   <path d="M343.7,81.2 L340.3,98.8" class="flow" style="stroke: var(--ink-2); stroke-width: 1.4" marker-end="url(#dm-k)"/>
   <path d="M369.6,81.0 L369.4,99.0" class="flow" style="stroke: var(--ink-2); stroke-width: 1.4" marker-end="url(#dm-k)"/>
-  <text class="lbl-hi" x="99.0" y="12.0" text-anchor="middle">small signal only</text>
+  <text class="lbl-hi" x="99.0" y="12.0" text-anchor="middle">no DC bias</text>
   <text class="lbl-hi" x="301.0" y="12.0" text-anchor="middle">at rated DC bias</text>
   <text class="lbl-sig" x="99.0" y="128.0" text-anchor="middle">domains free to follow the signal</text>
   <text class="lbl-sig" x="99.0" y="140.0" text-anchor="middle">high permittivity</text>
@@ -282,7 +294,7 @@
   <text class="lbl-ref" x="301.0" y="140.0" text-anchor="middle">little left to respond</text>
 </svg></div>
       </div>
-      <figcaption><b>The capacitance of an X5R or X7R part comes from the dielectric&#8217;s ability to respond, and a DC bias uses that ability up.</b> Top: an MLCC is a stack of thin ceramic layers between interleaved electrodes. Bottom: a magnified layer. The barium titanate in class II dielectrics is ferroelectric: it is made of small polarised regions (domains) that can re-orient. With only a small signal across it, they are free to swing back and forth with the signal, and that swing is the high permittivity on the data sheet. A DC bias drives most of them into line with the field and holds them there, so the small signal on top has little left to move, and the effective capacitance falls. A thinner layer puts more volts per micron across it at the same voltage, which is why a smaller case usually loses more at the same value. Class I (C0G) ceramics do not work this way and barely move with bias. Schematic: real domains are not arrows on a grid.</figcaption>
+      <figcaption><b>The capacitance of an X5R or X7R part comes from the dielectric&#8217;s ability to respond, and a DC bias uses that ability up.</b> Top: an MLCC is a stack of thin ceramic layers between interleaved electrodes. Bottom: a magnified layer. The barium titanate in class II dielectrics is ferroelectric: it is made of small polarised regions (domains) that can re-orient. With no DC bias, they are free to swing back and forth with the test signal, and that swing is the high permittivity on the data sheet. A DC bias drives most of them into line with the field and holds them there, so the small signal on top has little left to move, and the effective capacitance falls. A thinner layer puts more volts per micron across it at the same voltage, which is why a smaller case usually loses more at the same value. Class I (C0G) ceramics do not work this way and barely move with bias. Schematic: real domains are not arrows on a grid.</figcaption>
     </figure>
 
 
@@ -565,6 +577,9 @@
       <li><a href="http://electrical-integrity.com/Paper_download_files/DCE11_200.pdf" target="_blank" rel="noopener">Novak et al. — DC and AC Bias Dependence of MLCC Capacitors, DesignCon East 2011</a> <span class="src__for">C-19</span></li>
       <li><a href="https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X5R0J226M080AC" target="_blank" rel="noopener">TDK — C1608X5R0J226M080AC product page, with DC bias graph</a> <span class="src__for">C-216</span></li>
       <li><a href="https://www.analog.com/en/resources/technical-articles/temperature-and-voltage-variation-ceramic-capacitor.html" target="_blank" rel="noopener">Analog Devices — Temperature and Voltage Variation of Ceramic Capacitors</a> <span class="src__for">C-217</span></li>
+      <li><a href="https://ds.murata.com/simsurfing_data/pdf/en-us/mlcc/sim_mlcc_measuringcond_e.pdf" target="_blank" rel="noopener">Murata — SimSurfing MLCC measurement conditions</a> <span class="src__for">C-218</span></li>
+      <li><a href="https://www.signalintegrityjournal.com/articles/457-how-much-capacitance-do-we-really-get" target="_blank" rel="noopener">Signal Integrity Journal — Novak, How Much Capacitance Do We Really Get?</a> <span class="src__for">C-219</span></li>
+      <li><a href="https://passive-components.eu/dc-and-ac-bias-dependence-of-mlcc-capacitors-including-temperature-dependence" target="_blank" rel="noopener">EPCI — DC and AC Bias Dependence of MLCC Capacitors (reprint)</a> <span class="src__for">C-220</span></li>
       </ul>
       <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
     </section>

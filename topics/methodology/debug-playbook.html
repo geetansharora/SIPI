@@ -163,7 +163,8 @@
           <tr><td>Deep narrow notch in S<sub>21</sub></td><td>via stub or cavity resonance</td><td>compute λ/4 for the stub; check plane modes</td></tr>
           <tr><td>Eye fine, occasional bit errors</td><td>SSN, supply droop, or a rare pattern</td><td>scope the rail during the failing traffic</td></tr>
           <tr><td>Fails after the board warms up</td><td>timing drift, or training that has not repeated</td><td>retrain at temperature; check corner assumptions</td></tr>
-          <tr><td>One lane of many fails</td><td>a physical defect on that lane — via, escape, solder</td><td>TDR that lane against a working one</td></tr>
+          <tr><td>One lane fails, on one board</td><td>a physical defect on that lane — via, escape, solder</td><td>TDR that lane against a working one</td></tr>
+          <tr><td>The same lane fails on every board</td><td>its routing — the design of that lane, not a defect</td><td>compare its length, vias and layer changes with a passing lane</td></tr>
           <tr><td>Failure moves when you probe it</td><td>the probe, not the board</td><td>shorten the ground lead; probe elsewhere</td></tr>
           <tr><td>Emissions peak with no matching clock harmonic</td><td>plane cavity mode or common-mode on a cable</td><td>compute plane modes; measure S<sub>CD21</sub></td></tr>
         </tbody>
@@ -178,8 +179,9 @@
     </p>
 
     <ol class="tight">
-      <li><strong>Is it one instance or all of them?</strong> One board or one lane means a defect;
-        every board means a design margin problem. These have almost no overlap in cause.</li>
+      <li><strong>Is it one instance or all of them?</strong> One board, or one lane on one board,
+        means a defect; every board means a design margin problem, and the same lane failing on every
+        board points at that lane&#8217;s routing. These have almost no overlap in cause.</li>
       <li><strong>Is it data-dependent?</strong> If a pattern change moves it, the mechanism is ISI,
         crosstalk or SSN. If it does not, look at noise, supply and clocking.</li>
       <li><strong>Does it move with corner?</strong> Voltage and temperature dependence points at
@@ -252,8 +254,10 @@
       </p>
 
       <ul class="tight">
-        <li><strong>Turn the neighbours off.</strong> Separates crosstalk from everything else,
-          conclusively, in one measurement.</li>
+        <li><strong>Quiet only the nearest neighbours and keep the far lanes running.</strong> Then
+          run only the nearest ones. Turning every neighbour off also removes their supply current, so
+          crosstalk and supply noise would vanish together. If the errors follow distance and not total
+          current, it&#8217;s crosstalk, unless those lanes share a supply pin.</li>
         <li><strong>Change the data pattern.</strong> Separates ISI and data-dependent jitter
           (which track the pattern) from noise and supply effects (which do not).</li>
         <li><strong>Change the workload without changing the link.</strong> Separates supply-induced
@@ -264,9 +268,11 @@
         <li><strong>Capture for longer.</strong> Separates random jitter (keeps growing) from
           deterministic (plateaus).</li>
         <li><strong>Compare the two walls of a bathtub.</strong> Unequal slopes mean asymmetric
-          jitter — duty-cycle distortion or a threshold offset.</li>
-        <li><strong>Look at ripple period in S<sub>21</sub>.</strong> Δf = 1/(2T<sub>d</sub>) gives
-          the distance between the two reflecting structures, which usually identifies them.</li>
+          jitter — different slew rates on the two edges, a lopsided distribution, or a rare event on
+          one side. A threshold offset alone moves the walls in and leaves their slopes equal.</li>
+        <li><strong>Look at ripple period in S<sub>21</sub>.</strong> Δf = 1/(2T<sub>d</sub>), where
+          T<sub>d</sub> is the one-way delay between the two discontinuities, gives the distance between
+          the two reflecting structures, which usually identifies them.</li>
       </ul>
 
       <p>

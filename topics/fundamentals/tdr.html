@@ -276,10 +276,10 @@
       they separate. Resolution is set by the edge, not by how finely the scope samples.
     </p>
     <p>
-      The same smearing means a <strong>short feature never shows its true impedance</strong>. A 35 &#937; neck that is
-      shorter than the edge is over before the reading has finished falling, so it bottoms out well above 35 &#937;.
-      Lengthen the section in the panel and watch the reading settle at the true value once the section is longer than
-      the edge. A reading is only an impedance where it is flat.
+      The same smearing means a <strong>short feature never shows its true impedance</strong>. A 35 &#937; neck whose
+      round trip is shorter than the edge is over before the reading has finished falling, so it bottoms out well above
+      35 &#937;. Lengthen the section in the panel and watch the reading settle at the true value once the round trip
+      through the section is longer than the edge. A reading is only an impedance where it is flat.
     </p>
     <p>
       For a lumped feature there is a better measure than the depth: the <strong>area</strong>. However fast or slow the
@@ -317,7 +317,7 @@
       </p>
       <p>
         <strong>TDR from a vector network analyser.</strong> A VNA measures S11 against frequency; an inverse Fourier
-        transform turns it into the same time-domain picture, and this panel computes its trace that way. The VNA&#8217;s
+        transform, integrated to give the step response, turns it into the same time-domain picture, and this panel computes its trace that way. The VNA&#8217;s
         top frequency sets the effective rise time, and the window applied before the transform trades ringing against
         sharpness. Two instruments with the same bandwidth and different windows draw the same feature differently, so a
         VNA-derived TDR should state both.
@@ -392,7 +392,7 @@
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
 <script src="../../js/models/tdr-model.js?v=c88d991a" defer></script>
-<script src="../../js/viz/tdr.js?v=109d6141" defer></script>
+<script src="../../js/viz/tdr.js?v=e128cfb5" defer></script>
 <script src="../../js/lab-workspace.js?v=af1bf82d" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>

@@ -1083,7 +1083,7 @@
     <p>
       <strong>The clocking differs.</strong> LPDDR5X separates a slow command clock from a fast write data clock that runs
       at two or four times its rate; reads come back with their own strobe. DDR5 uses one
-      differential strobe per byte, driven by whichever end is sending. Both make the data source-synchronous, so delay the
+      differential strobe per byte, or per four bits on x4 chips, driven by whichever end is sending. Both make the data source-synchronous, so delay the
       data and its strobe share cancels, and both train the strobe into the eye at power-up.
     </p>
     <p>
@@ -1101,7 +1101,7 @@
           <tr><td>Fastest rate</td><td>8533 MT/s in JESD209-5B; parts announced at 10.7 Gb/s</td><td>timing defined to 8800 MT/s; MRDIMM Gen2 targets 12,800 on the bus</td></tr>
           <tr><td>Data width</td><td>16 bits a channel; an x32 package carries two channels</td><td>two 32-bit subchannels a DIMM, 40 bits each with ECC</td></tr>
           <tr><td>Signalling and V<sub>DDQ</sub></td><td>LVSTL, 0.5 V (0.3 V with ODT off)</td><td>POD, 1.1 V</td></tr>
-          <tr><td>Data timing</td><td>WCK from the controller for writes, at 2:1 or 4:1 to CK; RDQS for reads</td><td>DQS, one per byte, driven by the sender</td></tr>
+          <tr><td>Data timing</td><td>WCK from the controller for writes, at 2:1 or 4:1 to CK; RDQS for reads</td><td>DQS, one per byte (one per four bits on x4 chips), driven by the sender</td></tr>
           <tr><td>The data channel</td><td>point to point and short: one FPGA guide allows 3.0 in; none at all when stacked on the package; no connector unless on a CAMM2</td><td>mainboard, connector and module, often past a second DIMM; the same vendor allows 4.5 in to one DIMM</td></tr>
           <tr><td>Command and clock</td><td>straight from the controller</td><td>fly-by along the DRAMs, from the RCD on a registered DIMM</td></tr>
           <tr><td>Equalisation in the DRAM</td><td>optional, advertised per device: a DFE and transmit pre-emphasis</td><td>a 4-tap DFE on every data input</td></tr>

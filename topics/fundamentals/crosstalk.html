@@ -60,18 +60,19 @@
     <p class="answer">
       Two traces running side by side are not two independent circuits &#8212; they share a
       magnetic field and an electric field, so a signal on one puts a signal on the other. What
-      crosstalk arrives at <em>both</em> ends of the victim. In the weak-coupling, velocity-matched
-      model used here, NEXT amplitude saturates with electrical length while FEXT grows with
-      coupled length until loss, dispersion, or stronger coupling changes that approximation.
+      crosstalk arrives at <em>both</em> ends of the victim. In the lossless, weak-coupling
+      model used here, NEXT amplitude saturates with electrical length, while FEXT grows with
+      coupled length until the pulse approaches half the aggressor&#8217;s swing. Loss and
+      dispersion, which the model leaves out, also change the picture on long runs.
     </p>
   </div>
 
   <!-- ───────────── the picture ───────────── -->
   <section class="instrument" data-viz="crosstalk" aria-label="Interactive crosstalk waveforms showing near-end and far-end coupling from the mutual inductance and capacitance ratios">
-    <script type="application/json" data-contract>{"kind":"analytical","evidence":"independent","purpose":"Show why near-end saturates and far-end accumulates.","equations":["Kb=(Lm/L0+Cm/C0)/4","Kfe proportional to (Lm/L0-Cm/C0)"],"units":"ps, mV","validity":"Weak coupling, ratios <= 0.30. One aggressor, not a bus.","numerics":"Closed form superposition over the coupled length.","limitations":"Weak coupling, ratios <= 0.30. One aggressor, not a bus.","suites":["Crosstalk"],"version":"2.0","reviewed":"2026-09-12","panel":"crosstalk"}</script>
+    <script type="application/json" data-contract>{"kind":"analytical","evidence":"independent","purpose":"Show why near-end saturates and far-end accumulates.","equations":["Kb=(Lm/L0+Cm/C0)/4","Kfe proportional to (Cm/C0-Lm/L0)","FEXT=(V(t-Te)-V(t-To))/2, Te and To the even and odd mode delays"],"units":"ps, mV","validity":"Weak coupling, ratios <= 0.30. One aggressor, not a bus.","numerics":"Closed form superposition over the coupled length; the far end from the even/odd mode split, so it tends to Kfe*Td*dV/dt for weak coupling and never exceeds half the swing.","limitations":"Weak coupling, ratios <= 0.30. One aggressor, not a bus.","suites":["Crosstalk"],"version":"2.1","reviewed":"2026-12-23","panel":"crosstalk"}</script>
     <div class="instrument__bar">
       <span class="instrument__title">One aggressor edge · what the victim sees at each end</span>
-        <span data-evidence="independent" data-model-version="2.0" class="model-tag model-tag--analytical" title="Weak-coupling superposition, ratios ≤ 0.30. Single pair, uniform coupled section.">analytical</span>
+        <span data-evidence="independent" data-model-version="2.1" class="model-tag model-tag--analytical" title="Lossless single pair, uniform coupled section, ratios ≤ 0.30. NEXT by weak-coupling superposition, FEXT from the even and odd modes.">analytical</span>
       <span class="instrument__readout" role="status" aria-live="polite" aria-label="Current values">
         <span>K_b <b data-out="kb">—</b></span>
         <span>K_fe <b data-out="kfe">—</b></span>
@@ -85,7 +86,7 @@
     <div class="panels">
       <div class="panel">
         <span class="panel__label">Victim voltage at both ends, against time</span>
-        <canvas data-cv="xtalk" role="img" aria-label="Three waveforms against time: the aggressor edge, the near-end crosstalk plateau lasting twice the coupled delay, and the far-end crosstalk pulse arriving with the aggressor edge."></canvas>
+        <canvas data-cv="xtalk" role="img" aria-label="Three waveforms against time: the aggressor edge at the near end, the near-end crosstalk plateau lasting twice the coupled delay, and the far-end crosstalk pulse arriving one coupled delay after the edge, downwards when the inductive ratio is the larger and upwards when the capacitive ratio is."></canvas>
         <div class="legend"><span><i class="dash" style="color:var(--muted)"></i>aggressor</span><span><i style="background:var(--reflect)"></i>NEXT — near end</span><span><i style="background:var(--signal)"></i>FEXT — far end</span></div>
       </div>
     </div>
@@ -103,12 +104,12 @@
       <div class="ctl">
         <div class="ctl__head"><label for="xt-len">Coupled length</label><output id="xt-len-out" for="xt-len">25 mm</output></div>
         <input type="range" id="xt-len" min="5" max="150" step="1" value="25">
-        <span class="ctl__note">NEXT saturates; FEXT keeps growing</span>
+        <span class="ctl__note">NEXT saturates; FEXT keeps growing, up to half the swing</span>
       </div>
       <div class="ctl">
         <div class="ctl__head"><label for="xt-tr">Rise time t<sub>r</sub></label><output id="xt-tr-out" for="xt-tr">100 ps</output></div>
         <input type="range" id="xt-tr" min="20" max="600" step="5" value="100">
-        <span class="ctl__note">FEXT follows dV/dt</span>
+        <span class="ctl__note">FEXT follows dV/dt, up to half the swing</span>
       </div>
     </div>
     <div class="presets">
@@ -126,8 +127,8 @@
 
     <p>
       Crosstalk is your neighbour's signal leaking onto yours. You route two
-      traces side by side — a fast data line and a quiet analog reference,
-      say — and when the data line switches, the analog line twitches. No
+      traces side by side — a fast data line and a quiet analogue reference,
+      say — and when the data line switches, the analogue line twitches. No
       physical connection exists between them, yet energy has crossed over.
       On a tight-pitch bus, every line is both aggressor and victim at the
       same time, and the coupled noise can close an eye as effectively as
@@ -162,7 +163,7 @@
     <p>
       Both coupling mechanisms are present, but their relative strengths depend on geometry and
       dielectric distribution. The terms do not point the same way, which produces different
-      near-end and far-end behavior.
+      near-end and far-end behaviour.
     </p>
 
     <p>
@@ -176,8 +177,9 @@
     <p>
       Here is the asymmetry that explains everything else on this page. The capacitively injected
       current has no preferred direction — it splits evenly and travels both ways along the victim.
-      The inductively injected voltage <em>does</em> have a direction, set by the sign of the
-      changing field: it drives current backwards, towards the near end.
+      The inductively injected voltage sends a wave each way too, but with opposite signs, set by
+      the direction of the changing current: for a rising edge, positive towards the near end and
+      negative towards the far end.
     </p>
 
     <p>
@@ -186,8 +188,8 @@
     </p>
 
     <div class="eq">
-      <span class="eq__main"><i class="var">K</i><sub>b</sub> = ¼ ( <i class="var">L</i><sub>m</sub>/<i class="var">L</i><sub>0</sub> + <i class="var">C</i><sub>m</sub>/<i class="var">C</i><sub>0</sub> ) &nbsp;&nbsp;&nbsp; <i class="var">K</i><sub>f</sub> ∝ ( <i class="var">L</i><sub>m</sub>/<i class="var">L</i><sub>0</sub> − <i class="var">C</i><sub>m</sub>/<i class="var">C</i><sub>0</sub> )</span>
-      <span class="eq__note">K_b is the backward (near-end) coefficient, K_f the forward (far-end) one. The sign between the two terms is the whole story.</span>
+      <span class="eq__main"><i class="var">K</i><sub>b</sub> = ¼ ( <i class="var">L</i><sub>m</sub>/<i class="var">L</i><sub>0</sub> + <i class="var">C</i><sub>m</sub>/<i class="var">C</i><sub>0</sub> ) &nbsp;&nbsp;&nbsp; <i class="var">K</i><sub>f</sub> ∝ ( <i class="var">C</i><sub>m</sub>/<i class="var">C</i><sub>0</sub> − <i class="var">L</i><sub>m</sub>/<i class="var">L</i><sub>0</sub> )</span>
+      <span class="eq__note">K_b is the backward (near-end) coefficient, K_f the forward (far-end) one. The sign between the two terms is the whole story: on microstrip the inductive ratio is the larger, so K_f is negative and a rising edge gives a downward far-end pulse.</span>
     </div>
 
     <p>
@@ -213,7 +215,9 @@
       <strong>Far-end crosstalk</strong> behaves the opposite way. It arrives as a single narrow pulse
       about one rise time wide, travelling alongside the aggressor edge and gathering contributions the
       whole way — so its amplitude grows <em>linearly</em> with coupled length and gets worse as edges
-      get faster. It lands at the receiver at exactly the moment the data edge does, which is what makes
+      get faster, until it approaches half the aggressor&#8217;s swing, the most a matched pair can
+      deliver. It lands at the receiver at essentially the same moment as a data edge launched alongside the
+      aggressor&#8217;s, which is what makes
       it a timing problem rather than just a noise problem.
     </p>
 
@@ -229,10 +233,12 @@
 
     <p>
       The levers, in the order they are worth pulling: increase spacing (coupling falls roughly with
-      the square of separation, so 3× trace width buys most of what is available), reduce the coupled
-      length, move the pair closer to its reference plane — halving the dielectric height roughly
-      quarters the coupling — or bury the run. Guard traces are a distant last resort and are actively
-      harmful unless stitched to ground densely along their whole length.
+      the square of separation, so 3× trace width buys most of what is available), move the pair
+      closer to its reference plane — halving the dielectric height roughly quarters the coupling —
+      reduce the coupled length, or bury the run. Spacing and a closer plane cut both NEXT and FEXT;
+      a shorter run cuts FEXT, but only cuts NEXT once the run&#8217;s delay is shorter than about
+      half the rise time. Guard traces are a distant last resort and are actively harmful unless
+      stitched to ground densely along their whole length.
     </p>
     <figure class="figure">
       <div class="figure__bar"><span>Two directions, and one cancellation &#183; where crosstalk goes</span></div>
@@ -292,9 +298,10 @@
         so it looks like a shifted reference rather than a glitch. On a bidirectional bus it lands
         on the receiver that is currently listening while its neighbour drives — which is why
         NEXT matters most on wide parallel buses that turn around.</li>
-      <li><strong>FEXT is a timing problem.</strong> It arrives as a narrow pulse at exactly the
-        moment the victim's own edge does, because both travelled the same distance at the same
-        speed. It moves the crossing, so it shows up as jitter rather than as noise, and it is
+      <li><strong>FEXT is a timing problem.</strong> It arrives as a narrow pulse at almost exactly the
+        moment the victim's own edge does, if the two were launched together, because both travelled
+        the same distance at very nearly the same speed. (The small difference in speed between the
+        pair&#8217;s two modes is what creates the pulse.) It moves the crossing, so it shows up as jitter rather than as noise, and it is
         worse on longer runs and faster edges.</li>
       <li><strong>It is not one aggressor.</strong> In a bus, a victim has neighbours on both
         sides and further out. Contributions add, and the worst case is all aggressors switching
@@ -315,7 +322,7 @@
       <strong>First, spacing.</strong> Coupling falls roughly with the square of separation, so the
       first doubling buys most of what is available. Three times the trace width between centres is
       the usual starting rule, and going beyond about five buys very little. This is the cheapest
-      effective when the required spacing fits the routing constraints.
+      effective fix when the required spacing fits the routing constraints.
     </p>
 
     <p>
@@ -328,8 +335,10 @@
 
     <p>
       <strong>Third, shorten the coupled length</strong> — while noting which component dominates.
-      Past saturation it may not reduce the ideal NEXT plateau height, although it shortens the pulse;
-      in the weak-coupling model it reduces FEXT approximately in proportion to length.
+      Spacing and a closer plane cut both NEXT and FEXT; a shorter run is different. In the
+      weak-coupling model it reduces FEXT approximately in proportion to length, but it only lowers
+      the NEXT plateau once the run&#8217;s delay is shorter than about half the rise time (the
+      saturation length above); longer than that, it just shortens the pulse.
     </p>
 
     <p>
@@ -359,7 +368,10 @@
       <ul class="tight">
         <li><b>Noise on a quiet net, lasting much longer than an edge.</b> A wide, flat plateau is
           NEXT. Measure its duration: it should be twice the coupled delay, which tells you how
-          long the shared run is and therefore where it is.</li>
+          long the shared run is. When it starts, measured from the aggressor&#8217;s edge at the
+          same end of the board, is the round trip to where the run begins. Halve it, then multiply
+          by the signal speed on the board, about 150&#160;mm per nanosecond in FR-4, to find how far
+          along the run starts.</li>
         <li><b>Jitter that appears only when neighbours are active.</b> FEXT is one candidate. It should
           correlate with the aggressor's data pattern, not with anything on the victim, which is
           the quickest way to tell it apart from ISI.</li>
@@ -379,8 +391,9 @@
 
       <p>
         Take a short slice of coupled line, length δ. The aggressor edge passing over it injects a
-        small amount of noise into the victim: a capacitive component that splits both ways, and an
-        inductive component that goes backwards only. Integrate those contributions over the whole
+        small amount of noise into the victim: a capacitive component that splits both ways with the
+        same sign, and an inductive component that also goes both ways, but positive backwards and
+        negative forwards for a rising edge. Integrate those contributions over the whole
         coupled length and the two behaviours fall out of the geometry of <em>when</em> each
         contribution arrives.
       </p>
@@ -401,7 +414,7 @@
       </div>
 
       <p>
-        <strong>Forward.</strong> Noise generated at <i>x</i> travels forward at the same speed as
+        <strong>Forward.</strong> In the weak-coupling approximation, noise generated at <i>x</i> travels forward at the same speed as
         the aggressor edge that made it. It never falls behind, so every slice's contribution
         arrives at the far end at the same instant and they stack directly on top of each other.
         That is why FEXT grows linearly with length and NEXT does not — and why FEXT is a narrow
@@ -410,7 +423,7 @@
 
       <p>
         The cancellation is then easy to state. The forward term is proportional to
-        (L<sub>m</sub>/L<sub>0</sub> − C<sub>m</sub>/C<sub>0</sub>). In a homogeneous dielectric —
+        (C<sub>m</sub>/C<sub>0</sub> − L<sub>m</sub>/L<sub>0</sub>). In a homogeneous dielectric —
         everything buried in the same laminate — the inductive and capacitive coupling ratios are
         forced to be equal, because both are determined by the same field geometry and the same
         material everywhere. The difference is zero and FEXT vanishes. Put air above the trace and
@@ -424,6 +437,15 @@
         changed by the presence of the victim and the linear treatment breaks down. And it is a
         single pair; a real bus needs the contributions from several aggressors summed, with the
         worst case being all of them switching together in the same direction.
+      </p>
+
+      <p>
+        The far-end pulse in the panel is drawn a slightly different way: as half the difference between
+        the pair&#8217;s even and odd modes, each arriving at its own delay. While those two delays differ
+        by much less than the rise time, that reduces to the linear result above. With the microstrip ratios, push the length to
+        150&#160;mm with a 20&#160;ps edge and they differ by more than the edge, so the pulse stops growing
+        and flattens at half the swing, as it must, rather than the &#8722;1.4&#160;V from a 1&#160;V
+        aggressor that the linear formula would give.
       </p>
     </details>
 
@@ -482,7 +504,7 @@
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/crosstalk.js?v=11b17bf9" defer></script>
+<script src="../../js/viz/crosstalk.js?v=1caa74fe" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>

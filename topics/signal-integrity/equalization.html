@@ -223,14 +223,17 @@
       The first condition has a threshold you can compute. A wrong decision does not merely
       fail to cancel the post-cursor, it <em>adds</em> one of the opposite sign, so the next
       sample is disturbed by twice the tap. If that exceeds the cursor &mdash; a post-cursor
-      above <b>0.5</b> of the main cursor &mdash; the next decision flips too, and the error
-      becomes a burst rather than a single slip. Below it the DFE recovers on the following
-      symbol.
+      above <b>0.5</b> of the main cursor &mdash; the next decision flips too whenever the next
+      bit is the opposite of the one just misread, about half the time with random data, so one
+      error can grow into a burst. (When the next bit is the same, the disturbance pushes it
+      further from the threshold.) Below it the DFE recovers on the following symbol.
     </div>
 
     <div class="note">
       <b>The division of labour</b>
-      Pre-cursor is the transmitter's problem, because only the transmitter knows the future. Post-cursor
+      Pre-cursor is mostly the transmitter's job, because it already knows the next bit. A receiver
+      FFE can reach it too, by delaying its decision a few bits, and a CTLE shrinks it. A DFE can't
+      touch it. Post-cursor
       is best handled by the receiver's DFE, because it can cancel exactly rather than amplify. A design
       that tries to fix everything at one end is spending far more power than one that splits the work.
     </div>
@@ -256,7 +259,8 @@
     <p>
       The two bold entries are the whole story. A DFE cannot touch pre-cursors because it works from
       <em>decided</em> bits, and the bits that cause pre-cursor interference have not arrived yet.
-      An FFE can, because it sits at the transmitter where every bit is known in advance. That
+      An FFE can: at the transmitter every bit is known in advance, and a receiver FFE gets the same
+      look-ahead by delaying its decision. That
       asymmetry is why real links use both.
     </p>
     <figure class="figure">
@@ -328,9 +332,11 @@
       <li><strong>Crosstalk.</strong> The DFE shown here has no model of the aggressor; the CTLE passes
         it along with the signal. Reduce coupling or aggressor excitation, or use a receiver method
         explicitly designed with the correlated aggressor information.</li>
-      <li><strong>Random noise.</strong> Every linear equaliser raises the noise with the signal at
-        each frequency, so it cannot improve the signal-to-noise ratio of the band it boosts. What it can
-        do is remove ISI, which on a lossy channel is usually the bigger impairment, so the eye-to-noise
+      <li><strong>Random noise.</strong> Every linear equaliser in the receiver raises the noise with
+        the signal at each frequency, so it cannot improve the signal-to-noise ratio of the band it
+        boosts. A transmitter FFE doesn't amplify receiver noise, but with a fixed swing it can only turn
+        down the other frequencies, so it cannot improve that ratio either. What either kind can do
+        is remove ISI, which on a lossy channel is usually the bigger impairment, so the eye-to-noise
         ratio at the slicer can still rise. Once you are noise-limited rather than ISI-limited, more
         equalisation makes things worse.</li>
     </ul>
@@ -403,7 +409,7 @@
         <li><b>More boost makes it worse.</b> Crosstalk or noise dominated. The CTLE is amplifying
           the thing that is actually hurting you.</li>
         <li><b>Errors arriving in bursts rather than singly.</b> DFE error propagation is a strong
-          suspect, especially if the burst length is close to the number of taps.</li>
+          suspect, especially if the first DFE tap has adapted to a large value.</li>
         <li><b>Adapted settings that sit at a limit.</b> The channel may be consuming the available
           equaliser range. Confirm convergence, initialization, coefficient quantization, and the
           reference-receiver definition before treating the limit as channel margin.</li>
@@ -428,7 +434,7 @@
         feedback loop operates causally — it can only feed back decisions that the slicer has already resolved in
         past clock cycles. It has no access to future bits that have not yet arrived. If a channel suffers from
         severe pre-cursor dispersion (energy arriving ahead of the pulse peak due to high-frequency phase distortion),
-        the DFE is completely blind to it; pre-cursor ISI must be handled upstream by the TX FFE or RX CTLE.
+        the DFE is completely blind to it; pre-cursor ISI must be handled before the DFE, by the TX FFE, the RX CTLE or an RX FFE.
       </p>
 
       <p>
@@ -436,7 +442,7 @@
         slicer to make a wrong bit decision, that inverted symbol is fed back into the summer with the wrong sign.
         Instead of subtracting interference, it adds to it, dramatically increasing the probability that the next
         symbol will also be decided incorrectly. Consequently, DFE error events are not independent single-bit
-        flips; they arrive in bursts whose duration scales with the tap span of the feedback loop.
+        flips; they arrive in bursts whose length depends mainly on how large the taps are, above all the first one, and less on how many there are.
       </p>
 
       <p>
