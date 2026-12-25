@@ -25,9 +25,9 @@ HTTP, and it hides itself when it cannot fetch `topics.json`.
 | | |
 |---|---|
 | Topic pages | **83**, all `live`, each with a `deeper` section and its own review date |
-| Words | 204444; median 2352 per page |
+| Words | 205026; median 2352 per page |
 | Interactive panels | **66**, including four labs and twelve calculators |
-| SVG figures | 109 |
+| SVG figures | 117 |
 | Arithmetic claims checked | **857** across 61 pages (`check-numbers.py`) |
 | Model assertions | **1567** (`check-models.js`), with **0 claims pending** |
 | Mutation coverage | **137 of 137** known defects have an assertion that provably catches them (`mutate.js`). This is regression coverage for defects already found, not a measure of what the gates would catch in general |

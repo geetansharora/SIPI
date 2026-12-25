@@ -1141,7 +1141,7 @@
       "HBM4 page"
     ],
     "version": "1.0",
-    "reviewed": "not yet"
+    "reviewed": "2026-12-25"
   },
   "hbmStairs": {
     "kind": "exact",
@@ -1163,7 +1163,7 @@
       "HBM4 page"
     ],
     "version": "1.0",
-    "reviewed": "not yet"
+    "reviewed": "2026-12-25"
   },
   "ucie3d": {
     "kind": "analytical",
