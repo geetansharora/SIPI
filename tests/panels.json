@@ -280,6 +280,18 @@
       ]
     },
     {
+      "url": "topics/interfaces/hbm4.html",
+      "panels": [
+        "hbmEye",
+        "hbmStairs"
+      ],
+      "presets": [
+        "hbm4e",
+        "short",
+        "std"
+      ]
+    },
+    {
       "url": "topics/interfaces/hdmi.html",
       "panels": [
         "displayLink"
@@ -744,8 +756,8 @@
     }
   ],
   "totals": {
-    "pages": 61,
-    "panels": 66,
-    "presets": 261
+    "pages": 62,
+    "panels": 68,
+    "presets": 264
   }
 }

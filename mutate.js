@@ -56,6 +56,27 @@ const TIMEOUT_MS = 120000;
  */
 const MUTATIONS = [
   {
+    id: 'hbm-stairs-off-by-one-floor',
+    file: 'js/models/hbm-model.js',
+    find: 'acc += (N - j + 1);',
+    with: 'acc += (N - j);',
+    suite: 'HBM4 page',
+    expect: 'the floor-by-floor sum equals I R N(N+1)/2 at the top',
+    why: 'A floor whose vias were counted as carrying one die fewer than they do: the top die would read '
+       + 'N(N-1)/2 floors of drop, 22% low on a 12-high stack.',
+    active: true,
+  },
+  {
+    id: 'hbm-eye-row-column-swapped',
+    file: 'js/models/hbm-model.js',
+    find: 'const height = a.height[li][ri], width = a.width[li][ri];',
+    with: 'const height = a.height[ri][li], width = a.width[ri][li];',
+    suite: 'HBM4 page',
+    expect: 'the prose figures read from the table',
+    why: 'Rows are lengths and columns are rates; reading them the other way round draws every eye at the wrong rate and length.',
+    active: true,
+  },
+  {
     id: 'crosstalk-fext-sign',
     file: 'js/viz/crosstalk.js',
     find: 'return 0.5 * (edge(t - Te, tr) - edge(t - To, tr));',

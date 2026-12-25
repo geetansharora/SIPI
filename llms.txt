@@ -99,6 +99,7 @@ Interface-specific data rates, channel considerations, and source boundaries.
 - [PCIe 6.0 vs PCIe 5.0: PAM4, FLIT, FEC and Signal Integrity](https://sipi.work/topics/interfaces/pcie-gen6.html)
 - [UCIe 3.0 Signal Integrity: 64 GT/s Chiplet Links vs PCIe](https://sipi.work/topics/interfaces/ucie.html)
 - [Chiplet Interconnects: UCIe vs BoW vs AIB Compared](https://sipi.work/topics/interfaces/chiplet-interconnects.html)
+- [HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power](https://sipi.work/topics/interfaces/hbm4.html)
 - [112G vs 224G Ethernet Signal Integrity: 802.3ck and 802.3dj](https://sipi.work/topics/interfaces/ethernet-112g-224g.html)
 - [USB 3.2 Gen 1 vs Gen 2 vs Gen 2x2: Loss Budget, SSC and Compliance](https://sipi.work/topics/interfaces/usb-3x.html)
 - [UFS 3.1 vs 4.0 vs 5.0: M-PHY Gears, Burst Mode and Signal Integrity](https://sipi.work/topics/interfaces/ufs4.html)

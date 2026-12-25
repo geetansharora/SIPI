@@ -47,10 +47,10 @@
   <div class="page-head">
     <p class="crumb"><a href="index.html">SIPI</a> / model contracts</p>
     <h1>Interactive model assumptions and evidence</h1>
-    <p class="byline"><span>Generated from <code>docs/model-types.json</code></span><span>64 panels</span><span>fidelity: 21 analytical, 14 exact, 8 illustrative, 21 numerical · evidence: 6 computed, 53 independent, 5 plausible</span></p>
+    <p class="byline"><span>Generated from <code>docs/model-types.json</code></span><span>66 panels</span><span>fidelity: 21 analytical, 15 exact, 8 illustrative, 22 numerical · evidence: 6 computed, 54 independent, 6 plausible</span></p>
     <p class="answer">
       Each interactive panel uses a model with a defined scope. This page publishes the
-      contract for all 64 panels: the
+      contract for all 66 panels: the
       topology, the reference planes, the equations, the units, the range over which it is
       valid, how it is computed, and the evidence available for its behavior.
     </p>
@@ -69,7 +69,7 @@
       The fourth level is listed for reference and is currently unused. These model labels do not
       claim validation against a published specification. Where a page states a
       specification claim, it is recorded in the
-      <a href="docs/claims.md">claim ledger</a> with its status. Of its 230 claims, 108 have been read against the source they cite, 122 have been narrowed to what their source supports, and none still awaits a source. None of the verified ones rests on the normative text of a standard; they rest on vendor documents, public announcements and measured data, and the source checks were made by an AI model, not by a person.
+      <a href="docs/claims.md">claim ledger</a> with its status. Of its 274 claims, 149 have been read against the source they cite, 124 have been narrowed to what their source supports, and 1 still await a source. None of the verified ones rests on the normative text of a standard; they rest on vendor documents, public announcements and measured data, and the source checks were made by an AI model, not by a person.
     </p>
     <p>
       <em>Kind</em> and <em>evidence</em> answer different questions. A deliberately
@@ -731,6 +731,25 @@
       <dt>Evidence</dt><dd>check-models.js suite Flit FEC: every burst of up to 3 bytes is corrected at every start and none of 4 to 8 bytes is; two bad bytes fail in exactly the share of pairs that share a code; at low rate the closed form is the two-error term; the burst model with no bursts meets the closed form within its own draw error; one burst fails with probability (253/256) q^3; nothing replays at zero error rate; replays never fall as the rate or the burst length grows and never exceed the flits with an error; flits last 2 ns on x16 and 32 ns on x1.</dd>
     </dl>
   </section>
+  <section class="contract" id="hbmStairs">
+    <div class="contract__head">
+      <h2>hbmStairs</h2>
+      <span class="model-tag model-tag--exact">exact model</span>
+      <span class="ev ev--independent">independent</span>
+      <span class="contract__ver">v1.0 &#183; not yet reviewed</span>
+    </div>
+    <p class="contract__purpose">Show why the top die of an HBM stack sees the largest supply drop: each floor's power vias carry every die above them, so the drops add up the stack.</p>
+    <dl class="contract__body">
+      <dt>Topology</dt><dd>N dies stacked on a base die; each floor a supply-plus-return resistance R = 0.2 mohm divided by the via factor; every die drawing the same current I.</dd>
+      <dt>Reference planes</dt><dd>Each die's supply, referred to the base die.</dd>
+      <dt>Equations</dt><dd><ul class="tight"><li><code>drop at floor k = I * R * sum_{j=1..k} (N - j + 1)</code></li><li><code>drop at the top = I * R * N(N+1)/2</code></li><li><code>R = 0.0002 ohm / via factor (1, 2 or 4)</code></li></ul></dd>
+      <dt>Units</dt><dd>V, mV, A, ohm</dd>
+      <dt>Validity</dt><dd>Exact for the stated ladder: DC, equal current in every die, identical floors. 0.2 mohm a floor is 600 supply and 600 return vias of 35 mohm plus 25 mohm for each bump.</dd>
+      <dt>Numerics</dt><dd>Direct summation, floor by floor.</dd>
+      <dt>Known limitations</dt><dd>DC only; real traffic does not load every die equally; no lateral resistance within a die and no burst (inductive) drop.</dd>
+      <dt>Evidence</dt><dd>check-models.js — HBM4 page (the summation equals the closed form N(N+1)/2; one die gives I*R; each floor adds less than the one below; more vias divide every drop; the page's 21.6, 46.8, 81.6 and 11.7 mV).</dd>
+    </dl>
+  </section>
   <section class="contract" id="impairments">
     <div class="contract__head">
       <h2>impairments</h2>
@@ -1204,6 +1223,25 @@
       <dt>Numerics</dt><dd>Capacitance on a grid uniform in height (a quarter of the copper thickness) and geometric in radius (5% steps), finite volumes, SOR (over-relaxation 1.95) to a largest update of 1e-6; Bessel functions by Abramowitz and Stegun 9.4.1-9.4.6; S11 on an 8192-point grid at 1 ps; notch found on a 250 MHz grid and refined.</dd>
       <dt>Known limitations</dt><dd>No board edges, so no plane-pair resonances (Layer transitions shows a finite board); no loss; ground vias change the inductance and the radiation but not the capacitance, which holds while they sit outside the antipad; a plane pair the barrel only partly crosses is treated as carrying its current over the full height; no resin-rich region round the barrel; the traces do not block a ground via, so one ground via's angle makes no difference; every plane at the via site carries the antipad, including those over a buried via's pads; no differential pair. Mechanism and proportion, not a sign-off number.</dd>
       <dt>Evidence</dt><dd>check-models.js — Via transition (the Bessel functions satisfy the Wronskian; one ground via gives the two-wire loop inductance at low frequency and no ground via the radial-wave resistance omega mu h / 4; a nearer or an added ground via never raises the loop inductance or the leak; the field solve conserves charge, converges with the grid, and gives the coaxial capacitance per length and the parallel-plate limit; a larger antipad never raises the capacitance; the via is reciprocal and passive; at low frequency its ports see every barrel capacitance in parallel, and its series loop is 1.5 pair impedances (the return split evenly between each trace's two planes); a ground via is never placed inside the antipad or on the other; the reflection sits within the via's own round trip; the TDR's area equals the network's low-frequency L/(2 Z0) - Z0 C/2; a buried via settles to 50 ohm; a shorter stub resonates higher, and no stub has no notch).</dd>
+    </dl>
+  </section>
+  <section class="contract" id="hbmEye">
+    <div class="contract__head">
+      <h2>hbmEye</h2>
+      <span class="model-tag model-tag--numerical">numerical model</span>
+      <span class="ev ev--plausible">plausible</span>
+      <span class="contract__ver">v1.0 &#183; not yet reviewed</span>
+    </div>
+    <p class="contract__purpose">Show how much of an HBM interposer wire's eye survives its neighbours: the worst-case eye height and usable width at each simulated rate and length, with nothing, an empty track or a ground wire between the signals.</p>
+    <dl class="contract__body">
+      <dt>Topology</dt><dd>Thirteen 2 um signal wires with 2 um gaps, 2 um above one solid ground plane in SiO2 (Dk 4.1); the middle wire is read with every neighbour switching.</dd>
+      <dt>Reference planes</dt><dd>The far end of the victim wire, unterminated.</dd>
+      <dt>Equations</dt><dd><ul class="tight"><li><code>lookup only: height and width read from the precomputed table, never interpolated</code></li><li><code>usable width = width of the eye where it is at least 120 mV tall</code></li><li><code>share of the bit = width / (1000 / rate) ps</code></li></ul></dd>
+      <dt>Units</dt><dd>mV, ps, Gb/s, mm</dd>
+      <dt>Validity</dt><dd>The author's simplified model, supplied 23 Dec 2026 and not recomputed here: 2D-solved coupled lines, 4.3 ohm/mm, 40 ohm driver, 0.3 pF at each end, no termination, edges of 0.35 of a bit, worst case over every bit pattern on every wire.</dd>
+      <dt>Numerics</dt><dd>Seven rates by seven lengths by three arrangements, precomputed; the panel draws the opening from two numbers, not from a waveform.</dd>
+      <dt>Known limitations</dt><dd>No jitter, supply noise, perforated ground planes or second signal layer; one solid plane; not a sign-off. The model that produced the table is not in this repository, so the gate checks the table's internal consistency and physical bounds, not its physics.</dd>
+      <dt>Evidence</dt><dd>check-models.js — HBM4 page (every value within the 750 mV swing and one bit; the 120 mV width rule; the eye never opens with rate; a shielded wire is never worse than an unshielded one; the prose figures read from the table).</dd>
     </dl>
   </section>
   <section class="contract" id="lpddrBudget">

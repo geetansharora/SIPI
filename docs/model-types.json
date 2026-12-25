@@ -1121,6 +1121,50 @@
     "version": "1.1",
     "reviewer": "Geetansh Arora"
   },
+  "hbmEye": {
+    "kind": "numerical",
+    "evidence": "plausible",
+    "purpose": "Show how much of an HBM interposer wire's eye survives its neighbours: the worst-case eye height and usable width at each simulated rate and length, with nothing, an empty track or a ground wire between the signals.",
+    "topology": "Thirteen 2 um signal wires with 2 um gaps, 2 um above one solid ground plane in SiO2 (Dk 4.1); the middle wire is read with every neighbour switching.",
+    "planes": "The far end of the victim wire, unterminated.",
+    "equations": [
+      "lookup only: height and width read from the precomputed table, never interpolated",
+      "usable width = width of the eye where it is at least 120 mV tall",
+      "share of the bit = width / (1000 / rate) ps"
+    ],
+    "units": "mV, ps, Gb/s, mm",
+    "validity": "The author's simplified model, supplied 23 Dec 2026 and not recomputed here: 2D-solved coupled lines, 4.3 ohm/mm, 40 ohm driver, 0.3 pF at each end, no termination, edges of 0.35 of a bit, worst case over every bit pattern on every wire.",
+    "numerics": "Seven rates by seven lengths by three arrangements, precomputed; the panel draws the opening from two numbers, not from a waveform.",
+    "limitations": "No jitter, supply noise, perforated ground planes or second signal layer; one solid plane; not a sign-off. The model that produced the table is not in this repository, so the gate checks the table's internal consistency and physical bounds, not its physics.",
+    "verified": "check-models.js — HBM4 page (every value within the 750 mV swing and one bit; the 120 mV width rule; the eye never opens with rate; a shielded wire is never worse than an unshielded one; the prose figures read from the table).",
+    "suites": [
+      "HBM4 page"
+    ],
+    "version": "1.0",
+    "reviewed": "not yet"
+  },
+  "hbmStairs": {
+    "kind": "exact",
+    "evidence": "independent",
+    "purpose": "Show why the top die of an HBM stack sees the largest supply drop: each floor's power vias carry every die above them, so the drops add up the stack.",
+    "topology": "N dies stacked on a base die; each floor a supply-plus-return resistance R = 0.2 mohm divided by the via factor; every die drawing the same current I.",
+    "planes": "Each die's supply, referred to the base die.",
+    "equations": [
+      "drop at floor k = I * R * sum_{j=1..k} (N - j + 1)",
+      "drop at the top = I * R * N(N+1)/2",
+      "R = 0.0002 ohm / via factor (1, 2 or 4)"
+    ],
+    "units": "V, mV, A, ohm",
+    "validity": "Exact for the stated ladder: DC, equal current in every die, identical floors. 0.2 mohm a floor is 600 supply and 600 return vias of 35 mohm plus 25 mohm for each bump.",
+    "numerics": "Direct summation, floor by floor.",
+    "limitations": "DC only; real traffic does not load every die equally; no lateral resistance within a die and no burst (inductive) drop.",
+    "verified": "check-models.js — HBM4 page (the summation equals the closed form N(N+1)/2; one die gives I*R; each floor adds less than the one below; more vias divide every drop; the page's 21.6, 46.8, 81.6 and 11.7 mV).",
+    "suites": [
+      "HBM4 page"
+    ],
+    "version": "1.0",
+    "reviewed": "not yet"
+  },
   "ucie3d": {
     "kind": "analytical",
     "evidence": "independent",

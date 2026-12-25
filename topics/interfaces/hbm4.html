@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- theme:start -->
+  <meta name="theme-color" content="#F7F8FA">
+  <script>(function(){try{var t=localStorage.getItem('sipi-theme');if(t==='dark'||t==='system'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m&&(t==='dark'||matchMedia('(prefers-color-scheme:dark)').matches))m.content='#0B1015';}}catch(e){}})();</script>
+  <!-- theme:end -->
+<title>HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power | SIPI</title>
+<meta name="description" content="How HBM4 moves 2 TB/s on slow wires: interposer layers, crosstalk, power at the top of the stack, heat at the bottom, and what to check before sign-off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
+<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+  <!-- meta:start -->
+  <link rel="canonical" href="https://sipi.work/topics/interfaces/hbm4.html">
+  <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SIPI">
+  <meta property="og:title" content="HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power | SIPI">
+  <meta property="og:description" content="How HBM4 moves 2 TB/s on slow wires: interposer layers, crosstalk, power at the top of the stack, heat at the bottom, and what to check before sign-off.">
+  <meta property="og:url" content="https://sipi.work/topics/interfaces/hbm4.html">
+  <meta property="og:image" content="https://sipi.work/assets/og/interfaces/hbm4.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power: a figure from the page, on SIPI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power | SIPI">
+  <meta name="twitter:description" content="How HBM4 moves 2 TB/s on slow wires: interposer layers, crosstalk, power at the top of the stack, heat at the bottom, and what to check before sign-off.">
+  <meta name="twitter:image" content="https://sipi.work/assets/og/interfaces/hbm4.png">
+  <meta name="twitter:image:alt" content="HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power: a figure from the page, on SIPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power","description":"How HBM4 moves 2 TB/s on slow wires: interposer layers, crosstalk, power at the top of the stack, heat at the bottom, and what to check before sign-off.","url":"https://sipi.work/topics/interfaces/hbm4.html","articleSection":"Interface sign-off","isPartOf":{"@type":"WebSite","name":"SIPI","url":"https://sipi.work/"},"author":{"@type":"Person","name":"Geetansh Arora","jobTitle":"Principal SI/PI Engineer","url":"https://www.linkedin.com/in/geetansh-arora-a645714a/","sameAs":["https://www.linkedin.com/in/geetansh-arora-a645714a/"]},"publisher":{"@type":"Person","name":"Geetansh Arora"},"dateModified":"2026-12-25","image":"https://sipi.work/assets/og/interfaces/hbm4.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SIPI","item":"https://sipi.work/"},{"@type":"ListItem","position":2,"name":"Interface sign-off","item":"https://sipi.work/#interfaces"},{"@type":"ListItem","position":3,"name":"HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power"}]}</script>
+  <!-- meta:end -->
+</head>
+<body>
+
+<header class="masthead">
+  <a class="wordmark" href="../../index.html">SIPI</a>
+  <button class="theme-toggle" data-act="theme" type="button">Light</button>
+  <nav aria-label="Site">
+    <a href="../../start.html">Start</a>
+    <a href="../../index.html#groundwork">Topics</a>
+    <a href="../../labs.html">Labs</a>
+    <a href="../../calculators.html">Calculators</a>
+    <a href="../../colophon.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <p class="crumb"><a href="../../index.html#interfaces">Interface sign-off</a> / 08</p>
+    <h1>HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power</h1>
+    <p class="byline">
+      <!-- review:start --><span>By <a href="https://www.linkedin.com/in/geetansh-arora-a645714a/" target="_blank" rel="author noopener">Geetansh Arora</a> — Principal SI/PI Engineer</span><time datetime="2026-12-25" title="Technical review by Geetansh Arora on this date">25 Dec 2026</time><span>10 min</span><!-- review:end -->
+    </p>
+    <!-- share:head:start --><div class="share share--head" data-share data-share-url="https://sipi.work/topics/interfaces/hbm4.html" data-share-title="HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Finterfaces%2Fhbm4.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Finterfaces%2Fhbm4.html&amp;text=HBM4%20Signal%20Integrity%3A%202%2C048%20Wires%2C%20Crosstalk%20and%20Power" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=HBM4%20Signal%20Integrity%3A%202%2C048%20Wires%2C%20Crosstalk%20and%20Power&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Finterfaces%2Fhbm4.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:head:end -->
+    <p class="answer">
+      HBM is the highest-bandwidth DRAM you can put beside a processor, and it gets there with slow wires, thousands of
+      them. An HBM4 wire runs at up to 8 Gb/s in the standard (C-221), a quarter of what a GDDR7 pin can do (C-247),
+      but there are 2,048 of them and they are only millimetres long. That choice moves the problem. Loss hardly
+      matters; crosstalk, die edge, voltage at the top of the stack and heat at the bottom do.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2 class="section-rule" id="at-a-glance"><span>HBM at a glance</span></h2>
+    <h3>What is HBM?</h3>
+    <p>
+      High bandwidth memory: a stack of 4 to 16 DRAM dies on a base die, placed beside a processor on an interposer or
+      bridge. HBM4 has a 2,048-bit data interface (C-221).
+    </p>
+    <h3>How fast is HBM4?</h3>
+    <p>
+      The JEDEC standard goes up to 8 Gb/s a pin, or 2 TB/s a stack (C-221). Makers quote 11 to 13 Gb/s for their own
+      parts (C-227, C-228). <a href="#generations">The generations table</a> sets the figures side by side.
+    </p>
+    <h3>HBM3 vs HBM4: what changed?</h3>
+    <p>
+      Twice the data wires (2,048 against 1,024), twice the channels (32 against 16), a lower core supply, and up to
+      64 GB a stack (C-221, C-222).
+    </p>
+    <h3>Is HBM faster than DDR5?</h3>
+    <p>
+      In bandwidth, by about 40 times a stack against a DDR5-6400 module. In the time a single read takes, no. The
+      cells are ordinary DRAM.
+    </p>
+    <h3>What limits an HBM channel?</h3>
+    <p>
+      Crosstalk between neighbouring wires, far more than loss. <a href="#crosstalk">Signal integrity</a> shows why.
+    </p>
+    <h3>What is HBM4E?</h3>
+    <p>
+      A faster HBM4, up to 16 Gb/s in maker samples (C-229, C-230). As of December 2026 we found no published JEDEC
+      standard for it.
+    </p>
+  </div>
+
+  <!-- ───────────── the picture ───────────── -->
+  <!-- mobilenote:start -->
+  <p class="mobile-note" role="note">
+    <b>Best viewed on a laptop or desktop.</b>
+    These panels are built so you can move a slider and watch several charts
+    answer at once. A phone has no room to put them side by side.
+  </p>
+  <!-- mobilenote:end -->
+  <section class="instrument" data-viz="hbmEye" aria-label="Interactive worst-case eye on one HBM interposer wire: choose the data rate, the wire length and what sits between the signals, and see the cross-section and the eye height and usable width">
+    <script type="application/json" data-contract>{"kind":"numerical","evidence":"plausible","purpose":"Show how much of an HBM interposer wire's eye survives its neighbours: the worst-case eye height and usable width at each simulated rate and length, with nothing, an empty track or a ground wire between the signals.","equations":["lookup only: height and width read from the precomputed table, never interpolated","usable width = width of the eye where it is at least 120 mV tall","share of the bit = width / (1000 / rate) ps"],"units":"mV, ps, Gb/s, mm","validity":"The author's simplified model, supplied 23 Dec 2026 and not recomputed here: 2D-solved coupled lines, 4.3 ohm/mm, 40 ohm driver, 0.3 pF at each end, no termination, edges of 0.35 of a bit, worst case over every bit pattern on every wire.","numerics":"Seven rates by seven lengths by three arrangements, precomputed; the panel draws the opening from two numbers, not from a waveform.","limitations":"No jitter, supply noise, perforated ground planes or second signal layer; one solid plane; not a sign-off. The model that produced the table is not in this repository, so the gate checks the table's internal consistency and physical bounds, not its physics.","suites":["HBM4 page"],"version":"1.0","reviewed":"not yet","panel":"hbmEye"}</script>
+    <div class="instrument__bar">
+      <span class="instrument__title">How open is an HBM wire?</span>
+        <span data-evidence="plausible" data-model-version="1.0" class="model-tag model-tag--numerical" title="">numerical</span>
+      <span class="instrument__readout" role="status" aria-live="polite" aria-label="Current values">
+        <span>eye height <b data-out="height">—</b></span>
+        <span>usable width <b data-out="width">—</b></span>
+        <span>share of the bit <b data-out="share">—</b></span>
+      </span>
+    </div>
+    <div class="panels two-up">
+      <div class="panel">
+        <span class="panel__label">The wires, in cross-section</span>
+        <canvas data-cv="hbm-xs" role="img" aria-label="A cross-section of nine interposer wire positions over a ground plane in silicon dioxide, 2 µm wires with 2 µm gaps, showing signals side by side, signals with an empty track between them, or signals with a ground wire between them, with the middle wire marked as the one read."></canvas>
+      </div>
+      <div class="panel">
+        <span class="panel__label">One bit wide: the worst-case opening</span>
+        <canvas data-cv="hbm-eye" role="img" aria-label="One bit wide, from minus to plus 375 millivolts, an eye opening drawn from the worst-case height and the width at 120 millivolts, with the 120 millivolt line marked; the word Closed when the worst case has no opening."></canvas>
+        <div class="legend"><span><i style="background:var(--signal)"></i>the opening, from height and width</span><span><i class="dash" style="color:var(--reflect)"></i>the 120 mV line</span></div>
+        <p class="ctl__note">Worst-case eye on one interposer wire, with every neighbour switching. Our simplified model, not a sign-off.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="ctl">
+        <div class="ctl__head"><label for="he-rate">Data rate</label><output id="he-rate-out" for="he-rate">8 Gb/s</output></div>
+        <input type="range" id="he-rate" min="0" max="6" step="1" value="1">
+        <span class="ctl__note">The seven rates that were simulated</span>
+      </div>
+      <div class="ctl">
+        <div class="ctl__head"><label for="he-len">Wire length</label><output id="he-len-out" for="he-len">6 mm</output></div>
+        <input type="range" id="he-len" min="0" max="6" step="1" value="4">
+        <span class="ctl__note">2 to 8 mm of interposer wire</span>
+      </div>
+      <div class="ctl">
+        <div class="ctl__head"><label for="he-arr">Between the signals</label></div>
+        <select id="he-arr"><option value="none">Nothing</option><option value="gap">Empty track</option><option value="ground">Ground wire</option></select>
+        <span class="ctl__note">Every neighbour switching, in every case</span>
+      </div>
+    </div>
+    <div class="presets">
+      <button class="preset" type="button" data-preset="std" aria-pressed="true">HBM4 standard: 8 Gb/s</button>
+      <button class="preset" type="button" data-preset="hbm4e" aria-pressed="false">HBM4E samples: 16 Gb/s</button>
+      <button class="preset" type="button" data-preset="short" aria-pressed="false">Short wire: 2 mm</button>
+    </div>
+    <div class="transport"><span data-out="note">—</span></div>
+  </section>
+
+  <div class="prose">
+    <h2 class="section-rule" id="wide"><span>Why go wide instead of fast</span></h2>
+    <p>
+      Bandwidth is wires times rate, divided by eight. There are several ways to reach 2 TB/s:
+    </p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Route</th><th>Data wires</th><th>Rate per wire</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>40 DDR5-6400 modules</td><td>2,560</td><td>6.4 Gb/s</td><td>2.0 TB/s</td></tr>
+          <tr><td>16 GDDR7 chips</td><td>512</td><td>32 Gb/s (C-247)</td><td>2.0 TB/s</td></tr>
+          <tr><td>1 HBM4 stack</td><td>2,048</td><td>8 Gb/s (C-221)</td><td>2.0 TB/s</td></tr>
+          <tr><td>1 SPHBM4 stack</td><td>512 (C-223, C-265)</td><td>about 32 Gb/s</td><td>2.0 TB/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A circuit board has no room for 2,048 wires between two chips. An interposer does, because its wires can be 2 µm
+      wide or less (C-239). Once the wires are that cheap, running each one slowly is the easy choice: more time per
+      bit, a lower swing, and no heavy equaliser at each end.
+    </p>
+    <p>
+      The demand comes from processors that wait. One study puts the growth of peak server compute at 3.0 times every
+      two years over two decades, against 1.6 times for DRAM bandwidth (C-234). Over ten years at those rates, that is
+      243 times against about 10.
+    </p>
+
+    <h2 class="section-rule" id="stack"><span>Inside the stack</span></h2>
+    <p>
+      The dies are joined by through-silicon vias (TSVs), copper-filled holes about 2 to 5 µm across and 30 to 60 µm
+      deep, with microbumps of about 20 to 25 µm between one die and the next (C-241). SK hynix quotes more than 20,000
+      TSVs for its HBM4 (C-226). At the bottom, a base die takes everything in and out. Makers built it in a memory
+      process up to HBM3E (C-249). Samsung builds its HBM4 base die in 4 nm logic (C-227).
+    </p>
+    <p>
+      The 2,048 wires are not one bus. HBM4 divides them into 32 channels of 64 bits, and each channel into 2
+      pseudo-channels (C-221). That gives 64 independent 32-bit memories. With a burst of 8, each one returns 32 bytes
+      at a time (C-224, C-260).
+    </p>
+    <p>
+      The expensive part of a read is not the interposer. A 2017 NVIDIA study of HBM2 put the total at about
+      3.9 pJ/bit, error-correction overhead included: 1.2 to open the row, 2.2 to move the data across the die and down the vias, and 0.3 to cross the
+      interposer (C-235). HBM2 is an old generation, but the order is worth remembering: the long trip is inside the
+      stack.
+    </p>
+
+    <h2 class="section-rule" id="generations"><span>HBM generations: what the standard says and what ships</span></h2>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Generation</th><th>Data wires</th><th>Rate per wire</th><th>Bandwidth per stack</th><th>Whose figure</th></tr></thead>
+        <tbody>
+          <tr><td>HBM1 (2013)</td><td>1,024</td><td>1 Gb/s</td><td>128 GB/s</td><td>Standard (C-225, C-262)</td></tr>
+          <tr><td>HBM2 (2016)</td><td>1,024</td><td>2 Gb/s</td><td>256 GB/s</td><td>Standard (C-225, C-261)</td></tr>
+          <tr><td>HBM2E</td><td>1,024</td><td>3.6 Gb/s</td><td>460 GB/s</td><td>Makers (C-226)</td></tr>
+          <tr><td>HBM3 (2022)</td><td>1,024</td><td>6.4 Gb/s</td><td>819 GB/s</td><td>Standard (C-222)</td></tr>
+          <tr><td>HBM3E</td><td>1,024</td><td>9.6 Gb/s</td><td>about 1.2 TB/s</td><td>Makers (C-227, C-264)</td></tr>
+          <tr><td>HBM4 (2025)</td><td>2,048</td><td>8 Gb/s</td><td>2 TB/s</td><td>Standard (C-221)</td></tr>
+          <tr><td>HBM4, Samsung</td><td>2,048</td><td>11.7 Gb/s (up to 13)</td><td>up to 3.3 TB/s at 13 Gb/s</td><td>Maker (C-227)</td></tr>
+          <tr><td>HBM4E, Samsung samples</td><td>2,048</td><td>14 Gb/s (up to 16)</td><td>up to 3.6 TB/s at 14 Gb/s</td><td>Maker (C-229)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The wire count did not move for more than ten years. HBM4 doubled it because reaching 2 TB/s on 1,024 wires would
+      have needed 16 Gb/s on each one.
+    </p>
+    <p>
+      Three numbers often get mixed up: the standard&#8217;s rate, the maker&#8217;s rate, and what a system runs.
+      NVIDIA&#8217;s Rubin processor is the clearest case. Its eight HBM4 stacks were listed at 22 TB/s in early 2026
+      and are now listed at 19.2 TB/s, which is about 9.4 Gb/s a wire (C-231, C-232, C-258). In a statement to Wccftech,
+      NVIDIA called the earlier figures &#8220;preliminary architectural targets&#8221; and said the final ones reflect
+      what the system sustains at &#8220;qualified, volume production&#8221; (C-233, C-250). ServeTheHome noted at the end of
+      October 2026 that NVIDIA had not said why the memory rate came down (C-251).
+    </p>
+
+    <h2 class="section-rule" id="edge"><span>The edge of the die sets the layer count</span></h2>
+    <p>
+      Every signal has to leave through the die edge that faces the processor. In one published pair of layouts, HBM3
+      brings 96 signals out through 378 µm of edge, and HBM4, on an organic interposer, brings 192 out through 380 µm
+      (C-237). That is 3.9 µm a signal, then 2.0.
+    </p>
+    <p>
+      Take a 2 µm wire and a 2 µm gap, and put a ground wire between every two signals. Each signal now needs 8 µm:
+    </p>
+    <div class="eq">
+      <span class="eq__main">signal layers = 8 µm ÷ edge per signal</span>
+      <span class="eq__note">8 µm is a 2 µm signal, a 2 µm gap, a 2 µm ground wire and another 2 µm gap</span>
+    </div>
+    <p>
+      That gives 2.03 for the HBM3 layout and 4.04 for the HBM4 one. The paper&#8217;s ordinary HBM3 layout uses 2
+      signal layers and its HBM4 layout uses 4, plus ground layers (it also shows HBM4 on 6) (C-237). Those few
+      hundredths don&#8217;t cost a layer: the 4-layer HBM4 layout puts its signals 7.9 µm apart, just under our round 8
+      (C-237). A bigger remainder does, so 2.7 means 3 layers. The longest wire grew too, from about 5.1 mm to about 7.1 mm (C-237), which is what you would expect with twice the signals
+      behind the same length of edge.
+    </p>
+    <p>What carries those layers is a choice of three:</p>
+    <ul class="tight">
+      <li><b>Silicon interposer.</b> The finest wires, with a limit on size. TSMC quotes up to about 2,700 mm² for CoWoS-S (C-239).</li>
+      <li><b>Silicon bridge.</b> Fine wires only where the dies meet: CoWoS-L (C-239), or Intel&#8217;s EMIB (C-263).</li>
+      <li><b>Organic film.</b> Larger and cheaper, with TSMC&#8217;s version at 2 µm lines and 2 µm gaps (C-239).</li>
+    </ul>
+
+    <h2 class="section-rule" id="crosstalk"><span>Signal integrity: it is crosstalk, not loss</span></h2>
+    <p>
+      An interposer wire is part wire and part resistor. A copper line 2 µm wide and 2 µm thick has about 4.3 Ω/mm, so
+      6 mm of it is 26 Ω. HBM has usually left the far end unterminated (C-235), because termination current on
+      thousands of wires adds up, and the wire is short enough to live with the result.
+    </p>
+    <p>
+      The figure above uses that wire, 6 mm long, with a 40 Ω driver and a 0.75 V swing. At 8 Gb/s, in the worst case:
+    </p>
+    <div class="table-scroll">
+      <table class="data">
+        <caption>Our example: the simplified model in &#8220;Go deeper&#8221;, not a measurement</caption>
+        <thead><tr><th>Arrangement</th><th>Worst eye height</th></tr></thead>
+        <tbody>
+          <tr><td>Neighbours quiet</td><td>535 mV</td></tr>
+          <tr><td>Neighbours switching, 2 µm gaps</td><td>closed</td></tr>
+          <tr><td>Stronger driver (25 Ω), neighbours switching</td><td>168 mV</td></tr>
+          <tr><td>Empty track between signals</td><td>445 mV</td></tr>
+          <tr><td>Ground wire between signals</td><td>448 mV</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Three things follow.</p>
+    <p>
+      <strong>Simulate the neighbours.</strong> A single wire looks healthy. The same wire in its bus has no eye at all.
+    </p>
+    <p>
+      <strong>Space comes before drive strength.</strong> A stronger driver makes every neighbour stronger too.
+    </p>
+    <p>
+      <strong>The ground wire does its work through distance here.</strong> In this model an empty track gives almost
+      the same eye. Real interposers are harder. Their ground planes have holes in them, left by the way they are made. One
+      packaging engineer describes a waffle grid with about 50% metal. The return current has to weave around the holes
+      (C-238), and a ground wire beside the signal gives it a direct path.
+    </p>
+    <p>
+      A published simulation agrees on the villain. In an ordinary HBM3 silicon layout at 8.4 Gb/s, with ground wires
+      beside the signals and one ground layer between two signal layers, crosstalk took 47.5 ps of a 119 ps bit.
+      Intersymbol interference took 6. With every signal boxed in by ground, crosstalk fell to 1.7 ps, at a cost of
+      about 1.5 dB more loss (C-237).
+    </p>
+    <p>
+      Rate then does what you would expect. In our shielded case, the usable width at 120 mV shrinks from 100 ps at
+      8 Gb/s to 48 ps at 12.8 and 29 ps at 16, before any supply noise or jitter. That is the room HBM4E has to work in.
+    </p>
+
+    <h2 class="section-rule" id="power"><span>Power integrity: the top die is at the end of the stairs</span></h2>
+    <p>
+      Current enters at the bottom and climbs. The first set of power vias carries the current of every die, the next
+      carries one die less, and the drops add:
+    </p>
+    <div class="eq">
+      <span class="eq__main">drop at the top = I × R × N(N + 1) ÷ 2</span>
+      <span class="eq__note">I the current of one die, R the supply-plus-return resistance of one floor, N the number of dies</span>
+    </div>
+  </div>
+
+  <section class="instrument" data-viz="hbmStairs" aria-label="Interactive IR drop up an HBM stack: choose the number of dies, the current per die and the number of power vias, and see the drop at each floor and at the top die">
+    <script type="application/json" data-contract>{"kind":"exact","evidence":"independent","purpose":"Show why the top die of an HBM stack sees the largest supply drop: each floor's power vias carry every die above them, so the drops add up the stack.","equations":["drop at floor k = I * R * sum_{j=1..k} (N - j + 1)","drop at the top = I * R * N(N+1)/2","R = 0.0002 ohm / via factor (1, 2 or 4)"],"units":"V, mV, A, ohm","validity":"Exact for the stated ladder: DC, equal current in every die, identical floors. 0.2 mohm a floor is 600 supply and 600 return vias of 35 mohm plus 25 mohm for each bump.","numerics":"Direct summation, floor by floor.","limitations":"DC only; real traffic does not load every die equally; no lateral resistance within a die and no burst (inductive) drop.","suites":["HBM4 page"],"version":"1.0","reviewed":"not yet","panel":"hbmStairs"}</script>
+    <div class="instrument__bar">
+      <span class="instrument__title">The stairs: supply drop at each floor</span>
+        <span data-evidence="independent" data-model-version="1.0" class="model-tag model-tag--exact" title="">exact</span>
+      <span class="instrument__readout" role="status" aria-live="polite" aria-label="Current values">
+        <span>top die <b data-out="top">—</b></span>
+        <span>share of the supply <b data-out="share">—</b></span>
+        <span>first floor <b data-out="first">—</b></span>
+      </span>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <span class="panel__label">The stack, bottom to top, with the drop at each die</span>
+        <canvas data-cv="hbm-stairs" role="img" aria-label="An HBM stack drawn as floors above a base die, each floor with a bar for its supply drop in millivolts on a fixed scale from 0 to 140, the top die's bar highlighted."></canvas>
+        <div class="legend"><span><i style="background:var(--signal)"></i>a DRAM die, darker as its drop grows</span><span><i style="background:var(--reflect)"></i>drop at that die</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="ctl">
+        <div class="ctl__head"><label for="hs-dies">Number of dies</label><output id="hs-dies-out" for="hs-dies">12 dies</output></div>
+        <input type="range" id="hs-dies" min="0" max="2" step="1" value="1">
+        <span class="ctl__note">8, 12 or 16 high</span>
+      </div>
+      <div class="ctl">
+        <div class="ctl__head"><label for="hs-amps">Current per die</label><output id="hs-amps-out" for="hs-amps">3.0 A</output></div>
+        <input type="range" id="hs-amps" min="1" max="5" step="0.5" value="3">
+        <span class="ctl__note">Every die drawing the same</span>
+      </div>
+      <div class="ctl">
+        <div class="ctl__head"><label for="hs-vias">Power vias</label></div>
+        <select id="hs-vias"><option value="0">1x: 0.2 mΩ a floor</option><option value="1">2x: 0.1 mΩ a floor</option><option value="2">4x: 0.05 mΩ a floor</option></select>
+        <span class="ctl__note">More vias divide the resistance of every floor</span>
+      </div>
+    </div>
+    <div class="transport"><span data-out="note">—</span></div>
+  </section>
+
+  <div class="prose">
+    <p>
+      Here I is the current of one die, R the supply-plus-return resistance of one floor, and N the number of dies. With
+      3 A a die and 0.2 mΩ a floor, 8 dies lose 22 mV, 12 lose 47 mV and 16 lose 82 mV. Twice the height gives almost
+      four times the drop. Four times the vias brings 47 mV down to 12. Real traffic does not load every die equally,
+      but the trend holds. SK hynix&#8217;s 16-high HBM3E went that way, with power vias all around the die (C-240).
+    </p>
+    <p>
+      A burst adds a second problem with a different owner. In our example the stack goes from idle to 36 A in 2 ns,
+      through 5 pH of package inductance:
+    </p>
+    <div class="table-scroll">
+      <table class="data">
+        <caption>Our example: the simplified model in &#8220;Go deeper&#8221;, not a measurement</caption>
+        <thead><tr><th>Fix</th><th>Dip at the base die</th><th>Dip at the top die</th></tr></thead>
+        <tbody>
+          <tr><td>None</td><td>120 mV</td><td>163 mV</td></tr>
+          <tr><td>10 µF in the interposer</td><td>25 mV</td><td>71 mV</td></tr>
+          <tr><td>10 µF and four times the power vias</td><td>25 mV</td><td>36 mV</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The interposer capacitor cures the base die. It cannot help with the stairs above it. That is why a quiet
+      measurement at the bump does not prove a quiet top die.
+    </p>
+
+    <h2 class="section-rule" id="heat"><span>Heat runs the other way</span></h2>
+    <p>
+      The cooler is on top and the base die is at the bottom, so the base die&#8217;s heat crosses every bond layer on
+      its way out. With 75 W in a 12-high stack and the top held at 60 °C, our example puts the base die at 92 °C.
+      Going to 16 dies with the same bond layers takes it to 110 °C. Halving the bond layers brings it back to 86 °C.
+      The silicon is not the obstacle; the thin filled gaps are.
+    </p>
+    <p>
+      Temperature costs bandwidth. AMD&#8217;s guide to its HBM controller halves the refresh interval above 85 °C, so
+      the memory refreshes twice as often (C-244). A thermal study puts the top of the range at four times the normal
+      rate (C-253). While the memory refreshes, it is not reading.
+    </p>
+
+    <h2 class="section-rule"><span>What it takes to sign off</span></h2>
+    <ul class="tight">
+      <li><b>Layers from edge.</b> Work out the edge you have per signal before you choose the interposer.</li>
+      <li><b>The longest wire, with every neighbour switching.</b> Use the real perforated planes and every signal layer, not one wire over a solid plane.</li>
+      <li><b>Delay differences.</b> With our driver and load, an extra millimetre moves the edge by about 10 ps, more than the 6.8 ps/mm of bare flight time. Training removes the static part. It does not remove what moves.</li>
+      <li><b>The top die&#8217;s supply, during a burst.</b> Not the bump, and not the average.</li>
+      <li><b>The base die&#8217;s temperature.</b> Not the lid.</li>
+      <li><b>A test and repair plan.</b> The bumps are too small to probe easily, so the stack is tested through the IEEE 1500 port and the base die, and spare lanes replace broken ones (C-241, C-242).</li>
+    </ul>
+
+    <h2 class="section-rule" id="next"><span>What comes next</span></h2>
+    <p>
+      <strong>HBM4E.</strong> The same 2,048 wires at up to 16 Gb/s. Samsung and SK hynix have sent 12-high, 48 GB
+      samples to customers (C-229, C-230), and both plan volume production in 2027 (C-248, C-257). Samsung says the
+      first half of the year (C-256).
+    </p>
+    <p>
+      <strong>Custom base dies.</strong> A base die in a logic process can hold a customer&#8217;s own circuits. Samsung
+      plans samples in 2027 (C-227). Marvell has shown a version that moves much of the interface
+      hardware off the processor and onto the base die (C-255), and claims 75% less I/O power (C-254).
+    </p>
+    <p>
+      <strong>SPHBM4.</strong> Published by JEDEC in July 2026 as JESD330-4. It keeps the HBM4 DRAM dies and swaps the
+      interface for 512 faster data signals, so the stack can sit on an organic substrate with no silicon interposer
+      (C-223, C-265). Wide and slow is what you choose when wires are cheap.
+    </p>
+    <p>
+      <strong>Hybrid bonding.</strong> Copper joined directly to copper, with no bumps and no filled gap. SK hynix does
+      not expect it to be ready for HBM4E (C-246). Counterpoint Research expects full-scale use with HBM5, around 2029
+      to 2030 (C-259).
+    </p>
+
+    <details class="deeper">
+      <summary>Go deeper: the models behind the numbers</summary>
+      <div class="deeper__body">
+        <p>
+          <b>The wire.</b> 2 µm wide, 2 µm thick, 2 µm gaps, 2 µm above one solid ground plane, silicon dioxide all
+          round (relative permittivity 4.1). Thirteen signal wires, solved in 2D for capacitance and inductance, then as
+          coupled lines with 4.3 Ω/mm. 40 Ω driver, 0.3 pF at each end, no termination, edges of 0.35 of a bit. The eye
+          is the worst case over every bit pattern on every wire. It leaves out jitter, supply noise, perforated planes
+          and other signal layers. With only five wires the busy case looks 91 mV open, which is wrong; it settles, closed,
+          from about eleven.
+        </p>
+        <p>
+          <b>The stairs.</b> 0.2 mΩ a floor is 600 supply and 600 return vias, each 5 µm across and 40 µm deep (35 mΩ),
+          with 25 mΩ for each bump.
+        </p>
+        <p>
+          <b>All the wires at once.</b> Each wire and its pads are about 1.8 pF. If all 2,048 rise together by 0.75 V,
+          that is about 2.8 nC, or about 63 A over a 44 ps edge. Holding the supply within 5% needs about 74 nF close by.
+          Random data draws far less, about 0.25 pJ a bit.
+        </p>
+        <p>
+          <b>The heat.</b> 25 W in the base die and 50 W shared by 12 dies, 12.8 × 11 mm, 15 µm bond layers at
+          2 W/mK, silicon at 120 W/mK. The 16-high case keeps the same power in each die, so the total rises to 92 W.
+        </p>
+        <p>
+          <b>Repair.</b> If one via in 100,000 is bad, 18% of stacks with 20,000 vias have at least one. With one spare
+          for every 32, about 1 stack in 30,000 is lost to vias.
+        </p>
+      </div>
+    </details>
+
+    <h2 class="section-rule"><span>In the real world</span></h2>
+    <p>
+      The memory is a large share of an accelerator&#8217;s power. Researchers at ETH Zurich measured HBM3E power as
+      high as 248 W on average across three NVIDIA H200 processors, about 35% of the 700 W budget (C-236). For HBM4,
+      published estimates run from about 75 to 100 W a stack (C-242, C-243, C-252).
+    </p>
+    <p>
+      The die edge also decides how many stacks fit. An HBM4 stack takes about 11 mm (C-226), and the largest die a
+      scanner prints in one exposure is 26 × 33 mm, so three stacks fit along each long side. That is one reason large
+      accelerators now join two big dies.
+    </p>
+    <h3>Where the numbers come from</h3>
+    <p>
+      The HBM3, HBM4 and SPHBM4 figures come from JEDEC&#8217;s announcements, not from the standards themselves. HBM4E
+      figures are makers&#8217; statements about samples. The layout figures come from one DesignCon 2025 paper.
+      Everything marked as our example comes from the simplified models described above and shows the mechanism, not
+      the margin of any product. We found no public statement on whether HBM4 wires are terminated. All sources were
+      read on 23 and 25 December 2026.
+    </p>
+    <h3>Related</h3>
+    <ul class="tight">
+      <li><a href="ucie.html">UCIe 3.0 Signal Integrity: 64 GT/s Chiplet Links vs PCIe</a></li>
+      <li><a href="chiplet-interconnects.html">Chiplet Interconnects: UCIe vs BoW vs AIB Compared</a></li>
+      <li><a href="lpddr6.html">LPDDR6 Signal Integrity: Wide NRZ and Sub-Channels</a></li>
+      <li><a href="../fundamentals/crosstalk.html">PCB Crosstalk: NEXT, FEXT, and Mutual Coupling</a></li>
+      <li><a href="../power-integrity/target-impedance.html">PDN Target Impedance: Calculation and Limitations</a></li>
+      <li><a href="../power-integrity/ir-drop-electromigration.html">DC IR Drop and Electromigration</a></li>
+      <li><a href="../power-integrity/ssn-ground-bounce.html">Simultaneous Switching Noise and Ground Bounce</a></li>
+    </ul>
+  </div>
+
+  <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/interfaces/hbm4.html" data-share-title="HBM4 Signal Integrity: 2,048 Wires, Crosstalk and Power"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Finterfaces%2Fhbm4.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Finterfaces%2Fhbm4.html&amp;text=HBM4%20Signal%20Integrity%3A%202%2C048%20Wires%2C%20Crosstalk%20and%20Power" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=HBM4%20Signal%20Integrity%3A%202%2C048%20Wires%2C%20Crosstalk%20and%20Power&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Finterfaces%2Fhbm4.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
+
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://businesswire.com/news/home/20250416843598/en/JEDEC-and-Industry-Leaders-Collaborate-to-Release-JESD270-4-HBM4-Standard-Advancing-Bandwidth-Efficiency-and-Capacity-for-AI-and-HPC" target="_blank" rel="noopener">JEDEC — HBM4 (JESD270-4) announcement, April 2025</a> <span class="src__for">C-221</span></li>
+      <li><a href="https://www.businesswire.com/news/home/20220127005320/en/JEDEC-Publishes-HBM3-Update-to-High-Bandwidth-Memory-HBM-Standard" target="_blank" rel="noopener">JEDEC — HBM3 (JESD238) announcement, January 2022</a> <span class="src__for">C-222</span></li>
+      <li><a href="https://www.businesswire.com/news/home/20260713869107/en/" target="_blank" rel="noopener">JEDEC — SPHBM4 (JESD330-4) announcement, July 2026</a> <span class="src__for">C-223</span></li>
+      <li><a href="https://www.synopsys.com/designware-ip/technical-bulletin/hbm3-ip-dwtb.html" target="_blank" rel="noopener">Synopsys — What designers need to know about HBM3</a> <span class="src__for">C-224</span></li>
+      <li><a href="https://old.hotchips.org/wp-content/uploads/hc_archives/hc28/HC28.21-Tutorial-Epub/HC28.21.1-Next-Gen-Memory-Epub/HC28.21.130-High-Bandwidth-KEVIN_TRAN-SKHYNIX-VERSION_FINAL-dcrp-t1-4_.pdf" target="_blank" rel="noopener">SK hynix — HBM at Hot Chips 2014 and 2016</a> <span class="src__for">C-225</span></li>
+      <li><a href="https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/" target="_blank" rel="noopener">ServeTheHome — SK hynix HBM packaging at Hot Chips 2026</a> <span class="src__for">C-226</span></li>
+      <li><a href="https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing" target="_blank" rel="noopener">Samsung — commercial HBM4, February 2026</a> <span class="src__for">C-227</span></li>
+      <li><a href="https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx" target="_blank" rel="noopener">Micron — HBM4 in high-volume production, March 2026</a> <span class="src__for">C-228</span></li>
+      <li><a href="https://news.samsung.com/uk/samsung-begins-shipment-of-industry-first-hbm4e-samples" target="_blank" rel="noopener">Samsung — HBM4E samples, June 2026</a> <span class="src__for">C-229</span></li>
+      <li><a href="https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/" target="_blank" rel="noopener">SK hynix — HBM4E samples, June 2026</a> <span class="src__for">C-230</span></li>
+      <li><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72" target="_blank" rel="noopener">NVIDIA — Vera Rubin NVL72 specifications</a> <span class="src__for">C-231</span></li>
+      <li><a href="https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives" target="_blank" rel="noopener">ServeTheHome — Rubin specification update, October 2026</a> <span class="src__for">C-232</span></li>
+      <li><a href="https://wccftech.com/nvidia-official-statement-on-vera-rubin-spec-change/" target="_blank" rel="noopener">Wccftech — NVIDIA's statement on the change, October 2026</a> <span class="src__for">C-233</span></li>
+      <li><a href="https://arxiv.org/html/2403.14123v1" target="_blank" rel="noopener">Gholami et al. — AI and Memory Wall, 2024</a> <span class="src__for">C-234</span></li>
+      <li><a href="https://research.nvidia.com/sites/default/files/pubs/2017-10_Fine-Grained-DRAM:-Energy-Efficient/oconnor_and_chatterjee.micro2017.pdf" target="_blank" rel="noopener">O'Connor et al. — Fine-Grained DRAM, MICRO 2017</a> <span class="src__for">C-235</span></li>
+      <li><a href="https://arxiv.org/pdf/2610.14244" target="_blank" rel="noopener">Olgun et al. — Understanding the Power Consumption of Modern HBM, 2026</a> <span class="src__for">C-236</span></li>
+      <li><a href="https://www.signalintegrityjournal.com/ext/resources/PDFs/DC25_PAPER_Track05_InnovativeInterposerSolutionsforHBM_Ilamparidhi_V6.pdf" target="_blank" rel="noopener">Ilamparidhi et al. (Alphawave Semi) — Interposer solutions for HBM, DesignCon 2025</a> <span class="src__for">C-237</span></li>
+      <li><a href="https://semiengineering.com/physics-limits-interposer-line-lengths" target="_blank" rel="noopener">Semiconductor Engineering — Physics limits interposer line lengths (perforated planes)</a> <span class="src__for">C-238</span></li>
+      <li><a href="https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm" target="_blank" rel="noopener">TSMC — CoWoS</a> <span class="src__for">C-239</span></li>
+      <li><a href="https://ieeexplore.ieee.org/document/10454440" target="_blank" rel="noopener">Lee et al. (SK hynix) — 16-high HBM3E with all-around power TSV, ISSCC 2024</a> <span class="src__for">C-240</span></li>
+      <li><a href="https://semiengineering.com/hbm-becomes-testbed-for-3d-assembly-yield/" target="_blank" rel="noopener">Semiconductor Engineering — HBM becomes testbed for 3D assembly yield</a> <span class="src__for">C-241</span></li>
+      <li><a href="https://semiengineering.com/hbm-shifts-testing-left-to-preserve-ai-chip-yield/" target="_blank" rel="noopener">Semiconductor Engineering — HBM shifts testing left</a> <span class="src__for">C-242</span></li>
+      <li><a href="https://aionet.tech/KAIST_HBM_Roadmap.pdf" target="_blank" rel="noopener">KAIST — HBM roadmap</a> <span class="src__for">C-243</span></li>
+      <li><a href="https://docs.amd.com/r/en-US/pg276-axi-hbm/Raw-Throughput-Evaluation" target="_blank" rel="noopener">AMD — PG276, AXI HBM Controller (refresh and temperature)</a> <span class="src__for">C-244</span></li>
+      <li><a href="https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling" target="_blank" rel="noopener">Tom's Hardware — SK hynix at Hot Chips 2026</a> <span class="src__for">C-246</span></li>
+      <li><a href="https://news.samsung.com/global/samsung-develops-industrys-first-gddr7-dram-to-unlock-the-next-generation-of-graphics-performance" target="_blank" rel="noopener">Samsung — first GDDR7 chip, July 2023</a> <span class="src__for">C-247</span></li>
+      <li><a href="https://www.tomshardware.com/pc-components/dram/samsung-reportedly-fast-tracks-48gb-hbm4e-to-march-2027-second-straight-head-start-over-sk-hynix-despite-nvidias-reported-rubin-ultra-cuts" target="_blank" rel="noopener">Tom's Hardware — HBM4E production plans, December 2026</a> <span class="src__for">C-248</span></li>
+      <li><a href="https://www.trendforce.com/news/2025/08/29/news-memory-giants-diverge-on-hbm-base-die-micron-reportedly-delays-foundry-shift-risks-losing-edge/" target="_blank" rel="noopener">TrendForce — HBM base dies, August 2025</a> <span class="src__for">C-249</span></li>
+      <li><a href="https://www.neoteo.com/en/nvidia-explains-vera-rubins-revised-specs-and-performance-claims" target="_blank" rel="noopener">NeoTeo — NVIDIA explains Vera Rubin's revised specs</a> <span class="src__for">C-250</span></li>
+      <li><a href="https://www.tomshardware.com/tech-industry/hbm-development-roadmap-revealed-hbm8-with-a-16-384-bit-interface-and-embedded-nand-in-2038" target="_blank" rel="noopener">Tom's Hardware — the KAIST HBM roadmap</a> <span class="src__for">C-252</span></li>
+      <li><a href="https://nanocad.ee.ucla.edu/wp-content/papercite-data/pdf/j84.pdf" target="_blank" rel="noopener">Karfakis et al. — Embedded isolators in 2.5D systems</a> <span class="src__for">C-253</span></li>
+      <li><a href="https://hc2025.hotchips.org/assets/program/conference/day2/40_Marvell_Kuemerle_final.pdf" target="_blank" rel="noopener">Marvell — custom HBM slides, Hot Chips 2025</a> <span class="src__for">C-254</span></li>
+      <li><a href="https://www.servethehome.com/marvell-shows-dense-sram-custom-hbm-and-cxl-with-arm-compute-at-hot-chips-2025/" target="_blank" rel="noopener">ServeTheHome — Marvell at Hot Chips 2025</a> <span class="src__for">C-255</span></li>
+      <li><a href="https://en.sedaily.com/finance/2026/10/29/samsung-to-start-hbm4e-mass-production-in-first-half-of-2027" target="_blank" rel="noopener">Seoul Economic Daily — Samsung on HBM4E, October 2026</a> <span class="src__for">C-256</span></li>
+      <li><a href="https://in.investing.com/news/transcripts/earnings-call-transcript-sk-hynix-posts-record-q2-2026-results-as-shares-fall-93CH-5518937" target="_blank" rel="noopener">Investing.com — SK hynix second-quarter 2026 call</a> <span class="src__for">C-257</span></li>
+      <li><a href="https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/" target="_blank" rel="noopener">NVIDIA — Inside the Vera Rubin platform, January 2026</a> <span class="src__for">C-258</span></li>
+      <li><a href="https://arxiv.org/html/2605.02220v2" target="_blank" rel="noopener">Kim et al. — Cerberus, 2026 (HBM4 burst length)</a> <span class="src__for">C-260</span></li>
+      <li><a href="https://www.jedec.org/news/pressreleases/jedec-updates-groundbreaking-high-bandwidth-memory-hbm-standard" target="_blank" rel="noopener">JEDEC — HBM update (JESD235A), January 2016</a> <span class="src__for">C-261</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/High_Bandwidth_Memory" target="_blank" rel="noopener">Wikipedia — High Bandwidth Memory (first standard, October 2013)</a> <span class="src__for">C-262</span></li>
+      <li><a href="https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-07/emib-product-brief.pdf" target="_blank" rel="noopener">Intel Foundry — EMIB technology brief, 2025</a> <span class="src__for">C-263</span></li>
+      <li><a href="https://investors.micron.com/news-releases/news-release-details/micron-commences-volume-production-industry-leading-hbm3e" target="_blank" rel="noopener">Micron — HBM3E in volume production, February 2024</a> <span class="src__for">C-264</span></li>
+      <li><a href="https://thedatacenterengineer.com/news/jedec-publishes-sphbm4-standard-for-hbm4-class-bandwidth-on-organic-substrates/" target="_blank" rel="noopener">The Data Center Engineer — SPHBM4 published, July 2026</a> <span class="src__for">C-265</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
+  <!-- pager:start -->
+  <nav class="pager" aria-label="Previous and next topic">
+    <a class="prev" href="../../topics/interfaces/chiplet-interconnects.html"><span class="dir">Previous</span><span>Chiplet Interconnects: UCIe vs BoW vs AIB Compared</span></a>
+    <a class="next" href="../../topics/interfaces/ethernet-112g-224g.html"><span class="dir">Next</span><span>112G vs 224G Ethernet Signal Integrity: 802.3ck and 802.3dj</span></a>
+  </nav>
+  <!-- pager:end -->
+</main>
+
+<footer class="site-foot">
+  <span>SIPI &#8212; signal and power integrity, visualised.</span>
+  <nav class="site-foot__nav" aria-label="Site, footer">
+    <a href="../../start.html">Start</a>
+    <a href="../../labs.html">Labs</a>
+    <a href="../../calculators.html">Calculators</a>
+    <a href="../../reference.html">Reference</a>
+    <a href="../../interview.html">Interview guide</a>
+    <a href="../../colophon.html">About &amp; AI disclosure</a>
+    <a href="../../model-contract.html">Model assumptions</a>
+    <a href="../../docs/claims.md">Claim ledger (Markdown)</a>
+  </nav>
+  <span>Created and directed by <a href="https://www.linkedin.com/in/geetansh-arora-a645714a/" target="_blank" rel="author noopener">Geetansh Arora</a>. Text <a href="../../LICENSE-CONTENT">CC BY 4.0</a>, code <a href="../../LICENSE-CODE">MIT</a>.</span>
+</footer>
+
+<script src="../../js/site.js?v=61b8ff31" defer></script>
+<script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
+<script src="../../js/models/hbm-model.js?v=7bfc9b3c" defer></script>
+<script src="../../js/viz/hbm-eye.js?v=4e8d4f21" defer></script>
+<script src="../../js/viz/hbm-stairs.js?v=76295017" defer></script>
+<script src="../../js/viz-loader.js?v=732c153c" defer></script>
+<script src="../../js/search.js?v=dcc1e06b" defer></script>
+</body>
+</html>

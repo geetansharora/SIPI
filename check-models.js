@@ -55,7 +55,7 @@ function loadSite() {
   };
   global.getComputedStyle = () => ({ getPropertyValue: () => '#000000' });
   global.fetch = () => new Promise(() => {});
-  const files = ['js/viz-kit.js', 'js/models/calc-models.js', 'js/models/laminates.js', 'js/models/coupling-model.js', 'js/models/tdr-model.js', 'js/models/ddr5-model.js', 'js/models/lpddr6-model.js', 'js/models/ucie-model.js', 'js/models/d2d-model.js', 'js/models/ethernet-model.js', 'js/viz/ethernet-lane.js', 'js/viz/jitter.js', 'js/viz/crosstalk.js',
+  const files = ['js/viz-kit.js', 'js/models/calc-models.js', 'js/models/laminates.js', 'js/models/coupling-model.js', 'js/models/tdr-model.js', 'js/models/ddr5-model.js', 'js/models/lpddr6-model.js', 'js/models/ucie-model.js', 'js/models/d2d-model.js', 'js/models/hbm-model.js', 'js/models/ethernet-model.js', 'js/viz/ethernet-lane.js', 'js/viz/jitter.js', 'js/viz/crosstalk.js',
                  'js/viz/spectrum.js', 'js/viz/pdn-extras.js',
                  'js/viz/lab-waves.js', 'js/viz/lab-channel.js', 'js/viz/lab-pdn.js',
                  'js/viz/cdr.js', 'js/models/adc-model.js', 'js/models/plane-cavity-model.js', 'js/models/return-path-model.js', 'js/models/cross-section-model.js', 'js/models/ir-plane-model.js', 'js/models/termination-model.js', 'js/viz/termination.js', 'js/models/diffpair-model.js', 'js/viz/diffpair.js',
@@ -4491,6 +4491,52 @@ suite('UCIe-3D heat — power density of a bonded interface', () => {
   ok('pitches outside the published 1 to 9 um, and malformed inputs, are refused',
      [{ pitch: 0.5, activity: 1, area: 1, budget: 1 }, { pitch: 12, activity: 1, area: 1, budget: 1 }, { pitch: 3, activity: 0, area: 1, budget: 1 },
       { pitch: 3, activity: 1, area: 1, budget: NaN }, null].every((q) => H(q).status === 'unsupported'));
+});
+
+suite('HBM4 page — the eye table and the stairs', () => {
+  const H = MODELS.hbm, D = H.DATA;
+  /* The eye panel is a lookup of a table the author computed with a model that is not in
+     this repository, so nothing here can check its physics. These are the checks a table
+     must pass whatever model made it. INDEPENDENT: physical bounds and the definition of
+     the usable width. */
+  let bound = 0, rule = 0, rises = 0, shielded = 0;
+  for (const a of H.ARRANGEMENTS) for (let li = 0; li < 7; li++) for (let ri = 0; ri < 7; ri++) {
+    const e = H.eye(a, ri, li);
+    if (e.height > H.SWING || e.width > e.bitPs || e.width < 0) bound++;
+    if ((e.width > 0) !== (e.height >= H.THRESHOLD)) rule++;           // width is measured at 120 mV
+    if (ri > 0 && e.height > H.eye(a, ri - 1, li).height) rises++;   // a shorter bit never opens the eye
+    if (a !== 'none' && H.eye('none', ri, li).height > e.height) shielded++;
+  }
+  ok('no eye is taller than the 750 mV swing or wider than one bit', bound === 0, bound + ' cells');
+  ok('a usable width exists exactly where the eye is at least 120 mV tall', rule === 0, rule + ' cells');
+  ok('at a fixed length and arrangement the eye never opens as the rate rises', rises === 0, rises + ' cells');
+  ok('an empty track or a ground wire never leaves a worse eye than nothing', shielded === 0, shielded + ' cells');
+  ok('the controls offer exactly the simulated rates and lengths', D.rates.length === 7 && D.lengths.length === 7
+     && H.ARRANGEMENTS.every((a) => D[a].height.length === 7 && D[a].height.every((r) => r.length === 7)));
+  // REGRESSION GUARD: the figures the prose quotes from the table (8 Gb/s, 6 mm, and the shielded widths).
+  const at = (a, r, l) => H.eye(a, D.rates.indexOf(r), D.lengths.indexOf(l));
+  ok('the prose figures read from the table: closed, 445 mV, 448 mV; 100, 48 and 29 ps shielded',
+     !at('none', 8, 6).open && at('gap', 8, 6).height === 445 && at('ground', 8, 6).height === 448
+     && at('ground', 8, 6).width === 100 && at('ground', 12.8, 6).width === 48 && at('ground', 16, 6).width === 29);
+  ok('the opening preset starts on a closed eye (8 Gb/s, 6 mm, nothing between)', !H.eye('none', 1, 4).open);
+
+  /* The stairs. INDEPENDENT: the module sums floor by floor; the closed form, the one-die
+     limit and the shape of the increments do not reuse that loop. */
+  const S = (n, i, v) => H.stairs(n, i, v);
+  const closed = (n, i, v) => i * (0.0002 / v) * n * (n + 1) / 2;
+  let worst = 0;
+  for (const n of [1, 2, 8, 12, 16]) for (const i of [1, 3, 5]) for (const v of [1, 2, 4])
+    worst = Math.max(worst, Math.abs(S(n, i, v).top - closed(n, i, v)));
+  ok('the floor-by-floor sum equals I R N(N+1)/2 at the top', worst < 1e-15, 'worst ' + worst);
+  nearRel('a single die drops just I times R', S(1, 3, 1).top, 3 * 0.0002, 1e-12);
+  const d = S(12, 3, 1).drops, steps = d.map((v, k) => v - (k ? d[k - 1] : 0));
+  ok('each floor up adds less than the one below it, because its vias carry one die fewer',
+     steps.every((s, k) => k === 0 || s < steps[k - 1]) && Math.abs(steps[11] - 3 * 0.0002) < 1e-15);
+  nearRel('four times the vias divides every drop by four', S(12, 3, 4).top, S(12, 3, 1).top / 4, 1e-12);
+  // REGRESSION GUARD: the page's own figures.
+  ok('3 A at 1x gives 21.6, 46.8 and 81.6 mV at the top of 8, 12 and 16 dies, and 11.7 mV at 4x',
+     [[8, 21.6], [12, 46.8], [16, 81.6]].every(([n, mv]) => Math.abs(S(n, 3, 1).top * 1e3 - mv) < 1e-9)
+     && Math.abs(S(12, 3, 4).top * 1e3 - 11.7) < 1e-9);
 });
 
 suite('Chiplet layouts — UCIe and BoW compared from their published dimensions', () => {

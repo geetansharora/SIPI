@@ -4431,6 +4431,849 @@
       "sourceCheckedOn": "2026-12-22",
       "humanReviewedBy": null,
       "humanReviewedOn": null
+    },
+    {
+      "id": "C-221",
+      "statement": "JEDEC published HBM4 as JESD270-4 in April 2025: transfer speeds up to 8 Gb/s across a 2048-bit interface, up to 2 TB/s; 32 channels with 2 pseudo-channels each (16 in HBM3); 4- to 16-high stacks of 24 Gb or 32 Gb dies, up to 64 GB; vendor-specific VDDQ (0.7, 0.75, 0.8 or 0.9 V) and VDDC (1.0 or 1.05 V).",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "public-rate",
+      "source": "JEDEC press release, 'JEDEC and Industry Leaders Collaborate to Release JESD270-4 HBM4 Standard', 16 April 2025",
+      "conditions": "JEDEC's announcement, not the standard",
+      "status": "verified",
+      "note": "BusinessWire refuses automated readers (HTTP 403); the release text was read as reposted by silicon.co.uk (16 April 2025), word for word on every figure here. The standard itself has not been read.",
+      "source_title": "JEDEC — HBM4 (JESD270-4) announcement, April 2025",
+      "source_url": "https://businesswire.com/news/home/20250416843598/en/JEDEC-and-Industry-Leaders-Collaborate-to-Release-JESD270-4-HBM4-Standard-Advancing-Bandwidth-Efficiency-and-Capacity-for-AI-and-HPC",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-222",
+      "statement": "JEDEC published HBM3 as JESD238 in January 2022: data rates up to 6.4 Gb/s, equivalent to 819 GB/s per device; 16 independent channels (8 in HBM2), each with two pseudo-channels.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "public-rate",
+      "source": "JEDEC press release, 'JEDEC Publishes HBM3 Update to High Bandwidth Memory (HBM) Standard', 27 January 2022",
+      "conditions": "JEDEC's announcement, not the standard",
+      "status": "verified",
+      "note": "BusinessWire refuses automated readers; the release was read as quoted by ServeTheHome (28 January 2022).",
+      "source_title": "JEDEC — HBM3 (JESD238) announcement, January 2022",
+      "source_url": "https://www.businesswire.com/news/home/20220127005320/en/JEDEC-Publishes-HBM3-Update-to-High-Bandwidth-Memory-HBM-Standard",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-223",
+      "statement": "JEDEC published SPHBM4 as JESD330-4 in July 2026: 512 data signals with 4:1 serialisation in place of HBM4's 2048, keeping the HBM4 DRAM stacks with a new interface die, so the stack can sit on an organic substrate without a silicon interposer.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "public-rate",
+      "source": "JEDEC press release, 'New JEDEC SPHBM4 Standard Enables HBM4-Class Bandwidth on Organic Substrates', 13 July 2026",
+      "conditions": "JEDEC's announcement, not the standard",
+      "status": "verified",
+      "note": "Business Wire refuses this reader. The release's wording was read on 25 Dec 2026 by Claude in Duet ('SPHBM4 uses the same DRAM dies as HBM4'; 'standard organic substrates rather than silicon substrates'; '512 data signals with 4:1 serialization to achieve the same bandwidth'), and every figure is confirmed in The Data Center Engineer's readable report (C-265). JEDEC gives no rate per wire; the page's 'about 32 Gb/s' is site arithmetic (4 x 8, or 2048 GB/s x 8 / 512).",
+      "source_title": "JEDEC — SPHBM4 (JESD330-4) announcement, July 2026",
+      "source_url": "https://www.businesswire.com/news/home/20260713869107/en/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus (Claude Duet), with Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-224",
+      "statement": "In HBM3 the burst length is 8 beats, and the 1024-bit interface is divided into 16 64-bit channels, or 32 32-bit pseudo-channels.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "vendor",
+      "source": "Synopsys (B. Murdock), 'What Designers Need to Know About HBM3', technical bulletin, 16 April 2022",
+      "conditions": "HBM3",
+      "status": "verified",
+      "note": "Synopsys states the burst of 8 for HBM3 only; HBM4's burst of 8 and its 32 bytes per pseudo-channel are C-260 (and 32 wires x 8 beats = 256 bits is site arithmetic).",
+      "source_title": "Synopsys — What designers need to know about HBM3",
+      "source_url": "https://www.synopsys.com/designware-ip/technical-bulletin/hbm3-ip-dwtb.html",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-225",
+      "statement": "SK hynix's Hot Chips material gives HBM (first generation) as 1024 DQs at 1 Gb/s per pin, 128 GB/s per stack, and HBM2 as 1 to 2 Gb/s per pin, up to 256 GB/s per stack.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "SK hynix, HBM tutorials at Hot Chips 26 (2014) and Hot Chips 28 (2016)",
+      "conditions": "Supplier slides",
+      "status": "verified",
+      "note": "Read from the slide PDFs (text extracted locally). The years 2013 and 2016 are C-262 and C-261; HBM2's 2 Gb/s is also 256 GB/s x 8 / 1024, site arithmetic.",
+      "source_title": "SK hynix — HBM at Hot Chips 2014 and 2016",
+      "source_url": "https://old.hotchips.org/wp-content/uploads/hc_archives/hc28/HC28.21-Tutorial-Epub/HC28.21.1-Next-Gen-Memory-Epub/HC28.21.130-High-Bandwidth-KEVIN_TRAN-SKHYNIX-VERSION_FINAL-dcrp-t1-4_.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-226",
+      "statement": "SK hynix lists more than 20,000 TSVs and 16,148 base micro-bumps on its 12.8 x 11 mm HBM4 with a 775 um height; HBM2E delivered 460 GB/s.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "ServeTheHome (P. Kennedy), 'SK hynix HBM packaging at Hot Chips 2026', 23 August 2026",
+      "conditions": "Report of a supplier presentation",
+      "status": "verified",
+      "note": "The report gives 460 GB/s for HBM2E but not its 3.6 Gb/s pin rate (that is 460 GB/s over 1024 wires), and says HBM3E 'reached 1024 GB/s', which is not the page's 1.2 TB/s; the page's HBM3E row rests on C-227 instead.",
+      "source_title": "ServeTheHome — SK hynix HBM packaging at Hot Chips 2026",
+      "source_url": "https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-227",
+      "statement": "Samsung began mass production of HBM4 in February 2026 at 11.7 Gb/s, 1.22 times HBM3E's maximum pin speed of 9.6 Gb/s, enhanceable up to 13 Gb/s, with up to 3.3 TB/s per stack (2.7 times HBM3E), using a 4 nm logic process for the base die; custom HBM samples will reach customers in 2027.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Samsung Global Newsroom, 'Samsung Ships Industry-First Commercial HBM4 With Ultimate Performance for AI Computing', 12 February 2026",
+      "conditions": "Supplier statement",
+      "status": "verified",
+      "note": "Read in the browser. 11.7 Gb/s is given as 1.22 x 9.6 Gb/s, which also supports the page's HBM3E row with C-264. Which rate goes with 3.3 TB/s is site arithmetic: 2048 x 13 / 8 = 3328 GB/s.",
+      "source_title": "Samsung — commercial HBM4, February 2026",
+      "source_url": "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-228",
+      "statement": "Micron's HBM4 36 GB 12-high is in high-volume production, with volume shipment from the first quarter of 2026, over 11 Gb/s pin speeds and more than 2.8 TB/s.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Micron press release, 16 March 2026",
+      "conditions": "Supplier statement, based on internal and customer test vehicles",
+      "status": "verified",
+      "note": "",
+      "source_title": "Micron — HBM4 in high-volume production, March 2026",
+      "source_url": "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-229",
+      "statement": "Samsung began shipping 12-layer, 48 GB HBM4E samples in June 2026, at a stable 14 Gb/s scalable up to 16 Gb/s, with up to 3.6 TB/s per stack.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Samsung Newsroom UK, 'Samsung Begins Shipment of Industry-First HBM4E Samples', 1 June 2026",
+      "conditions": "Supplier statement about samples",
+      "status": "verified",
+      "note": "Samsung does not tie 3.6 TB/s to a pin speed; the page's 'at 14 Gb/s' is site arithmetic (2048 x 14 / 8 = 3584 GB/s; 16 Gb/s would be 4096 GB/s, which Samsung does not claim). Samsung gives no year for mass production here; that is C-248, C-256, C-257.",
+      "source_title": "Samsung — HBM4E samples, June 2026",
+      "source_url": "https://news.samsung.com/uk/samsung-begins-shipment-of-industry-first-hbm4e-samples",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-230",
+      "statement": "SK hynix shipped samples of 12-layer, 48 GB HBM4E in June 2026, at a maximum of 16 Gb/s per pin.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "SK hynix Newsroom, 18 June 2026",
+      "conditions": "Supplier statement about samples",
+      "status": "verified",
+      "note": "No bandwidth figure or mass-production date is given.",
+      "source_title": "SK hynix — HBM4E samples, June 2026",
+      "source_url": "https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-231",
+      "statement": "NVIDIA lists the Rubin GPU with 288 GB of HBM4 at 19.2 TB/s.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "NVIDIA, Vera Rubin NVL72 product page",
+      "conditions": "Supplier specification page, undated",
+      "status": "verified",
+      "note": "The page does not give the number of stacks; ServeTheHome's table (C-232) gives 8 x 2048 bits.",
+      "source_title": "NVIDIA — Vera Rubin NVL72 specifications",
+      "source_url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-232",
+      "statement": "NVIDIA's preliminary Rubin specification gave 22 TB/s (8 x 2048 bits at 10.75 Gb/s); the specification posted in September 2026 gives 19.2 TB/s (8 x 2048 bits at 9.375 Gb/s).",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "ServeTheHome (R. Smith), 'NVIDIA updates Rubin GPU specs as first production hardware arrives', 31 October 2026",
+      "conditions": "Report",
+      "status": "verified",
+      "note": "The 22 TB/s figure is dated by NVIDIA's own blog of 5 January 2026 (C-258). Per wire: 22 TB/s is 10.75 Gb/s and 19.2 TB/s is 9.375 Gb/s on 8 x 2048 wires.",
+      "source_title": "ServeTheHome — Rubin specification update, October 2026",
+      "source_url": "https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-233",
+      "statement": "In a statement to Wccftech, NVIDIA called the earlier Vera Rubin specifications 'preliminary architectural targets' and said the final specifications reflect 'what the system sustains at qualified, volume production'.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Wccftech, NVIDIA's statement on the Vera Rubin specification change, 29 October 2026",
+      "conditions": "Report of a supplier statement",
+      "status": "verified",
+      "note": "Wccftech shows a Cloudflare challenge to this reader. Claude in Duet read the page in a browser on 25 Dec 2026 and found both passages word for word, credited to 'NVIDIA Rep to Wccftech': 'The specifications published during Vera Rubin's development were preliminary architectural targets.' and 'Final specifications on nvidia.com and the Vera Rubin datasheet reflect what the system sustains at qualified, volume production.' NeoTeo's readable report (C-250) gives the same wording. The page also says NVIDIA had not given a reason (C-251).",
+      "source_title": "Wccftech — NVIDIA's statement on the change, October 2026",
+      "source_url": "https://wccftech.com/nvidia-official-statement-on-vera-rubin-spec-change/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus (Claude Duet), with Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-234",
+      "statement": "Over the past 20 years peak server hardware FLOPS scaled at 3.0x every 2 years, while DRAM and interconnect bandwidth scaled at only 1.6x and 1.4x every 2 years.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "measured",
+      "source": "A. Gholami et al., 'AI and Memory Wall', IEEE Micro / arXiv 2403.14123, 2024",
+      "conditions": "Survey of published hardware",
+      "status": "verified",
+      "note": "",
+      "source_title": "Gholami et al. — AI and Memory Wall, 2024",
+      "source_url": "https://arxiv.org/html/2403.14123v1",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-235",
+      "statement": "An HBM2 access costs about 3.92 pJ/bit including ECC overhead: 1.21 pJ/bit of activation, 2.24 pJ/bit moving data on the die and through the TSVs, and about 0.3 pJ/bit of I/O across the interposer; HBM2 relies on simple unterminated signalling across a silicon interposer.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "measured",
+      "source": "M. O'Connor et al. (NVIDIA), 'Fine-Grained DRAM: Energy-Efficient DRAM for Extreme Bandwidth Systems', MICRO 2017",
+      "conditions": "HBM2, the paper's own estimates",
+      "status": "verified",
+      "note": "Read from the PDF (text extracted locally). The three parts sum to 3.75; the rest of the 3.92 is ECC overhead, which the page's 'about 3.9' includes without saying so.",
+      "source_title": "O'Connor et al. — Fine-Grained DRAM, MICRO 2017",
+      "source_url": "https://research.nvidia.com/sites/default/files/pubs/2017-10_Fine-Grained-DRAM:-Energy-Efficient/oconnor_and_chatterjee.micro2017.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-236",
+      "statement": "HBM3E power is as high as 248 W on average across three real NVIDIA H200 GPUs, approximately 35% of the GPU's 700 W power budget.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "measured",
+      "source": "A. Olgun et al. (ETH Zurich and others), 'Understanding the Power Consumption of Modern High Bandwidth Memory', arXiv 2610.14244, 2026",
+      "conditions": "Measured on three H200 GPUs",
+      "status": "verified",
+      "note": "Read from the PDF's abstract (text extracted locally); the paper's title and main study are about real HBM2 chips, and the H200 figure is its validation.",
+      "source_title": "Olgun et al. — Understanding the Power Consumption of Modern HBM, 2026",
+      "source_url": "https://arxiv.org/pdf/2610.14244",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-237",
+      "statement": "Alphawave's HBM3 silicon-interposer design fans out 96 I/O ports within a 378 um shoreline on two signal routing layers (L1, L3); its HBM4 case study puts 192 signals (8 x 24) within 380 um on an organic interposer with 4 or 6 signal routing layers, a signal pitch of 7.9 um on 4 layers and 11.9 um on 6; worst-case routing lengths are about 5.1 mm (HBM3) and 7.1 mm (HBM4). For HBM3 at 8.4 Gb/s with conventional routing, crosstalk takes 47.5 ps and ISI 6 ps of a 119.05 ps UI; a fully shielded layout cuts crosstalk to 1.72 ps at about 1.5 dB more channel loss.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "measured",
+      "source": "I. Ilamparidhi et al. (Alphawave Semi), 'Innovative Interposer Solutions for HBM3/4: A Path to 12.8Gbps', DesignCon 2025",
+      "conditions": "One vendor's simulated layouts",
+      "status": "verified",
+      "note": "Read from the PDF (text extracted locally). The page's 2.03 and 4.04 layers are site arithmetic, 8 / (378/96) and 8 / (380/192).",
+      "source_title": "Ilamparidhi et al. (Alphawave Semi) — Interposer solutions for HBM, DesignCon 2025",
+      "source_url": "https://www.signalintegrityjournal.com/ext/resources/PDFs/DC25_PAPER_Track05_InnovativeInterposerSolutionsforHBM_Ilamparidhi_V6.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-238",
+      "statement": "Interposer ground planes must be perforated by holes created through the manufacturing process, which complicates return-signal paths; Amkor's Mike Kelly describes 'sort of a waffle grid with, let's say, 50% metal', with return currents weaving around the degassing holes.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "vendor",
+      "source": "Semiconductor Engineering (B. Moyer), 'Physics limits interposer line lengths', 19 June 2025",
+      "conditions": "One speaker's example",
+      "status": "verified",
+      "note": "Read on 25 Dec 2026. The 50% is one engineer's round figure, and the page now says so.",
+      "source_title": "Semiconductor Engineering — Physics limits interposer line lengths (perforated planes)",
+      "source_url": "https://semiengineering.com/physics-limits-interposer-line-lengths",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-239",
+      "statement": "TSMC's CoWoS-S accommodates an interposer up to 3.3 times the reticle, about 2,700 mm2; CoWoS-R uses an RDL interposer with a minimum 4 um pitch (2 um line width and spacing); CoWoS-L adds embedded local silicon interconnect (LSI) bridges.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "TSMC 3DFabric, CoWoS technology page",
+      "conditions": "Supplier capability",
+      "status": "verified",
+      "note": "Read in the browser (the fetch tool was refused). Intel's EMIB, which the page names beside CoWoS-L, has no ledger source.",
+      "source_title": "TSMC — CoWoS",
+      "source_url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-240",
+      "statement": "SK hynix's 48 GB 16-high 1280 GB/s HBM3E uses an all-around power TSV.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "D. U. Lee et al. (SK hynix), ISSCC 2024, paper 13.4",
+      "conditions": "Supplier paper; title and abstract",
+      "status": "scoped",
+      "note": "Scoped: only the title and abstract are freely readable on IEEE Xplore; the paper itself is paywalled and was not read.",
+      "source_title": "Lee et al. (SK hynix) — 16-high HBM3E with all-around power TSV, ISSCC 2024",
+      "source_url": "https://ieeexplore.ieee.org/document/10454440",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-241",
+      "statement": "TSVs inside HBM are generally 2 to 5 um in diameter and 30 to 60 um deep; bump pitch between DRAMs is under 40 um, with 20 to 25 um microbumps; HBM supports lane repair through the standard 1500 interfaces.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "vendor",
+      "source": "Semiconductor Engineering (L. Peters), 'HBM becomes testbed for 3D assembly yield', 11 August 2026",
+      "conditions": "Industry report",
+      "status": "verified",
+      "note": "The article does not say whether 20 to 25 um is a diameter or a pitch.",
+      "source_title": "Semiconductor Engineering — HBM becomes testbed for 3D assembly yield",
+      "source_url": "https://semiengineering.com/hbm-becomes-testbed-for-3d-assembly-yield/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-242",
+      "statement": "HBM stack test relies on JEDEC direct access or IEEE 1500, through the base die, the only access to the memory dies; defective TSVs are repaired at each test insertion; power reaches up to 100 W per HBM stack.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "vendor",
+      "source": "Semiconductor Engineering (A. Meixner), 'HBM shifts testing left to preserve AI chip yield', 12 May 2026",
+      "conditions": "Industry report",
+      "status": "verified",
+      "note": "The 100 W is FormFactor's figure, in a sentence covering HBM4 and HBM5.",
+      "source_title": "Semiconductor Engineering — HBM shifts testing left",
+      "source_url": "https://semiengineering.com/hbm-shifts-testing-left-to-preserve-ai-chip-yield/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-243",
+      "statement": "KAIST TERALAB's HBM roadmap lists HBM4 (2026) at 75 W per HBM (slide 29, row 'Power/HBM'); slide 27 lists '43 / 75 W' without saying why there are two.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "KAIST TERA lab, HBM roadmap (PDF)",
+      "conditions": "Academic roadmap estimate",
+      "status": "awaiting",
+      "note": "Not read here: the PDF is larger than the reader's 10 MB limit. The slide references are Claude in Duet's (25 Dec 2026). Tom's Hardware's readable report of the roadmap gives 75 W per stack for HBM4 (C-252).",
+      "source_title": "KAIST — HBM roadmap",
+      "source_url": "https://aionet.tech/KAIST_HBM_Roadmap.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": null,
+      "sourceCheckedOn": null,
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-244",
+      "statement": "AMD's AXI HBM controller guide uses a 3.9 us refresh interval from 0 to 85 C and reduces tREFI to 1.95 us between 85 and 95 C, so more interface time is lost to refresh as the stacks heat up.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "vendor",
+      "source": "AMD, PG276 AXI High Bandwidth Memory Controller, 'Raw Throughput Evaluation' (release 17 Dec 2025)",
+      "conditions": "One vendor's controller guide",
+      "status": "verified",
+      "note": "Replaces Intel article 000076386, which now redirects to Intel's support home page.",
+      "source_title": "AMD — PG276, AXI HBM Controller (refresh and temperature)",
+      "source_url": "https://docs.amd.com/r/en-US/pg276-axi-hbm/Raw-Throughput-Evaluation",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-246",
+      "statement": "SK hynix doesn't expect hybrid bonding to be ready for HBM4E; JEDEC raised the HBM4 package height limit from 720 to 775 um.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Tom's Hardware (L. James), report from Hot Chips 2026, 24 August 2026",
+      "conditions": "Report of a supplier presentation",
+      "status": "verified",
+      "note": "Read on 24 Aug 2026's report. The Counterpoint forecast in the same article is C-259.",
+      "source_title": "Tom's Hardware — SK hynix at Hot Chips 2026",
+      "source_url": "https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-247",
+      "statement": "Samsung's first GDDR7 DRAM, announced on 19 July 2023, features a speed per pin of up to 32 Gb/s.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Samsung Global Newsroom, 19 July 2023",
+      "conditions": "Supplier statement",
+      "status": "verified",
+      "note": "Read in the browser. Replaces the Tom's Hardware report, whose body could not be read.",
+      "source_title": "Samsung — first GDDR7 chip, July 2023",
+      "source_url": "https://news.samsung.com/global/samsung-develops-industrys-first-gddr7-dram-to-unlock-the-next-generation-of-graphics-performance",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-248",
+      "statement": "Samsung is on the record for HBM4E mass production in the first half of 2027 and SK hynix for 2027; SK hynix said on its 29 July 2026 call that it targets full-scale mass production in 2027, with no month given.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Tom's Hardware, 'Samsung reportedly fast-tracks 48GB HBM4E to March 2027', 15 December 2026",
+      "conditions": "Plans, not shipments",
+      "status": "verified",
+      "note": "Read in the browser. The reported March 2027 start is not confirmed by Samsung and is not on the page.",
+      "source_title": "Tom's Hardware — HBM4E production plans, December 2026",
+      "source_url": "https://www.tomshardware.com/pc-components/dram/samsung-reportedly-fast-tracks-48gb-hbm4e-to-march-2027-second-straight-head-start-over-sk-hynix-despite-nvidias-reported-rubin-ultra-cuts",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-249",
+      "statement": "Up to HBM3E, the base die was manufactured using DRAM processes, as DRAM makers designed the logic themselves.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "TrendForce, 29 August 2025, citing a Digital Daily report",
+      "conditions": "Industry report, second-hand",
+      "status": "verified",
+      "note": "Samsung's HBM4 release (C-227) remains the source for its 4 nm logic base die.",
+      "source_title": "TrendForce — HBM base dies, August 2025",
+      "source_url": "https://www.trendforce.com/news/2025/08/29/news-memory-giants-diverge-on-hbm-base-die-micron-reportedly-delays-foundry-shift-risks-losing-edge/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-250",
+      "statement": "NeoTeo reports NVIDIA characterising the earlier Vera Rubin figures as preliminary architectural targets, and saying the final specifications reflect what the system sustains in qualified, volume production.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "NeoTeo, 1 November 2026, reporting NVIDIA's statement to Wccftech",
+      "conditions": "Second-hand report",
+      "status": "verified",
+      "note": "Confirms the wording of C-233 in a page this reader can open.",
+      "source_title": "NeoTeo — NVIDIA explains Vera Rubin's revised specs",
+      "source_url": "https://www.neoteo.com/en/nvidia-explains-vera-rubins-revised-specs-and-performance-claims",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-251",
+      "statement": "As of 31 October 2026, NVIDIA had not said why it revised the Rubin memory bandwidth specifications down.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "ServeTheHome (R. Smith), 31 October 2026",
+      "conditions": "Report",
+      "status": "verified",
+      "note": "Same article as C-232.",
+      "source_title": "ServeTheHome — Rubin specification update, October 2026",
+      "source_url": "https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-252",
+      "statement": "Reporting KAIST's roadmap, Tom's Hardware gives HBM power rising from 75 W per stack with HBM4 to 180 W with HBM8.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "measured",
+      "source": "Tom's Hardware, 'HBM development roadmap revealed: HBM8 with a 16,384-bit interface and embedded NAND in 2038'",
+      "conditions": "Report of an academic roadmap estimate",
+      "status": "verified",
+      "note": "Read in the browser.",
+      "source_title": "Tom's Hardware — the KAIST HBM roadmap",
+      "source_url": "https://www.tomshardware.com/tech-industry/hbm-development-roadmap-revealed-hbm8-with-a-16-384-bit-interface-and-embedded-nand-in-2038",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-253",
+      "statement": "HBM chiplets must increase their refresh frequency as temperature rises, up to 4x the nominal refresh frequency; JEDEC defines two manufacturer-dependent trip-point temperatures beyond which refresh rates must be doubled.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "measured",
+      "source": "Karfakis et al. (UCLA), 'Optimizing Thermal Performance in 2.5D Systems Using Embedded Isolators'",
+      "conditions": "Academic paper; trip points are set by each maker",
+      "status": "verified",
+      "note": "Read from the PDF (text extracted locally). The page gives no temperature for the fourfold rate, because the paper says each maker sets its own trip points.",
+      "source_title": "Karfakis et al. — Embedded isolators in 2.5D systems",
+      "source_url": "https://nanocad.ee.ucla.edu/wp-content/papercite-data/pdf/j84.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-254",
+      "statement": "Marvell claims 75% lower HBM and main-die I/O power for its custom HBM, against standard HBM.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Marvell (M. Kuemerle), 'Enhancing XPUs with custom HBM architecture', Hot Chips 2025 slides",
+      "conditions": "Supplier claim",
+      "status": "verified",
+      "note": "Read from the slide PDF (text extracted locally), slide 18 by the PDF's own numbering.",
+      "source_title": "Marvell — custom HBM slides, Hot Chips 2025",
+      "source_url": "https://hc2025.hotchips.org/assets/program/conference/day2/40_Marvell_Kuemerle_final.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-255",
+      "statement": "Marvell's custom HBM moves much of the hardware off the compute chip and onto the HBM base die.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "ServeTheHome, Marvell at Hot Chips 2025, 26 August 2025",
+      "conditions": "Report of a supplier presentation",
+      "status": "verified",
+      "note": "",
+      "source_title": "ServeTheHome — Marvell at Hot Chips 2025",
+      "source_url": "https://www.servethehome.com/marvell-shows-dense-sram-custom-hbm-and-cxl-with-arm-compute-at-hot-chips-2025/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-256",
+      "statement": "Samsung said on its October 2026 call that it plans to start HBM4E mass production in the first half of 2027 and ramp up in the second half.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Seoul Economic Daily, 29 October 2026",
+      "conditions": "Report of a supplier statement; AI-translated from Korean",
+      "status": "verified",
+      "note": "The page notes it is machine-translated, so the exact wording may differ from the Korean.",
+      "source_title": "Seoul Economic Daily — Samsung on HBM4E, October 2026",
+      "source_url": "https://en.sedaily.com/finance/2026/10/29/samsung-to-start-hbm4e-mass-production-in-first-half-of-2027",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-257",
+      "statement": "On its second-quarter 2026 call SK hynix said HBM4E development is on its roadmap, aiming at volume production beginning in 2027.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Investing.com, transcript of SK hynix's Q2 2026 earnings call, 29 July 2026",
+      "conditions": "Call transcript; the answer has no speaker label",
+      "status": "verified",
+      "note": "",
+      "source_title": "Investing.com — SK hynix second-quarter 2026 call",
+      "source_url": "https://in.investing.com/news/transcripts/earnings-call-transcript-sk-hynix-posts-record-q2-2026-results-as-shares-fall-93CH-5518937",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-258",
+      "statement": "NVIDIA's January 2026 technical blog lists the Rubin GPU with up to 288 GB of HBM4 and aggregate bandwidth of up to 22 TB/s.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "NVIDIA Technical Blog (K. Aubrey), 'Inside the NVIDIA Rubin Platform', 5 January 2026",
+      "conditions": "Supplier specification, preliminary",
+      "status": "verified",
+      "note": "Dates the 22 TB/s figure the page calls early 2026.",
+      "source_title": "NVIDIA — Inside the Vera Rubin platform, January 2026",
+      "source_url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-259",
+      "statement": "Counterpoint Research expects hybrid bonding to enter full-scale HBM production with HBM5, around 2029 to 2030.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Tom's Hardware (L. James), 24 August 2026, citing Counterpoint Research",
+      "conditions": "An analyst forecast",
+      "status": "verified",
+      "note": "A forecast, reported in the same article as C-246.",
+      "source_title": "Tom's Hardware — SK hynix at Hot Chips 2026",
+      "source_url": "https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-260",
+      "statement": "HBM4 uses a burst of 8, and each HBM4 pseudo-channel access protects 32 bytes of data.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "measured",
+      "source": "J. Kim et al., 'Cerberus: Cross-Layer ECC Co-Design for Robust and Efficient Memory Protection', arXiv 2605.02220v2, 14 May 2026",
+      "conditions": "Academic paper",
+      "status": "verified",
+      "note": "",
+      "source_title": "Kim et al. — Cerberus, 2026 (HBM4 burst length)",
+      "source_url": "https://arxiv.org/html/2605.02220v2",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-261",
+      "statement": "JEDEC published JESD235A, an update to the JESD235 HBM standard, in January 2016: up to 8 GB per device at up to 256 GB/s, across a 1024-bit interface in 8 channels.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "public-rate",
+      "source": "JEDEC press release, 12 January 2016",
+      "conditions": "JEDEC's announcement, not the standard",
+      "status": "verified",
+      "note": "Read in the browser (the fetch tool was refused). 2 Gb/s per pin is 256 GB/s x 8 / 1024, site arithmetic.",
+      "source_title": "JEDEC — HBM update (JESD235A), January 2016",
+      "source_url": "https://www.jedec.org/news/pressreleases/jedec-updates-groundbreaking-high-bandwidth-memory-hbm-standard",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-262",
+      "statement": "HBM was adopted by JEDEC as an industry standard in October 2013; HBM1 ran at 1 Gb/s per pin, 128 GB/s per stack.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "public-rate",
+      "source": "Wikipedia, 'High Bandwidth Memory'",
+      "conditions": "Encyclopedia, secondary",
+      "status": "scoped",
+      "note": "Scoped: a secondary source, used only for the 2013 date, which no free JEDEC page found gives; the rates are also C-225. This is the ledger's first Wikipedia citation.",
+      "source_title": "Wikipedia — High Bandwidth Memory (first standard, October 2013)",
+      "source_url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-263",
+      "statement": "Intel's EMIB is a 2.5D interconnect using a very small bridge die with multiple routing layers, embedded in the substrate, instead of a large silicon interposer.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Intel Foundry, EMIB technology brief, 2025",
+      "conditions": "Supplier brief",
+      "status": "verified",
+      "note": "Read from the PDF (text extracted locally).",
+      "source_title": "Intel Foundry — EMIB technology brief, 2025",
+      "source_url": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-07/emib-product-brief.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-264",
+      "statement": "Micron's HBM3E, in volume production from February 2024, has a pin speed greater than 9.2 Gb/s and delivers more than 1.2 TB/s.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "commercial",
+      "source": "Micron press release, 26 February 2024",
+      "conditions": "Supplier statement",
+      "status": "verified",
+      "note": "With C-227's 9.6 Gb/s this supports the page's HBM3E row; 1024 x 9.6 / 8 = 1229 GB/s is site arithmetic. ServeTheHome's 1024 GB/s (C-226) is one point on an SK hynix chart, not the maximum.",
+      "source_title": "Micron — HBM3E in volume production, February 2024",
+      "source_url": "https://investors.micron.com/news-releases/news-release-details/micron-commences-volume-production-industry-leading-hbm3e",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-265",
+      "statement": "JEDEC has published JESD330-4 (SPHBM4): 512 data signals with 4:1 serialisation for the same aggregate bandwidth, on the same dies as HBM4, packaged for standard organic substrates rather than silicon.",
+      "pages": [
+        "interfaces/hbm4"
+      ],
+      "source_type": "public-rate",
+      "source": "The Data Center Engineer (C. Ruoff), 24 July 2026",
+      "conditions": "Report of JEDEC's announcement",
+      "status": "verified",
+      "note": "The readable confirmation of C-223.",
+      "source_title": "The Data Center Engineer — SPHBM4 published, July 2026",
+      "source_url": "https://thedatacenterengineer.com/news/jedec-publishes-sphbm4-standard-for-hbm4-class-bandwidth-on-organic-substrates/",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.5",
+      "sourceCheckedOn": "2026-12-25",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    }
+  ],
+  "retired": [
+    {
+      "id": "C-245",
+      "retiredOn": "2026-12-25",
+      "why": "Marvell figures (1,024 wires at 32 Gb/s; 6.5 mm to 1.5 mm) had only a paid source; the sentence was replaced (C-254, C-255). Do not reuse this ID."
     }
   ]
 }
