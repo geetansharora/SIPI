@@ -787,7 +787,7 @@
     "units": "V, A, ohm",
     "validity": "One ripple figure at all frequencies.",
     "numerics": "Closed form.",
-    "limitations": "A flat target ignores the load's current spectrum; staying under it is sufficient, not necessary.",
+    "limitations": "A flat target ignores the load's current spectrum; staying under it is neither sufficient nor necessary unless the impedance is flat.",
     "verified": "check-models.js — Calculator: target impedance (the step through the target reproduces the ripple budget; scaling).",
     "suites": [
       "Calculator: target impedance"

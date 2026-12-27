@@ -96,11 +96,13 @@
 
     <p>
       Classic IBIS (I/O Buffer Information Specification) solved the IP-protection and speed challenges for
-      legacy parallel interfaces (like DDR, PCI, or flash memories) by replacing transistor netlists with
+      legacy parallel interfaces (like DDR3, DDR4, PCI, or flash memories) by replacing transistor netlists with
       table-driven current-voltage (I-V) curves, voltage-time (V-t) switching tables, and basic package parasitics.
       However, classic IBIS completely breaks down for modern multi-gigabit SerDes: it treats the buffer as a static
       analog impedance and has zero mechanism to represent digital signal processing (DSP), feed-forward equalization
       (FFE), continuous-time filters (CTLE), decision feedback loops (DFE), or clock-data recovery (CDR).
+      DDR5 has crossed the same line: its receivers equalize, so it is often simulated with IBIS-AMI, and IBIS 7.1 lets
+      the strobe&#8217;s clock times be passed to the data model.
     </p>
 
     <p>
@@ -320,8 +322,10 @@
           <code>GetWave_Exists = True</code>. Common in modern SerDes with highly complex non-linear digital DSP
           or ADC-based architectures. These models <em>cannot</em> be used in statistical mode; they mandate
           time-domain bit-by-bit runs.</li>
-        <li><strong>Init-Only Models:</strong> <code>GetWave_Exists = False</code>. Restricted to linear equalizers
-          (pure FFE / linear CTLE). They cannot represent dynamic DFE adaptation or CDR cycle-slipping.</li>
+        <li><strong>Init-Only Models:</strong> <code>GetWave_Exists = False</code>. Best for linear equalizers
+          (FFE, linear CTLE), because the <code>AMI_Init</code> flow is
+          <a href="https://ibis.org/birds/bird120.1.txt" target="_blank" rel="noopener">linear and time-invariant</a>.
+          A DFE can only appear as a fixed, already settled approximation. Init-only models cannot represent dynamic DFE adaptation or CDR cycle-slipping.</li>
       </ul>
 
       <p>
@@ -330,13 +334,28 @@
 
       <ul class="tight">
         <li><strong>Burn-in and settling periods:</strong> Because <code>AMI_GetWave</code> models live silicon
-          adaptation, the first 100,000 to 500,000 bits are consumed by the CDR acquiring phase lock and the DFE
-          taps hunting for convergence. Always discard these initial warm-up bits; evaluating eyes during the
+          adaptation, the first bits are consumed by the CDR acquiring phase lock and the DFE
+          taps hunting for convergence. How many depends on the model: its
+          <a href="https://ibis.org/birds/bird104.1.txt" target="_blank" rel="noopener"><code>Ignore_Bits</code></a>
+          parameter says how many to discard, and it counts as 0 if the vendor left it out. An
+          <a href="https://ibis.org/summits/aug26/wolff.pdf" target="_blank" rel="noopener">example in a talk at an
+          IBIS summit</a> uses 500,000. From IBIS 8.0, a model can also report when it has settled, with
+          <code>Adaptation_Valid</code>. Always discard these initial warm-up bits; evaluating eyes during the
           convergence transient will report a completely closed, false-failing link.</li>
         <li><strong>Impulse response truncation:</strong> In statistical mode, if the EDA tool truncates the channel
           impulse response before all trailing reflection echoes have died down, <code>AMI_Init</code> will silently
           omit return-loss ripples, yielding an overly optimistic eye diagram.</li>
       </ul>
+
+      <p>
+        <strong>Supply noise and link training.</strong> For supply noise, look for
+        <a href="https://ibis.org/birds/bird98.3.txt" target="_blank" rel="noopener"><code>[ISSO PU]</code> and
+        <code>[ISSO PD]</code></a>, which describe how the buffer weakens as its rail sags, and
+        <a href="https://ibis.org/birds/bird95.6.txt" target="_blank" rel="noopener"><code>[Composite Current]</code></a>,
+        which describes the current it draws from that rail. All were added in version 5.0, and without them a plain IBIS
+        model shows neither. From version 7.0, a transmitter and a receiver model can also train each other in simulation, by passing
+        messages (back-channel training).
+      </p>
     </details>
 
     <h2 class="section-rule"><span>In the real world</span></h2>
@@ -367,6 +386,12 @@
     <section class="sources">
       <h2 class="section-rule"><span>Sources</span></h2>
       <ul class="sources__list">
+      <li><a href="https://ibis.org/birds/bird104.1.txt" target="_blank" rel="noopener">IBIS BIRD104.1 — AMI reserved parameters</a> <span class="src__for">C-285</span></li>
+      <li><a href="https://ibis.org/summits/aug26/wolff.pdf" target="_blank" rel="noopener">IBIS summit — IBIS 8.0 introduction (2026)</a> <span class="src__for">C-286</span></li>
+      <li><a href="https://ibis.org/birds/bird120.1.txt" target="_blank" rel="noopener">IBIS BIRD120.1 — AMI flow</a> <span class="src__for">C-287</span></li>
+      <li><a href="https://ibis.org/birds/bird98.3.txt" target="_blank" rel="noopener">IBIS BIRD98.3 — gate modulation, [ISSO PU] and [ISSO PD]</a> <span class="src__for">C-288</span></li>
+      <li><a href="https://ibis.org/birds/bird95.6.txt" target="_blank" rel="noopener">IBIS BIRD95.6 — [Composite Current]</a> <span class="src__for">C-289</span></li>
+      <li><a href="https://ibis.org/ver7.1/ver7_1.pdf" target="_blank" rel="noopener">IBIS 7.1 specification</a> <span class="src__for">C-290</span></li>
       <li><a href="https://ibis.org/ver8.0/ver8_0.pdf" target="_blank" rel="noopener">IBIS 8.0 specification — AMI lifecycle and flags</a></li>
       </ul>
       <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>

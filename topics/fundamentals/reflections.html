@@ -393,9 +393,9 @@
           </thead>
           <tbody>
             <tr><td>Series (source)</td><td>Γ<sub>s</sub> → 0</td><td>none</td><td>full swing, one step</td><td>reset, control, slow GPIO</td></tr>
-            <tr><td>Parallel to ground</td><td>Γ<sub>L</sub> → 0</td><td>V²/Z₀ when high</td><td>set by the source/load divider, not by the termination</td><td>rarely alone</td></tr>
-            <tr><td>Thevenin (split)</td><td>Γ<sub>L</sub> → 0</td><td>continuous</td><td>full swing, biased</td><td>legacy DDR address/command</td></tr>
-            <tr><td>On-die (ODT)</td><td>Γ<sub>L</sub> → 0</td><td>gated per burst</td><td>full swing</td><td>DDR5, LPDDR5X, PCIe, USB, UFS</td></tr>
+            <tr><td>Parallel to ground</td><td>Γ<sub>L</sub> → 0</td><td>V²/Z₀ when high</td><td>set by the source/load divider</td><td>rarely alone</td></tr>
+            <tr><td>Thevenin (split)</td><td>Γ<sub>L</sub> → 0</td><td>continuous</td><td>set by the source/load divider, centred on the bias</td><td>legacy DDR address/command</td></tr>
+            <tr><td>On-die (ODT)</td><td>Γ<sub>L</sub> → 0</td><td>always on, or gated per burst in memory</td><td>set by the source/load divider</td><td>DDR5, LPDDR5X, PCIe, USB, UFS</td></tr>
           </tbody>
         </table>
       </div>

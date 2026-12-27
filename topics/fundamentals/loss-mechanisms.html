@@ -207,13 +207,14 @@
 
     <div class="eq">
       α<sub>d</sub> [dB/inch] ≈ 2.3 · <i class="var">f</i>[GHz] · <i class="var">D</i><sub>f</sub> · √<i class="var">D</i><sub>k</sub>
-      <span class="cap">A mid-loss laminate (D_f = 0.008, D_k = 3.8) gives ≈ 0.36 dB/inch at 10 GHz from dielectric alone. Switching to a low-loss build at D_f = 0.003 cuts that to 0.14 dB/inch — the single biggest lever on a long channel.</span>
+      <span class="cap">A mid-loss laminate (D_f = 0.008, D_k = 3.8) gives ≈ 0.36 dB/inch at 10 GHz from dielectric alone. Switching to a low-loss build at D_f = 0.003 cuts that to 0.13 dB/inch — the single biggest lever on a long channel.</span>
     </div>
 
     <p>
       Because one term grows as √f and the other as f, they cross &mdash; and <em>where</em> they cross
-      depends almost entirely on D<sub>f</sub>. Setting the two expressions equal gives
-      <span class="num">√f = k<sub>c</sub> / (2.3 · D<sub>f</sub> · √D<sub>k</sub>)</span>, so on
+      depends mostly on D<sub>f</sub> and on how rough the foil is. Setting the two expressions equal gives
+      <span class="num">√f = k<sub>c</sub> · K / (2.3 · D<sub>f</sub> · √D<sub>k</sub>)</span>,
+      where K is how much rough foil multiplies the conductor loss, close to 2 for the standard foil in these examples. So on
       standard FR-4 at D<sub>f</sub> = 0.020 the crossover lands near <strong>3 GHz</strong>, while on
       a mid-loss laminate at 0.008 it is up around <strong>20 GHz</strong>. Below the crossover the
       trace geometry owns the budget; above it the material does. Drag D<sub>f</sub> in the panel and
@@ -224,7 +225,8 @@
       attacks the <em>conductor</em> term, so it helps precisely where conductor loss dominates &mdash;
       <strong>below</strong> the crossover. On lossy FR-4 the crossover is already down at 3 GHz, so a
       bus running near or above it is dielectric-limited and extra width buys little; the fix is the
-      laminate. On a low-loss build the crossover is up around 20 GHz, so a 32 GT/s channel working at
+      laminate. On a low-loss build at D<sub>f</sub> = 0.003 the crossover is far higher, about 40 GHz even with
+      perfectly smooth copper, so a 32 GT/s channel working at
       16 GHz Nyquist is still <em>conductor</em>-limited &mdash; and there geometry is genuinely back on
       the table. Good material does not retire the trace width question; it is what puts it back.
     </p>
@@ -240,8 +242,10 @@
       Copper foil is deliberately roughened so the laminate bonds to it. At low frequencies that
       texture is irrelevant, because the current is flowing through the full thickness. Once the skin
       depth drops below the roughness profile, the current has to follow the contour instead of a
-      straight line — a longer path through the same copper, and therefore more loss. It can add up to
-      <strong>a factor of two</strong> over the smooth-copper prediction in the worst pairings.
+      straight line — a longer path through the same copper, and therefore more loss. It can raise
+      conductor loss to <strong>about twice</strong> the smooth-copper loss, and more with rough foil: one
+      set of measurements came close to three times. The formula behind the panel stops at twice, so it
+      cannot show that excess.
     </p>
 
     <p>
@@ -350,8 +354,8 @@
 
     <p>
       <strong>If you are dielectric-limited, change the laminate.</strong> Nothing about the routing
-      will help. Going from D<sub>f</sub> = 0.020 to 0.008 roughly halves the dielectric term, and
-      to 0.003 halves it again. This is a bill-of-materials decision made at stackup time, which is
+      will help. Going from D<sub>f</sub> = 0.020 to 0.008 cuts the dielectric term by more than half, and
+      going to 0.003 cuts it by more than half again. This is a bill-of-materials decision made at stackup time, which is
       why loss has to be estimated before layout rather than discovered after it.
     </p>
 
@@ -464,6 +468,15 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/fundamentals/loss-mechanisms.html" data-share-title="PCB Trace Loss: Skin Effect, Dielectric Loss, Roughness"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Floss-mechanisms.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Floss-mechanisms.html&amp;text=PCB%20Trace%20Loss%3A%20Skin%20Effect%2C%20Dielectric%20Loss%2C%20Roughness" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=PCB%20Trace%20Loss%3A%20Skin%20Effect%2C%20Dielectric%20Loss%2C%20Roughness&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Floss-mechanisms.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://www.sonnetsoftware.com/sw-links/downloads/publications/IMS2010_Roughness.pdf" target="_blank" rel="noopener">Horn, Reynolds, Rautio — conductor profile effects (IMS 2010)</a> <span class="src__for">C-268</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/fundamentals/capacitive-inductive-coupling.html"><span class="dir">Previous</span><span>Capacitive vs Inductive Coupling: dV/dt and dI/dt Noise</span></a>
@@ -489,7 +502,7 @@
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/loss.js?v=8efc1ad0" defer></script>
+<script src="../../js/viz/loss.js?v=abbe0403" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>

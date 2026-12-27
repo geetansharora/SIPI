@@ -157,8 +157,8 @@
       Power integrity specifications often look intimidating when expressed in frequency-domain plots, but
       the concept of target impedance is built on elementary physics: Ohm's law. If you model the entire power
       delivery network as a black-box supply with an internal impedance <span class="num">Z</span>, any sudden demand
-      for current by the load must flow through that impedance. The result is an instantaneous voltage drop
-      across the rail: <span class="num">&#916;V = &#916;I &#215; Z</span>.
+      for current by the load must flow through that impedance. The result is a voltage drop, set by the
+      impedance at the frequencies in that demand: <span class="num">&#916;V = &#916;I &#215; Z</span>.
     </p>
 
     <p>
@@ -263,7 +263,9 @@
       <li><strong>That the step is the maximum step.</strong> The 50%-of-I<sub>max</sub> convention is a
         rule of thumb standing in for a workload. The current step that matters is the largest one that
         happens <em>fast enough to matter</em>, and for the first droop that is a much smaller number
-        arriving much more quickly.</li>
+        arriving much more quickly. A ramp has a corner frequency, about 1&#8201;/&#8201;(&#960; &#215; ramp time): above it the push
+        from the step fades, and the target can rise roughly in proportion to frequency. An 80 ns ramp
+        puts that corner at about 4 MHz.</li>
       <li><strong>One impedance represents the whole die.</strong> Local droop depends on the load and
         observation position. A network that meets target at the package balls can exceed it at a
         particular location on the power grid.</li>
@@ -354,8 +356,8 @@
 
       <p>
         The formula produces a single number, and the convention is to require it flat across the
-        whole band. That is deliberately conservative, and it is worth knowing what it is standing
-        in for.
+        whole band. That is conservative for a flat impedance. A curve with several peaks under the
+        limit can still exceed the budget, so it is worth knowing what the flat line is standing in for.
       </p>
 
       <p>
@@ -382,7 +384,10 @@
         logic slower, which reduces the current it draws, which is a stabilising feedback the linear
         model has no term for. It also assumes the step is a step. A resonant PDN excited by a
         <em>repetitive</em> load at its resonant frequency accumulates, and the steady-state
-        amplitude can far exceed the single-step response.
+        amplitude can far exceed the single-step response. For a linear network you can read the worst
+        case off one step response: add up every fall and ignore every recovery (the reverse pulse
+        technique). Two sharp peaks that each just touch the target, ten times apart in frequency, come to
+        about 1.1 times the budget that way, and three to about 1.6 times. Wider spacing makes it a little worse.
       </p>
     </details>
 
@@ -415,6 +420,15 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/power-integrity/target-impedance.html" data-share-title="PDN Target Impedance: Calculation and Limitations"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpower-integrity%2Ftarget-impedance.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpower-integrity%2Ftarget-impedance.html&amp;text=PDN%20Target%20Impedance%3A%20Calculation%20and%20Limitations" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=PDN%20Target%20Impedance%3A%20Calculation%20and%20Limitations&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Fpower-integrity%2Ftarget-impedance.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://iconnect007.com/article/95495/systematic-estimation-of-worstcase-pdn-noise-target-impedance-and-rogue-waves/95498/design" target="_blank" rel="noopener">Novak, iConnect007 — worst-case PDN noise (2016)</a> <span class="src__for">C-278</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/power-integrity/what-is-the-pdn.html"><span class="dir">Previous</span><span>Power Delivery Network (PDN) Basics: VRM to Die</span></a>
@@ -440,7 +454,7 @@
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/pdn-extras.js?v=4977b73a" defer></script>
+<script src="../../js/viz/pdn-extras.js?v=dfbacd33" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>

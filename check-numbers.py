@@ -207,6 +207,69 @@ def _rc_cross(c_m, c_d, l_h, lo, hi):
     return math.sqrt(a * b)
 
 
+def _loss_cross(df, dk, kc, rz_um):
+    """GHz where conductor loss (kc sqrt(f), Hammerstad-Jensen roughness) meets
+    dielectric loss: the panel's own starting numbers, solved by bisection."""
+    lo, hi = 0.1, 100.0
+    for _ in range(100):
+        f = math.sqrt(lo * hi)
+        k = 1 + 2 / math.pi * math.atan(1.4 * (rz_um / skin(f)) ** 2)
+        if kc * math.sqrt(f) * k > diel(f, df, dk):
+            lo = f
+        else:
+            hi = f
+    return lo
+
+
+def _limit_overshoot(shape, rs=10.0, c=5e-12, z=50.0, tr=1e-9, dt=0.5e-12):
+    """Overshoot (%) at a capacitive pin with 2Td = tr/3: a lossless line by
+    Bergeron's method, the pin's capacitor by the trapezoidal rule."""
+    n = round(tr / 6 / dt)
+    if shape == "ramp":
+        v = lambda t: min(1.0, t / (tr / 0.8))
+    else:
+        s = tr / 2.5631
+        v = lambda t: 0.5 * (1 + math.erf((t - 3.5 * s) / s / math.sqrt(2)))
+    fwd, back = [0.0] * n, [0.0] * n
+    g, gamma = 2 * c / dt, (rs - z) / (rs + z)
+    vl = ic = peak = 0.0
+    for k in range(int(8e-9 / dt)):
+        j = k % n
+        a, b = fwd[j], back[j]
+        vn = (2 * a + z * (g * vl + ic)) / (1 + z * g)
+        ic = g * (vn - vl) - ic
+        vl = vn
+        peak = max(peak, vl)
+        fwd[j] = v(k * dt) * z / (z + rs) + gamma * b
+        back[j] = vl - a
+    return (peak - 1) * 100
+
+
+def _dbi_same_way():
+    """Most lines that can fall together on a level-coded (DBI-DC) byte lane of
+    eight data lines and a flag, over every pair of codewords."""
+    words = []
+    for n in range(256):
+        b = [(n >> i) & 1 for i in range(8)]
+        words.append(([1 - x for x in b] + [0]) if b.count(0) > 4 else (b + [1]))
+    words = [int("".join(map(str, w)), 2) for w in words]
+    return max(bin(p & ~q).count("1") for p in words for q in words)
+
+
+def _peaks_worst(n, q=10):
+    """Worst droop over budget for n parallel-RLC tanks a decade apart, each
+    peaking exactly at the target: the summed falls of the unit step response."""
+    w = [2 * math.pi * 10 ** k for k in range(n)]
+    s = math.sqrt(1 - 1 / (4 * q * q))
+    dt, end, total, last, t = 1 / 10 ** (n - 1) / 40, 20.0, 0.0, 0.0, 0.0
+    while t < end:
+        v = -sum(math.exp(-x * t / (2 * q)) * math.sin(x * s * t) / (q * s) for x in w)
+        total += max(0.0, last - v)
+        last = v
+        t += dt
+    return total
+
+
 def _rt_ratio(shape):
     """(t20-80)/(t10-90) for a named edge shape. Closed forms, not fits:
     a linear ramp is 0.6/0.8, a single-pole exponential is ln(4)/ln(9), and a
@@ -274,10 +337,18 @@ CLAIMS = [
 
     # ── Figures ─────────────────────────────────────────────────────────────
     # Numbers drawn on, or captioned under, the Batch 1 figures.
-    (M + "/measurement-practice", "probe resonance, 20 nH clip lead with 5 pF tip, MHz",
-     1 / (2 * math.pi * math.sqrt(20e-9 * 5e-12)) / 1e6, r"rings near (\d+) MHz", 0.2),
-    (M + "/measurement-practice", "probe resonance, 2 nH spring with 5 pF tip, GHz",
-     1 / (2 * math.pi * math.sqrt(2e-9 * 5e-12)) / 1e9, r"rings near ([\d.]+) GHz", 0.2),
+    (M + "/measurement-practice", "probe resonance, 60 nH clip lead with 9.5 pF tip, MHz",
+     1 / (2 * math.pi * math.sqrt(60e-9 * 9.5e-12)) / 1e6, r"60 nH with 9.5 pF rings near (\d+) MHz", 0.2),
+    (M + "/measurement-practice", "probe resonance, 6 nH short ground with 9.5 pF tip, MHz",
+     1 / (2 * math.pi * math.sqrt(6e-9 * 9.5e-12)) / 1e6, r"6 nH with 9.5 pF rings near (\d+) MHz", 0.2),
+    (M + "/measurement-practice", "caption: three-inch clip lead resonance, MHz",
+     1 / (2 * math.pi * math.sqrt(60e-9 * 9.5e-12)) / 1e6, r"so it resonates near (\d+) MHz", 1),
+    (M + "/measurement-practice", "caption: ten-inch, 200 nH lead resonance, MHz",
+     1 / (2 * math.pi * math.sqrt(200e-9 * 9.5e-12)) / 1e6, r"200 nH, resonates near (\d+) MHz", 1),
+    (M + "/measurement-practice", "caption: 6 nH spring resonance, MHz",
+     1 / (2 * math.pi * math.sqrt(6e-9 * 9.5e-12)) / 1e6, r"square root of ten, to about (\d+) MHz", 0.2),
+    (M + "/measurement-practice", "0.5 W in 50 ohm (V)",
+     math.sqrt(0.5 * 50), r"0.5 W, which is (\d+) V", 0.1),
     (M + "/measurement-practice", "TDR resolution, 20 ps edge at 0.15 mm/ps, mm",
      20 * 0.15 / 2, r"20 ps step resolves [^=]*= ([\d.]+) mm", 0.1),
     (M + "/measurement-practice", "TDR resolution, 100 ps edge at 0.15 mm/ps, mm",
@@ -407,6 +478,24 @@ CLAIMS = [
      20.35177387846082, r"s kT/C: ([\d,.]+) uV", 0.258),
     (F + "/edge-rate-not-clock-rate", "knee for a 300 ps edge (GHz)",
      0.5 / 300e-12 / 1e9, r"300 ps edge puts the knee at ([\d.]+) GHz", 3),
+    ("power-integrity/ssn-ground-bounce", "DBI-DC: most lines moving the same way",
+     _dbi_same_way(), r"at most (\d+) of the 9 lines", 0.1),
+    ("power-integrity/target-impedance", "corner of an 80 ns ramp, 1/(pi t) (MHz)",
+     1 / (math.pi * 80e-9) / 1e6, r"80 ns ramp puts that corner at about (\d+) MHz", 2),
+    ("power-integrity/target-impedance", "two peaks at target, worst droop over budget",
+     _peaks_worst(2), r"about ([\d.]+) times the budget that way", 3),
+    ("power-integrity/target-impedance", "three peaks at target, worst droop over budget",
+     _peaks_worst(3), r"three to about ([\d.]+) times", 3),
+    (F + "/when-is-a-trace-a-transmission-line", "ringing period of a 3 in trace, 4 Td (ns)",
+     4 * 3 * 170 / 1000, r"3 inch trace rings with a period of about (\d+) ns", 3),
+    (F + "/when-is-a-trace-a-transmission-line", "overshoot at the limit, 5 pF pin, straight edge (%)",
+     _limit_overshoot("ramp"), r"limit overshoots by (\d+)-14%", 3),
+    (F + "/when-is-a-trace-a-transmission-line", "overshoot at the limit, 5 pF pin, Gaussian edge (%)",
+     _limit_overshoot("gauss"), r"limit overshoots by 12-(\d+)%", 3),
+    (F + "/edge-rate-not-clock-rate", "20-80/10-90 for a Gaussian edge",
+     _rt_ratio("gauss"), r"20-80% figure is about ([\d.]+)", 1),
+    (F + "/edge-rate-not-clock-rate", "quiz: 400 ps 20-80% as 10-90% (ps)",
+     400 / _rt_ratio("gauss"), r"400 / 0\.657 ~ (\d+) ps", 0.5),
     (F + "/when-is-a-trace-a-transmission-line", "stripline t_pd (ps/in)",
      tpd(4.2), r"roughly (\d+) ps/inch", 2),
     (F + "/when-is-a-trace-a-transmission-line", "microstrip t_pd (ps/in)",
@@ -496,7 +585,7 @@ CLAIMS = [
     (G + "/units-and-conventions", "20-80/10-90 for a first-order exponential",
      math.log(4) / math.log(9), r"First-order exponential ([\d.]+)", 0.5),
     (G + "/units-and-conventions", "inflation from using 10-90 as 20-80, Gaussian",
-     1 / _rt_ratio("gauss"), r"inflates a 10-90% time by ([\d.]+)x", 1),
+     1 / _rt_ratio("gauss"), r"puts the number out by ([\d.]+)x", 1),
     # M4-3 · the shunt-through approximation Z = Z0*S21/2 against the exact
     # Z = Z0*S21/[2(1-S21)]. I stated these four bounds from feel and all four
     # were wrong; they are computed here from the two expressions.
@@ -1125,10 +1214,10 @@ CLAIMS = [
                      (8000, "RDIMM interface chips announced"),
                      (8800, "top of the JESD79-5C timing"),
                      (8800, "MRDIMM Gen1, DRAMs at 4400"),
-                     (12800, "MRDIMM Gen2 target, DRAMs at 6400"))
+                     (12800, "MRDIMM Gen2, DRAMs at 6400"))
       for k, w in enumerate((32, 64))],
     ("interfaces/ddr5", "MRDIMM Gen1: DRAMs at half the bus rate", 8800 / 2, r"8800 MT/s MRDIMM Gen1, DRAMs at (\d+)", 0.1),
-    ("interfaces/ddr5", "MRDIMM Gen2: DRAMs at half the bus rate", 12800 / 2, r"MRDIMM Gen2 target, DRAMs at (\d+)", 0.1),
+    ("interfaces/ddr5", "MRDIMM Gen2: DRAMs at half the bus rate", 12800 / 2, r"MRDIMM Gen2, DRAMs at (\d+)", 0.1),
     ("interfaces/ddr5", "real world: MRDIMM Gen1 DRAMs at half of 8800", 8800 / 2, r"on the bus from DRAMs at (\d+)", 0.1),
     ("interfaces/ddr5", "routing: 4.5 in one way at 170 ps/in (ps)", 4.5 * 170, r"4.5 inches is (\d+) ps one way", 0.5),
     ("interfaces/ddr5", "routing: 4.5 in round trip (ps)", 2 * 4.5 * 170, r"is \d+ ps one way and (\d+) ps there and back", 0.5),
@@ -1157,6 +1246,16 @@ CLAIMS = [
      skin(1), r"confined to about (\d+) um of the surface", 5),
     (F + "/loss-mechanisms", "figure: skin depth at 10 GHz (um)",
      skin(10), r"at 10 GHz to ([\d.]+) um", 3),
+    (F + "/loss-mechanisms", "conductor/dielectric crossover, mid-loss with standard foil (GHz)",
+     _loss_cross(0.008, 3.8, 0.08, 3.0), r"0\.008 it is up around (\d+) GHz", 3),
+    (F + "/loss-mechanisms", "conductor/dielectric crossover, standard FR-4 (GHz)",
+     _loss_cross(0.020, 4.3, 0.08, 5.0), r"the crossover lands near (\d+) GHz", 12),
+    (F + "/loss-mechanisms", "crossover, low-loss laminate with smooth copper (GHz)",
+     _loss_cross(0.003, 3.4, 0.08, 0.0), r"far higher, about (\d+) GHz even with", 3),
+    (F + "/differential-signalling", "two 50 ohm traces, gap 1.75 heights, IPC-2141 (ohm)",
+     100 * (1 - 0.48 * math.exp(-0.96 * 1.75)), r"they are perhaps (\d+) ohm at a gap", 3),
+    ("package-board/stackup-design", "crossover on a mid-loss laminate (GHz)",
+     _loss_cross(0.008, 3.8, 0.08, 3.0), r"to around (\d+) GHz on a mid-loss laminate", 3),
     (F + "/loss-mechanisms", "dielectric loss Df .008 at 10 GHz (dB/in)",
      diel(10, 0.008, 3.8), r"~ ([\d.]+) dB/inch at 10 GHz from dielectric alone", 3),
     (F + "/loss-mechanisms", "dielectric loss Df .003 at 10 GHz (dB/in)",

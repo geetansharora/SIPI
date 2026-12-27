@@ -93,7 +93,7 @@
   <text class="lbl" x="200" y="182" text-anchor="middle">even mode &#8212; both halves move together</text>
 </svg></div>
     </div>
-    <figcaption><b>A coupled pair has two impedances, not one.</b> In <b>odd mode</b> the two conductors swing in opposition, so field runs directly between them &#8212; extra coupling capacitance that is not there when they are driven alone. More capacitance means a <em>lower</em> impedance, which is why Z<sub>odd</sub> is below the isolated single-ended Z&#8320; and Z<sub>diff</sub> = 2&#183;Z<sub>odd</sub> always comes out below 2&#215;Z&#8320;. Two 50 &#937; traces routed close together are not a 100 &#937; pair; they are perhaps 85&#8211;90 &#937;. In <b>even mode</b> both halves move together, no field runs between them, and each sees a higher impedance instead. Everything that goes wrong with a pair comes from breaking the symmetry between these two pictures: when the halves stop being identical, differential energy converts into common mode &#8212; measured as S<sub>CD21</sub> &#8212; and common mode is rejected only as far as the receiver's CMRR allows, returns through whatever reference structures happen to be available rather than a controlled path, and radiates.</figcaption>
+    <figcaption><b>A coupled pair has two impedances, not one.</b> In <b>odd mode</b> the two conductors swing in opposition, so field runs directly between them &#8212; extra coupling capacitance that is not there when they are driven alone. More capacitance means a <em>lower</em> impedance, which is why Z<sub>odd</sub> is below the isolated single-ended Z&#8320; and Z<sub>diff</sub> = 2&#183;Z<sub>odd</sub> always comes out below 2&#215;Z&#8320;. Two 50 &#937; traces routed close together are not a 100 &#937; pair; they are about 80&#8211;90 &#937;, depending on the gap. In <b>even mode</b> both halves move together, no field runs between them, and each sees a higher impedance instead. Everything that goes wrong with a pair comes from breaking the symmetry between these two pictures: when the halves stop being identical, differential energy converts into common mode &#8212; measured as S<sub>CD21</sub> &#8212; and common mode is rejected only as far as the receiver's CMRR allows, returns through whatever reference structures happen to be available rather than a controlled path, and radiates.</figcaption>
   </figure>
 
   <!-- mobilenote:start -->
@@ -225,8 +225,9 @@
       <li><strong>Noise that hits both wires equally cancels.</strong> Subtracting removes anything
         common to both — plane noise, an external field, a shared ground shift. This is the benefit
         people quote.</li>
-      <li><strong>The return currents largely cancel.</strong> Over a nearby plane, each line&#8217;s
-        return current flows mostly in the plane beneath it. The two returns are equal and opposite,
+      <li><strong>The return currents largely cancel.</strong> Over a nearby plane, part of each
+        line&#8217;s return current still flows in the plane beneath it: about two thirds for a loosely
+        coupled pair, a bit under half for a tightly coupled one. The two returns are equal and opposite,
         so they largely cancel, and little net current is left to wander through the plane. (Only with
         no nearby plane, as in a twisted pair, does the current going out on one wire simply come back
         on the other.) Fields that cancel close to the pair radiate less and pick up less.</li>
@@ -253,16 +254,21 @@
 
     <p>
       That last point catches people out regularly. Two 50 Ω traces routed close together are not a
-      100 Ω differential pair; they are perhaps 85–90 Ω, and getting to 100 Ω differential means either
-      moving them apart or narrowing them. PCIe signs off at 85 Ω, USB 3.x at 90 Ω, MIPI at 100 Ω — and
+      100 Ω differential pair; they are perhaps 90 Ω at a gap of about one and a half to two times
+      the height above the plane, and in the low to mid 80s when the gap equals that height. (Those are bare traces;
+      solder mask lowers them a little.) Getting to
+      100 Ω differential means either moving them apart or narrowing them. PCIe signs off at 85 Ω, USB 3.x at 90 Ω, MIPI at 100 Ω — and
       those numbers come from the receiver's on-die termination, so they are not negotiable at layout.
     </p>
 
     <h2 class="section-rule"><span>Tight coupling is a trade, not a virtue</span></h2>
 
     <p>
-      Tight coupling improves immunity to outside aggressors and shrinks the loop area, so it lowers
-      emissions. It also makes the pair much more sensitive to its own geometry: any width or spacing
+      Tight coupling helps a lot where there is no nearby plane, as in cables and connectors. Over a plane
+      it <a href="https://www.pcdandf.com/pcdesign/index.php/2009-archive-articles/4552-another-signal-integrity-myth-exposed" target="_blank" rel="noopener">helps
+      immunity only a little</a>, and emissions
+      <a href="https://www.icd.com.au/articles/Uncommon_Sense_PCBD-Nov2016.pdf" target="_blank" rel="noopener">depend mostly on how
+      symmetric the pair is</a>. The price of tight coupling is that the pair becomes much more sensitive to its own geometry: any width or spacing
       variation moves Z<sub>diff</sub> more, and the pair becomes harder to escape from a dense BGA
       without breaking symmetry. Loosely coupled pairs are more tolerant to route around and rely more
       on the reference plane — which is fine, as long as that plane is continuous.
@@ -280,7 +286,7 @@
       the front end working rather than merely degrading it. Whatever survives eats margin.
       It has no <em>controlled</em> return path — the current does return, through reference planes, a
       chassis, a cable shield, whatever parasitic route exists, but none of those were designed for it,
-      so the loop is large and it radiates. That is the usual root cause of a failed emissions scan.
+      so the loop is large and it radiates. That is a common cause of a failed emissions scan.
       And when it meets an asymmetric discontinuity it converts partly back into differential noise at
       a delay, arriving as an echo the equaliser was not designed for.
     </p>
@@ -290,8 +296,9 @@
       Intra-pair skew from length mismatch is the obvious one and the easiest to fix. The one that bites
       is <em>glass weave skew</em>: the two traces of a pair can sit over different amounts of glass and
       resin, giving them genuinely different propagation velocities even at identical routed lengths.
-      Serpentine-matching the lengths does not fix it. Routing at an angle to the weave, or specifying a
-      spread-glass style, is what fixes it — and both are stackup decisions made long before layout.
+      Serpentine-matching the lengths does not fix it. Routing at an angle to the weave, or
+      putting two sheets of glass next to the pair, is what fixes it; spread glass helps. All of these are
+      decided long before layout.
       The size of it is easy to underestimate: a difference of only 0.05 in the D<sub>k</sub> each leg
       sits over is about <span class="num">1.06 ps</span> per inch on a D<sub>k</sub> 4 laminate, so
       <span class="num">10.6 ps</span> over a 10-inch route. The panel's <em>Glass weave</em> preset
@@ -306,7 +313,7 @@
         back. See <a href="reflections.html">reflections</a>.</li>
       <li><strong>Skew becomes common mode, and common mode becomes an EMC problem.</strong> The
         radiated emissions of a well-matched pair are tiny because the two currents cancel in the
-        far field. Break the match and the cancellation is incomplete in exactly proportion to
+        far field. Break the match and the cancellation is incomplete in proportion to
         the skew.</li>
       <li><strong>Converted common mode comes back as differential noise later.</strong> Any
         asymmetric discontinuity downstream — a connector, a via pair with unequal antipads —
@@ -321,14 +328,18 @@
 
     <p>
       <strong>Design to the differential impedance the receiver wants, not to 2×50 Ω.</strong> Two
-      50 Ω traces routed close together are about 85–90 Ω differential, not 100. Give the fab the
+      50 Ω traces routed close together are about 80–90 Ω differential, depending on the gap, not 100. Give the fab the
       differential target and the tolerance and let them solve for width and spacing together.
     </p>
 
     <p>
       <strong>Match length within the pair far more tightly than between pairs.</strong>
       Intra-pair skew converts to common mode and is the thing that matters. Inter-pair skew is a
-      timing budget item and is usually allowed to be an order of magnitude larger.
+      timing budget item and is usually allowed to be an order of magnitude larger. Match it
+      <a href="https://www.ti.com/lit/pdf/snla426" target="_blank" rel="noopener">right where the mismatch happens</a>, after each
+      bend, via or connector. A correction at the far end passes the length check, but the common mode has
+      already travelled the whole route. On an outer layer it runs at a different speed from the signal,
+      so the late correction does not cancel it.
     </p>
 
     <p>
@@ -340,8 +351,9 @@
     </p>
 
     <p>
-      <strong>Decide tight versus loose coupling deliberately.</strong> Tight coupling improves
-      external immunity and lowers emissions, but makes the pair more sensitive to its own geometry
+      <strong>Decide tight versus loose coupling deliberately.</strong> Over a plane, tight
+      coupling helps immunity only a little and does not lower emissions by itself, while it makes the pair more
+      sensitive to its own geometry
       and harder to escape from a dense BGA without breaking symmetry. Loose coupling is more
       tolerant to route and leans harder on the reference plane being continuous — which is fine
       right up until it is not.
@@ -352,7 +364,11 @@
       <ul class="tight">
         <li><b>A failed radiated emissions scan on a differential interface.</b> Measure
           S<sub>CD21</sub> if you can, or look for intra-pair skew in the layout. A pair radiating
-          at all means the cancellation is incomplete, and skew is the usual reason.</li>
+          at all means the cancellation is incomplete, and the
+          <a href="https://r6.ieee.org/scv-emcs/wp-content/uploads/sites/111/012013Sam_Connor.pdf" target="_blank" rel="noopener">frequency
+          of the peak</a> helps to find the reason. With a repeating 1010 pattern, skew puts lines at odd
+          multiples of half the bit rate. A rise time that differs from the fall time puts them at the bit
+          rate and its multiples, and matching the lengths does not move those.</li>
         <li><b>An eye with a clean top and bottom but jitter at the crossings.</b> Skew shows up
           as timing, not amplitude, because the two halves arrive at different moments and the
           crossing moves.</li>
@@ -449,6 +465,18 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/fundamentals/differential-signalling.html" data-share-title="Differential Signaling: Common Mode and Mode Conversion"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fdifferential-signalling.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fdifferential-signalling.html&amp;text=Differential%20Signaling%3A%20Common%20Mode%20and%20Mode%20Conversion" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=Differential%20Signaling%3A%20Common%20Mode%20and%20Mode%20Conversion&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fdifferential-signalling.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://www.pcdandf.com/pcdesign/index.php/2009-archive-articles/4552-another-signal-integrity-myth-exposed" target="_blank" rel="noopener">Bogatin, PCD&amp;F — tight coupling and immunity (2009)</a> <span class="src__for">C-270</span></li>
+      <li><a href="https://www.icd.com.au/articles/Uncommon_Sense_PCBD-Nov2016.pdf" target="_blank" rel="noopener">Olney, iCD — Uncommon Sense (2016)</a> <span class="src__for">C-271</span></li>
+      <li><a href="https://www.ti.com/lit/pdf/snla426" target="_blank" rel="noopener">TI SNLA426 — PCIe Gen 5 layout, length matching</a> <span class="src__for">C-272</span></li>
+      <li><a href="https://r6.ieee.org/scv-emcs/wp-content/uploads/sites/111/012013Sam_Connor.pdf" target="_blank" rel="noopener">Connor — common mode on differential pairs (IEEE EMC Society)</a> <span class="src__for">C-273</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/fundamentals/bathtub-curves.html"><span class="dir">Previous</span><span>Bathtub Curves and BER Extrapolation</span></a>

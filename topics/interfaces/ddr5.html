@@ -115,7 +115,8 @@
       A server module that runs two ranks of ordinary DDR5 DRAM at once and interleaves them, so the bus to the
       processor runs at twice the DRAM&#8217;s own data rate (C-185). JEDEC plans it to reach up to twice the peak
       bandwidth of native DRAM on the same pinout as an RDIMM (C-183); the first generation runs 8800 MT/s and the
-      second targets 12,800 (C-184, C-186). For signal integrity, the mainboard channel now runs faster than the DRAMs
+      second 12,800 (C-184, C-186), which AMD&#8217;s EPYC 9006 server processors support with one module per channel
+      (C-279). For signal integrity, the mainboard channel now runs faster than the DRAMs
       behind it.
     </p>
     <h3>What is a CUDIMM?</h3>
@@ -307,12 +308,18 @@
           <tr><td>Data bus per DIMM</td><td>one 64-bit channel (72 with ECC)</td><td>two independent 32-bit subchannels (40 with ECC)</td><td>each subchannel trains and fails on its own</td></tr>
           <tr><td>Burst length</td><td>8</td><td>16</td><td>64 bytes from one subchannel</td></tr>
           <tr><td>Receiver equalisation in the DRAM</td><td>none</td><td>4-tap DFE on DQ</td><td>the DRAM cancels part of the ISI itself</td></tr>
-          <tr><td>CA, CS and CK termination</td><td>resistors on the module</td><td>on the DRAM die, programmable</td><td>termination is a setting, per DRAM</td></tr>
+          <tr><td>CA, CS and CK termination</td><td>CA and CS: resistors to V<sub>TT</sub>; CK: its own resistors. On the module, or on your board with soldered chips (C-280)</td><td>on the DRAM die, programmable</td><td>termination is a setting, per DRAM</td></tr>
           <tr><td>DRAM power regulation</td><td>on the mainboard</td><td>a PMIC on the DIMM</td><td>the DRAM rails&#8217; noise is now the module&#8217;s</td></tr>
           <tr><td>Training</td><td>write leveling, read training</td><td>adds CS and CA training, internal write leveling, LFSR read patterns, duty-cycle adjust</td><td>more of the bus is calibrated, not designed</td></tr>
         </tbody>
       </table>
     </div>
+
+    <p>
+      The change in the termination row also removes a supply. A DDR4 command bus with more than one DRAM on it needs a
+      V<sub>TT</sub> supply that can both source and sink current (C-281). DDR5 ends its command wires inside the chips
+      (C-48), so that supply goes.
+    </p>
 
     <p>
       Two things have not changed, and they set the whole problem. The data lines are still single-ended, one wire per bit,
@@ -340,14 +347,15 @@
           <tr><th>8000 MT/s</th><td>RDIMM interface chips announced</td><td>32.0</td><td>64.0</td></tr>
           <tr><th>8800 MT/s</th><td>top of the JESD79-5C timing</td><td>35.2</td><td>70.4</td></tr>
           <tr><th>8800 MT/s</th><td>MRDIMM Gen1, DRAMs at 4400</td><td>35.2</td><td>70.4</td></tr>
-          <tr><th>12800 MT/s</th><td>MRDIMM Gen2 target, DRAMs at 6400</td><td>51.2</td><td>102.4</td></tr>
+          <tr><th>12800 MT/s</th><td>MRDIMM Gen2, DRAMs at 6400</td><td>51.2</td><td>102.4</td></tr>
         </tbody>
       </table>
     </div>
     <p>
       The labels come from the ledger: the Xeon rates from one server&#8217;s product guide (C-52), the client rates
       from JEDEC&#8217;s clock driver announcement (C-50), 8000 from an interface-chip vendor (C-185), 8800 from the
-      standard (C-35) and the MRDIMM rates from JEDEC&#8217;s roadmap (C-184, C-186). These are ceilings, not what a
+      standard (C-35) and the MRDIMM rates from JEDEC&#8217;s roadmap (C-184, C-186) and a processor
+      maker&#8217;s paper (C-279). These are ceilings, not what a
       benchmark reports: refresh, read-to-write turnarounds and bank conflicts all take transfers that carry no data.
       A processor with several memory channels multiplies the DIMM column by however many it has populated.
     </p>
@@ -472,7 +480,7 @@
   <text class="lbl" x="42.0" y="187.0">DQ, DQS: straight up from the edge, one DRAM each</text>
   <path d="M14,202 L36,202" class="tick" style="stroke: var(--ink-2); stroke-width: 1.6"/>
   <text class="lbl" x="42.0" y="205.0">host to RCD: 7 CA pins a subchannel, DDR</text>
-  <text class="lbl" x="14.0" y="222.0">PMIC: 12 V in; 1.1 V VDD, VDDQ and 1.8 V VPP out</text>
+  <text class="lbl" x="14.0" y="222.0">RDIMM PMIC: 12 V in; 1.1 V VDD, VDDQ, 1.8 V VPP out</text>
 </svg></div>
       <figcaption><b>Data goes straight to one DRAM; commands go past all of them.</b> A registered DIMM splits into two
         halves that the controller treats as two independent subchannels, each 32 data bits plus 8 for ECC. Each DRAM&#8217;s
@@ -493,6 +501,13 @@
       subchannel at double data rate; it drives the DRAMs with 14 pins at single data rate. Half the pins on the
       mainboard, at twice the rate, and the freed pins became grounds: the DDR5 RDIMM edge has noticeably more V<sub>SS</sub>
       pins than DDR4&#8217;s, because every signal on it is referenced to ground.
+    </p>
+    <p>
+      An LRDIMM buffers the data as well as the commands.
+    </p>
+    <p>
+      Count the contacts, too: registered DDR5 modules from
+      6400 MT/s have 287, not 288 (C-282). Pin 220 was a spare, and a floating contact can resonate (C-283).
     </p>
 
     <h2 class="section-rule"><span>The signal: pseudo-open drain</span></h2>
@@ -940,6 +955,8 @@
       <strong>The matching is tighter than the length.</strong> &#177;3.5 ps between a data bit and its strobe is about
       &#177;<span class="num">0.5 mm</span> of trace, and <span class="num">2.2%</span> of a bit at 6400 MT/s. The guide
       counts package routing in that figure (C-182): skew inside a package spends the same budget as skew on the board.
+      Another public guide, AMD&#8217;s for Versal, allows &#177;50 ps for the same match, package included (C-284). Take
+      the number from your own controller&#8217;s guide.
     </p>
     <p>
       <strong>Two impedances on one command net.</strong> For soldered-down DRAM the guide routes the lead-in at 40
@@ -1098,7 +1115,7 @@
         <thead><tr><th></th><th>LPDDR5X</th><th>DDR5</th></tr></thead>
         <tbody>
           <tr><td>Where it sits</td><td>soldered beside the processor, on its package, or on an LPDDR5X CAMM2</td><td>a module in a socket: RDIMM, UDIMM, SODIMM, clocked UDIMM, or a DDR5 CAMM2</td></tr>
-          <tr><td>Fastest rate</td><td>8533 MT/s in JESD209-5B; parts announced at 10.7 Gb/s</td><td>timing defined to 8800 MT/s; MRDIMM Gen2 targets 12,800 on the bus</td></tr>
+          <tr><td>Fastest rate</td><td>8533 MT/s in JESD209-5B; parts announced at 10.7 Gb/s</td><td>timing defined to 8800 MT/s; MRDIMM Gen2 runs 12,800 on the bus</td></tr>
           <tr><td>Data width</td><td>16 bits a channel; an x32 package carries two channels</td><td>two 32-bit subchannels a DIMM, 40 bits each with ECC</td></tr>
           <tr><td>Signalling and V<sub>DDQ</sub></td><td>LVSTL, 0.5 V (0.3 V with ODT off)</td><td>POD, 1.1 V</td></tr>
           <tr><td>Data timing</td><td>WCK from the controller for writes, at 2:1 or 4:1 to CK; RDQS for reads</td><td>DQS, one per byte (one per four bits on x4 chips), driven by the sender</td></tr>
@@ -1183,7 +1200,8 @@
     <p>
       <strong>Servers are getting wider behind the connector as well as faster.</strong> An MRDIMM reads two ranks at once
       and interleaves them, so the channel on the mainboard runs at twice the rate of the DRAMs: 8800 MT/s on the bus
-      from DRAMs at 4400 in the first generation, and 12,800 targeted for the second (C-184, C-185, C-186). The DRAMs
+      from DRAMs at 4400 in the first generation, and 12,800 from DRAMs at about 6400 in the second (C-184, C-185, C-186).
+      AMD&#8217;s EPYC 9006 processors support the second generation with one module per channel (C-279). The DRAMs
       run at a rate they already meet; the mainboard channel and the module&#8217;s data buffers take on the higher rate, on the same
       connector and pinout as an RDIMM (C-183).
     </p>
@@ -1208,6 +1226,9 @@
       <li><strong>Micron white papers and technical briefs</strong>: &#8220;Introducing Micron DDR5 SDRAM: More Than a Generational Update&#8221;, &#8220;DDR5 SDRAM: New Features&#8221;, &#8220;DDR5: Key Module Features&#8221; and &#8220;DDR5: Client Module Features&#8221; &#8212; the DDR4 comparison, subchannels, PMIC input voltages, the RCD&#8217;s command bus and CA termination groups; ledger C-44 to C-49.</li>
       <li><strong>JEDEC&#8217;s clock driver announcement</strong> (Oct 2024) for the clocked UDIMM and SODIMM (JESD323, JESD324) &#8212; ledger C-50.</li>
       <li><strong>JEDEC&#8217;s MRDIMM announcements</strong> (Jul 2024, Apr 2026), <strong>Rambus&#8217;s MRDIMM and RDIMM chipset announcement</strong> (Oct 2024) and <strong>Lenovo Press LP2028</strong> &#8212; how an MRDIMM works and its rates; ledger C-183 to C-186.</li>
+      <li><strong>AMD, &#8220;Scaling Memory Bandwidth on AMD EPYC 9006 Server CPUs&#8221;</strong> (Nov 2026) &#8212; a processor that supports MRDIMM Gen2 at 12,800 MT/s; ledger C-279.</li>
+      <li><strong>AMD UG863</strong>, the Versal PCB design guide, and <strong>Texas Instruments SPRAD06</strong> &#8212; DDR4 command termination and V<sub>TT</sub>, and a second data-to-strobe match; ledger C-280, C-281 and C-284.</li>
+      <li><strong>Micron&#8217;s DDR5 RDIMM core data sheet</strong> (Rev. G, May 2023) and <strong>Amphenol&#8217;s DDR5 socket data sheet</strong> &#8212; the 287-contact module; ledger C-282 and C-283.</li>
       <li><strong>Synopsys, &#8220;Error Correction Code (ECC) in DDR Memories&#8221;</strong> &#8212; what on-die ECC does and does not cover; ledger C-187.</li>
       <li><strong>Altera, External Memory Interfaces Agilex 7 M-Series FPGA IP User Guide</strong> (26.1.1) &#8212; DDR5 routing rules for soldered-down DRAM and one DIMM per channel; ledger C-181 and C-182, with C-170 for LPDDR5.</li>
       <li><strong>JEDEC JESD318B, CAMM2 Common Standard</strong> (v1.14, Nov 2025), a free download after registration &#8212; DDR5 CAMM2 organisation and the module&#8217;s fly-by matching rules; ledger C-188, with C-172 and C-173 from the LPDDR5X page.</li>
@@ -1257,6 +1278,12 @@
       <li><a href="https://www.rambus.com/rambus-unveils-industry-first-complete-chipsets-for-next-generation-ddr5-mrdimms-and-rdimms-to-deliver-breakthrough-performance-for-data-center-and-ai/" target="_blank" rel="noopener">Rambus — DDR5 MRDIMM 12800 and RDIMM 8000 chipsets announcement</a> <span class="src__for">C-185</span></li>
       <li><a href="https://lenovopress.lenovo.com/lp2028-introduction-to-mrdimm-memory-technology" target="_blank" rel="noopener">Lenovo Press — Introduction to MRDIMM memory technology</a> <span class="src__for">C-186</span></li>
       <li><a href="https://www.synopsys.com/articles/ecc-memory-error-correction.html" target="_blank" rel="noopener">Synopsys — Error correction code (ECC) in DDR memories</a> <span class="src__for">C-187</span></li>
+      <li><a href="https://www.amd.com/content/dam/amd/en/documents/epyc-technical-docs/white-papers/scaling-memory-bandwidth-on-amd-epyc-9006-server-cpus.pdf" target="_blank" rel="noopener">AMD — memory bandwidth on EPYC 9006 (white paper)</a> <span class="src__for">C-279</span></li>
+      <li><a href="https://docs.amd.com/r/en-US/ug863-versal-pcb-design/Signals-and-Connections-for-DDR4-Interfaces" target="_blank" rel="noopener">AMD UG863 — signals and connections for DDR4</a> <span class="src__for">C-280</span></li>
+      <li><a href="https://www.ti.com/lit/pdf/sprad06" target="_blank" rel="noopener">TI SPRAD06 — DDR board design and layout, VTT</a> <span class="src__for">C-281</span></li>
+      <li><a href="https://www.mouser.com/datasheet/2/671/ddr5_rdimm_core-3310292.pdf" target="_blank" rel="noopener">Micron — DDR5 RDIMM core data sheet (Rev. G)</a> <span class="src__for">C-282</span></li>
+      <li><a href="https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/ssio/ssio_ddr5_smt.pdf" target="_blank" rel="noopener">Amphenol — DDR5 SMT memory module sockets</a> <span class="src__for">C-283</span></li>
+      <li><a href="https://docs.amd.com/r/en-US/ug863-versal-pcb-design/Timing-Constraint-Rules-for-DDR5-Signals" target="_blank" rel="noopener">AMD UG863 — timing constraint rules for DDR5</a> <span class="src__for">C-284</span></li>
       </ul>
       <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
     </section>

@@ -67,9 +67,9 @@
 
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
-    <div class="figure__bar"><span>Eight layers &#183; three of them for signals</span></div>
+    <div class="figure__bar"><span>Eight layers &#183; four of them for signals</span></div>
     <div class="figure__body"><svg viewBox="-4 14 700 232" role="img" aria-label="An eight layer stackup showing signal layers each adjacent to a reference plane, a symmetric build, and a power-ground plane pair.">
-  <text class="lbl-hi" x="0" y="26">8 layers &#8212; and only three of them carry signals</text>
+  <text class="lbl-hi" x="0" y="26">8 layers &#8212; and only four of them carry signals</text>
   <rect class="dielectric" x="90" y="34" width="340" height="22"/><rect class="copper" x="150" y="34" width="34" height="8" rx="1"/><rect class="copper" x="212" y="34" width="34" height="8" rx="1"/><rect class="copper" x="300" y="34" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="42" text-anchor="end">L1</text><text class="lbl" x="440" y="42">signal &#183; microstrip · fast, but FEXT</text><rect class="dielectric" x="90" y="56" width="340" height="20"/><rect x="90" y="56" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="62" text-anchor="end">L2</text><text class="lbl" x="440" y="62">GND &#183; reference for L1 and L3</text><rect class="dielectric" x="90" y="76" width="340" height="22"/><rect class="copper" x="150" y="76" width="34" height="8" rx="1"/><rect class="copper" x="212" y="76" width="34" height="8" rx="1"/><rect class="copper" x="300" y="76" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="84" text-anchor="end">L3</text><text class="lbl" x="440" y="84">signal &#183; stripline · no FEXT</text><rect class="dielectric" x="90" y="98" width="340" height="20"/><rect x="90" y="98" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="104" text-anchor="end">L4</text><text class="lbl" x="440" y="104">PWR &#183; plane pair with L5</text><rect class="dielectric" x="90" y="118" width="340" height="20"/><rect x="90" y="118" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="124" text-anchor="end">L5</text><text class="lbl" x="440" y="124">GND &#183; thin dielectric here = better decaps</text><rect class="dielectric" x="90" y="138" width="340" height="22"/><rect class="copper" x="150" y="138" width="34" height="8" rx="1"/><rect class="copper" x="212" y="138" width="34" height="8" rx="1"/><rect class="copper" x="300" y="138" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="146" text-anchor="end">L6</text><text class="lbl" x="440" y="146">signal &#183; stripline</text><rect class="dielectric" x="90" y="160" width="340" height="20"/><rect x="90" y="160" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="166" text-anchor="end">L7</text><text class="lbl" x="440" y="166">GND &#183; reference for L6 and L8</text><rect class="dielectric" x="90" y="180" width="340" height="22"/><rect class="copper" x="150" y="180" width="34" height="8" rx="1"/><rect class="copper" x="212" y="180" width="34" height="8" rx="1"/><rect class="copper" x="300" y="180" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="188" text-anchor="end">L8</text><text class="lbl" x="440" y="188">signal &#183; microstrip</text>
   
   <text class="lbl-bad" x="0" y="220">layer count is set by reference planes, not by routing &#8212; and by having to come out of the press flat</text>
@@ -177,8 +177,8 @@
 
     <p>
       Dielectric loss scales linearly with frequency while conductor loss scales as its square root, so
-      they cross somewhere between 1 and 5 GHz for common laminates. Below the crossover the geometry
-      dominates and an expensive laminate buys very little. Above it, D<sub>f</sub> is the largest single
+      they cross anywhere from a few GHz on standard FR-4 to around 20 GHz on a mid-loss laminate. Below the crossover copper is the
+      bigger term, so geometry and foil matter most, but a better laminate still helps. Above it, D<sub>f</sub> is the largest single
       lever available — moving from a mid-loss material to a low-loss one can more than halve the
       dielectric term.
     </p>
@@ -187,8 +187,8 @@
       Two other material properties earn their place on the specification at high speed. <strong>Copper
       foil roughness</strong>, because once the skin depth is under a micron the surface profile adds
       real loss — this is why VLP and HVLP grades are called out explicitly. And <strong>glass
-      style</strong>, because a spread or mechanically-flattened weave is what prevents the two halves of
-      a differential pair sitting over different amounts of glass and arriving skewed.
+      style</strong>, because a spread or mechanically-flattened weave helps prevent the two halves of
+      a differential pair from sitting over different amounts of glass and arriving skewed.
     </p>
 
     <h2 class="section-rule"><span>Why this decides how your board behaves</span></h2>
@@ -240,7 +240,8 @@
           actually referenced to. A signal layer referenced across a split, or two dielectrics away,
           has an impedance that the intended stackup calculation did not cover.</li>
         <li><b>Crosstalk worse on one layer than another with identical spacing.</b> Different
-          dielectric height. Coupling scales with height far more strongly than with spacing.</li>
+          dielectric height. Coupling depends on spacing divided by height, so with identical spacing the layer with
+          the taller dielectric is worse.</li>
         <li><b>A channel with more loss than the laminate explains.</b> Foil roughness, often
           unspecified and therefore whatever the fab had.</li>
         <li><b>Boards that warp or fail assembly.</b> Asymmetry. The build has to be balanced about
@@ -261,8 +262,8 @@
 
       <p>
         <strong>What a layer costs.</strong> More than its area. Each additional layer pair adds
-        lamination cycles and yield risk, adds thickness — which lengthens every via stub — and on a
-        sequential build adds significant cost. So the pressure to reduce layer count is real, and
+        material, drilling and yield risk, adds thickness — which lengthens every via stub — and on builds
+        with buried or stacked vias adds lamination cycles and significant cost. So the pressure to reduce layer count is real, and
         the usual casualty is a reference plane, which is exactly the wrong thing to remove.
       </p>
 
@@ -299,14 +300,14 @@
           <span class="num">D<sub>k</sub> &approx; 4.2 to 4.5</span>. Lowest cost, high moisture absorption.
           Acceptable for low-speed digital, DC-DC power converters, and traces carrying less than
           <span class="num">3 Gbps</span> over short distances. At 10 Gbps and above, its steep dielectric
-          attenuation completely closes the eye.</li>
+          attenuation completely closes the eye on long routes.</li>
         <li><strong>Mid-Loss Laminates (e.g. Isola FR408HR, Nelco N4000-13):</strong>
           <span class="num">D<sub>f</sub> &approx; 0.008 to 0.010</span>, <span class="num">D<sub>k</sub> &approx; 3.6 to 3.8</span>.
           Cost-effective workhorse for PCIe Gen 3 and Gen 4 channels up to 6–10 inches, and standard DDR4/DDR5
           routing.</li>
         <li><strong>Low-Loss / Ultra-Low-Loss (e.g. Panasonic Megtron 6, Isola Tachyon 100G):</strong>
           <span class="num">D<sub>f</sub> &approx; 0.002 to 0.004</span>, <span class="num">D<sub>k</sub> &approx; 3.0 to 3.4</span>.
-          High-performance polyphenyl ether (PPE) resin systems. Mandatory for PCIe Gen 5/Gen 6 (32 to 64 GT/s),
+          High-performance polyphenyl ether (PPE) resin systems. The usual choice for PCIe Gen 5/Gen 6 (32 to 64 GT/s),
           56G/112G PAM4 Ethernet, and multi-board backplanes. They feature extremely flat <i class="var">D<sub>k</sub></i>
           stability across frequency, minimizing phase dispersion.</li>
       </ul>
@@ -319,7 +320,7 @@
         foil manufacturers chemically treat the surface with microscopic dendrites ("teeth"). If the tooth height
         is comparable to or larger than the skin depth, the current is forced to follow the undulating contours of
         the tooth profile, drastically increasing the effective path length and raising high-frequency conductor
-        loss by 200% to 300%:
+        loss to about twice the smooth-copper loss, and more with rough foil:
       </p>
 
       <ul class="tight">
@@ -342,9 +343,11 @@
         glass styles), one trace of a differential pair can route directly over a dense glass knuckle while its twin
         runs over an open, resin-rich cavity. That differential <i class="var">D<sub>k</sub></i> delta causes
         propagation velocity skew within the pair, converting differential signal energy into destructive common-mode
-        noise. Modern stackups specify <strong>spread-glass</strong> fabrics (such as 1067, 1078, or 3313 styles) whose
-        yarns are mechanically flattened in both warp and fill directions, eliminating the open windows and providing
-        a homogeneous dielectric constant across the board.
+        noise. Modern stackups ask for <strong>spread-glass</strong> fabrics, whose yarns are mechanically flattened to
+        shrink the open windows. That helps, but a single sheet can still skew: in
+        <a href="https://www.signalintegrityjournal.com/ext/resources/article-images-2017/4103/4103_SIJ_GlassWeave.pdf" target="_blank" rel="noopener">one published set of measurements</a>,
+        single sheets reached about 7 ps per inch, spread or not. So use two sheets of glass next to the fastest layers
+        where you can, and route at 10–15° to the weave.
       </p>
     </details>
 
@@ -376,6 +379,17 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/package-board/stackup-design.html" data-share-title="PCB Stackup Design and Dielectric Selection"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fstackup-design.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fstackup-design.html&amp;text=PCB%20Stackup%20Design%20and%20Dielectric%20Selection" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=PCB%20Stackup%20Design%20and%20Dielectric%20Selection&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fstackup-design.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://www.signalintegrityjournal.com/ext/resources/article-images-2017/4103/4103_SIJ_GlassWeave.pdf" target="_blank" rel="noopener">Signal Integrity Journal — glass-weave skew measurements (2017)</a> <span class="src__for">C-266</span></li>
+      <li><a href="https://www.isola-group.com/wp-content/uploads/Developments-in-Glass-Yarns-and-Fabric-Constructions.pdf" target="_blank" rel="noopener">Isola — glass yarns and fabric constructions</a> <span class="src__for">C-267</span></li>
+      <li><a href="https://www.sonnetsoftware.com/sw-links/downloads/publications/IMS2010_Roughness.pdf" target="_blank" rel="noopener">Horn, Reynolds, Rautio — conductor profile effects (IMS 2010)</a> <span class="src__for">C-268</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/package-board/package-families.html"><span class="dir">Previous</span><span>IC Package Types: Wirebond, Flip-Chip, FOWLP, Chiplets</span></a>

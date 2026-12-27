@@ -229,7 +229,7 @@
       <details class="qa__ans">
         <summary><span class="qa__show">Show answer</span><span class="qa__hide">Hide answer</span></summary>
         <p><b>Short answer.</b> When many outputs switch together, their currents return through the same few ground and power connections, and the inductance of those connections develops a voltage, L&#183;N&#183;di/dt. The local ground moves, and every signal referenced to it moves with it, including quiet ones.</p>
-        <p><b>A strong answer adds.</b> It grows with the number of outputs switching in the same direction, with the edge rate and with the shared inductance. The fixes are more and shorter power and ground connections, slower edges where timing allows, data bus inversion to limit how many bits switch, and on-die decoupling.</p>
+        <p><b>A strong answer adds.</b> It grows with the number of outputs switching in the same direction, with the edge rate and with the shared inductance. The fixes are more and shorter power and ground connections, slower edges where timing allows, data bus inversion to limit how many lines move the same way, and on-die decoupling.</p>
         <p class="qa__follow"><b>Likely follow-up:</b> <em>Why does a quiet output fail?</em> Because its reference moved under it while it was not switching.</p>
         <p class="qa__more"><b>Read:</b> <a href="topics/power-integrity/ssn-ground-bounce.html">Simultaneous Switching Noise and Ground Bounce</a><br><b>Try it:</b> <a href="topics/power-integrity/ssn-ground-bounce.html">the switching noise panel</a></p>
       </details>

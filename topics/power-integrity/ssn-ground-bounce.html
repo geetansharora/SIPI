@@ -261,19 +261,20 @@
     <ul class="tight">
       <li><strong>More returns, better distributed.</strong> Ground balls and bumps interleaved with the
         signals is the single biggest lever, because it attacks the shared inductance directly.</li>
-      <li><strong>Cap the number of simultaneous transitions.</strong> Data bus inversion is the
+      <li><strong>Cap the number of lines that move together.</strong> Data bus inversion is the
         lever, and there are two distinct kinds. <em>Transition-based</em> inversion (DBI-AC) counts
         the bits that would <em>change</em> since the previous cycle and inverts when more than half
-        of them would — which is the one that bounds di/dt, and so the one relevant here.
-        <em>Level-based</em> inversion (DBI-DC) counts the bits that would sit at one level and
-        inverts to balance the termination current, which is a static power and reference-level
-        question rather than a switching one. Both appear in DDR and LPDDR, they are configured
-        separately, and only the first caps simultaneous switching. Which is available, and in which
-        mode, is an edition question — see the claim ledger.</li>
+        of them would, so it limits how many lines change.
+        <em>Level-based</em> inversion (DBI-DC) counts the bits that would sit at the level that draws
+        termination current, and inverts when more than half of them would. That limits how many sit at
+        one level, which also means that at most 4 of the 9 lines (8 data and the flag) can move the same way
+        at once. Up to 8 can still change in total, 4 up and 4 down. Both kinds reduce switching noise.
+        <a href="https://blogs.sw.siemens.com/electronic-systems-design/2015/06/24/using-data-bus-inversion-to-mitigate-simultaneously-switching-noise/" target="_blank" rel="noopener">DDR4</a> uses the level-based kind.</li>
       <li><strong>Slew rate control.</strong> Slower edges reduce di/dt proportionally. It costs timing
         margin, so it is a trade rather than a fix, but it is often the only lever left after layout.</li>
-      <li><strong>On-die decoupling near the I/O.</strong> Supplies the transient locally so it never
-        crosses the package inductance at all.</li>
+      <li><strong>On-die decoupling near the I/O.</strong> Lets current that rises on some outputs and
+        falls on others close its loop on the chip. When every output moves the same way, it only shares
+        the current between the ground and supply paths.</li>
     </ul>
 
     <h2 class="section-rule"><span>Why this decides how your board behaves</span></h2>
@@ -308,10 +309,9 @@
     </p>
 
     <p>
-      <strong>Reduce the number switching together.</strong> Data bus inversion is precisely this:
-      if more than half the bits would change, send the complement and flag it. What that bounds
-      depends on which variant is implemented — minimising transitions is the one that targets
-      SSN.
+      <strong>Reduce the number switching together.</strong> Data bus inversion does this: send the
+      complement and a flag when it helps. The transition-based kind limits how many lines change; the
+      level-based kind limits how many can move the same way. Both cut the worst bounce.
     </p>
 
     <p>
@@ -330,8 +330,11 @@
           dependence follows the <em>number of simultaneous transitions</em> rather than run
           length, it is SSN rather than <a href="../fundamentals/isi.html">ISI</a>.</li>
         <li><b>Noise on the die's ground that board probing cannot see.</b> Expected. The bounce is
-          between the die and the board; measuring on the board measures the wrong side of the
-          inductance.</li>
+          between the die and the board; measuring the board&#8217;s own power and ground measures the wrong
+          side of the inductance. The exception is a quiet output.
+          <a href="https://www.teledynelecroy.com/oscilloscope/blog/using-quiet-low-i-o-drivers-to-measure-ground-bounce/" target="_blank" rel="noopener">Hold
+          one CMOS output low</a> and probe it at the pin against board ground: it follows the chip&#8217;s
+          ground.</li>
         <li><b>Better with a slower driver setting.</b> Strong confirmation — di/dt is the term
           you changed.</li>
       </ul>
@@ -440,6 +443,17 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/power-integrity/ssn-ground-bounce.html" data-share-title="Simultaneous Switching Noise and Ground Bounce"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpower-integrity%2Fssn-ground-bounce.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpower-integrity%2Fssn-ground-bounce.html&amp;text=Simultaneous%20Switching%20Noise%20and%20Ground%20Bounce" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=Simultaneous%20Switching%20Noise%20and%20Ground%20Bounce&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Fpower-integrity%2Fssn-ground-bounce.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://blogs.sw.siemens.com/electronic-systems-design/2015/06/24/using-data-bus-inversion-to-mitigate-simultaneously-switching-noise/" target="_blank" rel="noopener">Siemens — data bus inversion and switching noise (2015)</a> <span class="src__for">C-275</span></li>
+      <li><a href="https://www.teledynelecroy.com/oscilloscope/blog/using-quiet-low-i-o-drivers-to-measure-ground-bounce/" target="_blank" rel="noopener">Teledyne LeCroy — quiet-low drivers and ground bounce</a> <span class="src__for">C-276</span></li>
+      <li><a href="https://www.renesas.com/en/document/apn/147-myth-ground-bounce-measurements" target="_blank" rel="noopener">Renesas AN-147 — ground bounce measurements</a> <span class="src__for">C-277</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/power-integrity/ir-drop-electromigration.html"><span class="dir">Previous</span><span>DC IR Drop and Electromigration</span></a>
@@ -465,7 +479,7 @@
 
 <script src="../../js/site.js?v=61b8ff31" defer></script>
 <script src="../../js/viz-kit.js?v=efe2a48f" defer></script>
-<script src="../../js/viz/pdn-extras.js?v=4977b73a" defer></script>
+<script src="../../js/viz/pdn-extras.js?v=dfbacd33" defer></script>
 <script src="../../js/viz-loader.js?v=732c153c" defer></script>
 <script src="../../js/search.js?v=dcc1e06b" defer></script>
 </body>

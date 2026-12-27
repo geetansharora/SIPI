@@ -231,7 +231,7 @@
         entirely out of t<sub>r</sub>.</li>
       <li><strong>Crosstalk.</strong> A neighbouring trace picks up a voltage proportional to
         how fast yours is changing, not to how often. Halving the rise time doubles the
-        crosstalk, at any clock rate at all. See
+        crosstalk, at any clock rate, until near-end crosstalk saturates on long coupled runs. See
         <a href="crosstalk.html">crosstalk</a>.</li>
       <li><strong>Loss.</strong> Copper and dielectric both attenuate more at high
         frequencies. A faster edge puts more energy up where the loss is worst, so it is the
@@ -283,9 +283,10 @@
       <strong>Third, check which convention you are being given.</strong> Rise time is quoted two
       ways. 10–90% is the signal-integrity convention; 20–80% is common in serial-link
       specifications because it is easier to measure cleanly once loss has rounded the ends of
-      the edge. For a roughly Gaussian edge the 20–80% figure is about 0.6× the 10–90% one, so
-      mixing them makes an edge look almost twice as slow as it is — and every critical-length
-      and knee calculation built on it comes out wrong in the dangerous direction.
+      the edge. For a roughly Gaussian edge the 20–80% figure is about 0.66× the 10–90% one, so
+      mixing them makes an edge look about 1.5 times faster or slower than it is, depending on which
+      way round you do it. Every critical-length and knee calculation built on it comes out wrong, and
+      the edge that looks too slow is the dangerous one.
     </p>
 
     <div class="note">
@@ -418,16 +419,16 @@
     {
       "ask": "A datasheet quotes a 400 ps rise time measured 20–80%. What is the roughly equivalent 10–90% figure?",
       "unit": "ps",
-      "answer": 667,
+      "answer": 609,
       "tolerance": 0.15,
-      "hint": "For a roughly Gaussian edge, the 20–80% number is about 0.6× the 10–90% one.",
+      "hint": "For a roughly Gaussian edge, the 20–80% number is about 0.66× the 10–90% one.",
       "misreads": [
         {
-          "value": 240,
-          "note": "You multiplied by 0.6 instead of dividing. The 20–80% figure is the SMALLER of the two, so converting to 10–90% makes it larger."
+          "value": 263,
+          "note": "You multiplied by 0.66 instead of dividing. The 20–80% figure is the SMALLER of the two, so converting to 10–90% makes it larger."
         }
       ],
-      "why": "400 / 0.6 ≈ 667 ps. Getting this backwards makes an edge look almost twice as fast as it is, and every knee and critical-length calculation built on it comes out optimistic — which is the dangerous direction."
+      "why": "400 / 0.657 ≈ 609 ps. Reading the 400 ps as if it were already 10–90% makes the edge look about 1.5 times faster than it is, so you would over-design. The opposite mix, reading a 10–90% figure as 20–80%, makes the edge look slower than it is, and that is the dangerous direction."
     },
     {
       "ask": "You add a series resistor at a driver to slow its edge. Which of these does it NOT help?",

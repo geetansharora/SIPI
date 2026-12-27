@@ -87,7 +87,7 @@
     <p>
       Worse, most of them are silent. Nothing in a spreadsheet objects when a
       20–80% rise time is fed into a formula expecting 10–90%. The number that
-      comes out is plausible, and it is wrong by about 40%.
+      comes out is plausible, and it is wrong by about a third.
     </p>
 
     <h2 class="section-rule"><span>Rise time: two definitions, and no single factor between them</span></h2>
@@ -122,10 +122,11 @@
       So the spread across plausible shapes is 0.63 to 0.75 — nearly 20% — and
       using 0.6 is wrong by about <b>9%</b> even for the Gaussian edge it is
       usually attributed to. Mixing the two conventions without converting
-      inflates a 10–90% time by <b>1.52×</b> for a Gaussian edge, not the
-      "almost twice" a 0.6 factor suggests. Every knee frequency and critical
-      length built on it then comes out wrong in the dangerous direction — too
-      optimistic.
+      puts the number out by <b>1.52×</b> for a Gaussian edge, not the
+      "almost twice" a 0.6 factor suggests. Read a 20–80% figure as 10–90% and
+      the edge looks faster than it is, so you over-design. Read a 10–90% figure
+      as 20–80% and the edge looks slower than it is, so every knee frequency and
+      critical length comes out too optimistic. That is the dangerous direction.
     </p>
 
     <figure class="figure">
@@ -175,7 +176,7 @@
 
     <div class="eq">
       <span class="eq__main"><i class="var">t</i><sub>r(10–90)</sub> = <i class="var">t</i><sub>r(20–80)</sub> / 0.657 = 30 ps / 0.657 ≈ 45.7 ps</span>
-      <span class="eq__note">assuming an unverified 0.6 factor yields 50 ps; treating 30 ps as 10–90% directly underestimates high-frequency content</span>
+      <span class="eq__note">assuming an unverified 0.6 factor yields 50 ps; treating 30 ps as 10–90% directly overestimates high-frequency content</span>
     </div>
 
     <p>
@@ -376,7 +377,7 @@
 
     <div class="eq">
       <span class="eq__main"><i class="var">Z</i><sub>diff</sub> = 2 · <i class="var">Z</i><sub>odd</sub> &nbsp;&nbsp;&nbsp;&nbsp; <i class="var">Z</i><sub>common</sub> = <i class="var">Z</i><sub>even</sub> / 2</span>
-      <span class="eq__note">and Z_diff is always LESS than 2·Z₀ for a coupled pair — two 50 Ω traces routed close are about 85–90 Ω differential, not 100</span>
+      <span class="eq__note">and Z_diff is always LESS than 2·Z₀ for a coupled pair — two 50 Ω traces routed close are about 80–90 Ω differential, depending on the gap, not 100</span>
     </div>
 
     <p>
@@ -425,7 +426,7 @@
         <table class="data">
           <thead><tr><th>Confusion</th><th>Factor</th><th>Which way it hurts</th></tr></thead>
           <tbody>
-            <tr><td>20–80% vs 10–90% rise time</td><td>0.6</td><td>edge looks slower → knee too low → under-designed</td></tr>
+            <tr><td>20–80% vs 10–90% rise time</td><td>0.66</td><td>either way; if the edge looks slower → knee too low → under-designed</td></tr>
             <tr><td>peak vs peak-to-peak</td><td>2</td><td>either way, depending on which is assumed</td></tr>
             <tr><td>± tolerance vs peak-to-peak window</td><td>2</td><td>a PDN twice as expensive, or half as good</td></tr>
             <tr><td>10·log vs 20·log</td><td>2 (in dB)</td><td>a 14 dB channel read as 7 dB → wildly optimistic</td></tr>

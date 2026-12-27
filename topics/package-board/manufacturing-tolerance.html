@@ -85,19 +85,19 @@
   <g transform="translate(370,0)">
     <text class="lbl-hi" x="0" y="28">glass weave — length matching cannot fix this</text>
     <rect class="dielectric" x="0" y="60" width="290" height="70"/>
-    <rect x="0" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="29" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="58" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="87" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="116" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="145" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="174" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="203" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="232" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/><rect x="261" y="60" width="17" height="70" fill="var(--muted)" opacity=".28"/>
+    <rect x="0" y="63.5" width="290" height="30" fill="var(--muted)" opacity=".28"/><rect x="0" y="123.5" width="290" height="6.5" fill="var(--muted)" opacity=".28"/>
     <rect class="copper" x="0" y="74" width="290" height="9" rx="1"/>
     <rect class="copper-2" x="0" y="104" width="290" height="9" rx="1"/>
-    <text class="lbl-sig" x="6" y="72">mostly over glass &#8212; faster</text>
-    <text class="lbl-ref" x="6" y="128">mostly over resin &#8212; slower</text>
+    <text class="lbl-sig" x="6" y="56">mostly over glass &#8212; slower</text>
+    <text class="lbl-ref" x="6" y="142">mostly over resin &#8212; faster</text>
     <text class="lbl-bad" x="0" y="160">equal routed length, different arrival time</text>
     <text class="lbl" x="0" y="180">serpentines make it worse — they add length</text>
     <text class="lbl" x="0" y="196">in the same orientation</text>
     <text class="lbl-sig" x="0" y="220">fix upstream: route 10–15° off the weave,</text>
-    <text class="lbl-sig" x="0" y="236">or specify a spread-glass style</text>
+    <text class="lbl-sig" x="0" y="236">or ask for two sheets of glass</text>
   </g>
 </svg></div>
-    <figcaption><b>Etching removes copper downward and sideways at once</b>, so a finished trace is trapezoidal and narrower at the top than drawn. Narrower means less capacitance to the plane and therefore a higher Z<sub>0</sub> &#8212; which is why etch variation is one of the larger contributors to the &#177;10% a controlled-impedance build is specified to, and why the artwork width and the specified width are not the same number. <b>Glass weave skew is the one that length matching cannot fix.</b> Laminate is woven glass in resin and the two have different dielectric constants, so a trace running parallel to the weave can sit mostly over glass while its partner three mils away sits mostly over resin. Equal routed lengths, genuinely different velocities &#8212; and adding serpentines makes it worse, because they add length in the same orientation. Every real fix is upstream of layout: route at an angle to the weave, or specify a spread or mechanically-flattened glass style.</figcaption>
+    <figcaption><b>Etching removes copper downward and sideways at once</b>, so a finished trace is trapezoidal and narrower at the top than drawn. Narrower means less capacitance to the plane and therefore a higher Z<sub>0</sub> &#8212; which is why etch variation is one of the larger contributors to the &#177;10% a controlled-impedance build is specified to, and why the artwork width and the specified width are not the same number. <b>Glass weave skew is the one that length matching cannot fix.</b> Laminate is woven glass in resin and the two have different dielectric constants, so a trace running parallel to the weave can sit mostly over glass while its partner three mils away sits mostly over resin. Equal routed lengths, genuinely different velocities &#8212; and adding serpentines makes it worse, because they add length in the same orientation. Every real fix is upstream of layout: route at an angle to the weave, or ask for two sheets of glass next to the fastest layers; a spread or mechanically-flattened glass style helps too.</figcaption>
   </figure>
 
   <div class="prose">
@@ -124,7 +124,7 @@
       high-speed link margins. A mere <span class="num">0.5 mil</span> etch variation can swing characteristic
       impedance by <span class="num">5 &Omega;</span>, consuming half of your standard &plusmn;10% tolerance window
       before components are even soldered. Meanwhile, glass-weave skew can desynchronize a 32 Gbps differential pair
-      by several picoseconds, converting differential data into destructive common-mode noise. Surviving bring-up
+      by several picoseconds per inch in the worst case, converting differential data into destructive common-mode noise. Surviving bring-up
       requires designing for the board the factory actually builds, not the idealized model in your CAD tool.
     </p>
 
@@ -194,9 +194,9 @@
       different times, and adding serpentines makes it worse rather than better because it adds length
       in the same orientation.
       <br><br>
-      The fixes are all upstream of layout: route at an angle to the weave (10–15° is enough), specify a
-      spread or flattened glass style so the resin-rich and glass-rich regions are smaller than the trace,
-      or use a mechanically-spread laminate. All three are stackup or fabrication decisions.
+      The fixes are all upstream of layout: route at an angle to the weave (10–15° is enough), ask for
+      two sheets of glass next to the fastest layers, or specify a spread or flattened glass style, which shrinks
+      the resin-rich windows but does not always cure a single sheet. All three are stackup or fabrication decisions.
     </div>
 
     <h2 class="section-rule"><span>What to do about it</span></h2>
@@ -254,8 +254,9 @@
     </p>
 
     <p>
-      <strong>Address glass weave at the stackup, not the layout.</strong> Spread-glass styles, or
-      routing at an angle to the weave, are the fixes. Both are decided before layout.
+      <strong>Address glass weave at the stackup, not the layout.</strong> Routing at an angle to the
+      weave, or two sheets of glass next to the fastest layers, are the strongest fixes; spread glass helps.
+      All are decided before layout.
     </p>
 
     <p>
@@ -344,6 +345,16 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/package-board/manufacturing-tolerance.html" data-share-title="PCB Impedance Tolerance: Etch, Glass Weave, Stackup"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fmanufacturing-tolerance.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fmanufacturing-tolerance.html&amp;text=PCB%20Impedance%20Tolerance%3A%20Etch%2C%20Glass%20Weave%2C%20Stackup" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=PCB%20Impedance%20Tolerance%3A%20Etch%2C%20Glass%20Weave%2C%20Stackup&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fmanufacturing-tolerance.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://www.signalintegrityjournal.com/ext/resources/article-images-2017/4103/4103_SIJ_GlassWeave.pdf" target="_blank" rel="noopener">Signal Integrity Journal — glass-weave skew measurements (2017)</a> <span class="src__for">C-266</span></li>
+      <li><a href="https://www.isola-group.com/wp-content/uploads/Developments-in-Glass-Yarns-and-Fabric-Constructions.pdf" target="_blank" rel="noopener">Isola — glass yarns and fabric constructions</a> <span class="src__for">C-267</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/package-board/connectors-cables.html"><span class="dir">Previous</span><span>High-Speed Connectors and Cables</span></a>

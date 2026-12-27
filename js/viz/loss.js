@@ -44,8 +44,8 @@
     const p = { df: 0.008, dk: 3.8, kc: 0.08, rz: 3.0, len: 10, fn: 8 };
 
     const PRESETS = {
-      mid:    { df: 0.008, dk: 3.8, kc: 0.08, rz: 3.0, note: 'Mid-loss laminate, standard foil. The crossover sits low, so material choice dominates almost the whole band.' },
-      low:    { df: 0.003, dk: 3.4, kc: 0.08, rz: 1.0, note: 'Low-loss build with HVLP foil. Dielectric loss more than halves and roughness nearly stops mattering.' },
+      mid:    { df: 0.008, dk: 3.8, kc: 0.08, rz: 3.0, note: 'Mid-loss laminate, standard foil. The crossover sits high, near 20 GHz, so the copper still dominates at 8 GHz.' },
+      low:    { df: 0.003, dk: 3.4, kc: 0.08, rz: 1.0, note: 'Low-loss build with HVLP foil. Dielectric loss more than halves, and the smoother foil trims the conductor loss a little.' },
       rough:  { df: 0.008, dk: 3.8, kc: 0.08, rz: 6.0, note: 'The same laminate with rough foil. Conductor loss climbs towards twice the smooth-copper prediction.' },
       wide:   { df: 0.008, dk: 3.8, kc: 0.05, rz: 3.0, note: 'A wider trace: less conductor loss, so the crossover drops — widening a trace is a real fix, but only below the crossover.' },
       fr4:    { df: 0.020, dk: 4.3, kc: 0.08, rz: 5.0, note: 'Standard FR-4. Df is 2.5× higher, so the crossover falls to about 3 GHz and the dielectric owns almost the whole band.' }

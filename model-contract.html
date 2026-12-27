@@ -69,7 +69,7 @@
       The fourth level is listed for reference and is currently unused. These model labels do not
       claim validation against a published specification. Where a page states a
       specification claim, it is recorded in the
-      <a href="docs/claims.md">claim ledger</a> with its status. Of its 274 claims, 149 have been read against the source they cite, 124 have been narrowed to what their source supports, and 1 still await a source. None of the verified ones rests on the normative text of a standard; they rest on vendor documents, public announcements and measured data, and the source checks were made by an AI model, not by a person.
+      <a href="docs/claims.md">claim ledger</a> with its status. Of its 304 claims, 174 have been read against the source they cite, 129 have been narrowed to what their source supports, and 1 still await a source. None of the verified ones rests on the normative text of a standard; they rest on vendor documents, public announcements and measured data, and the source checks were made by an AI model, not by a person.
     </p>
     <p>
       <em>Kind</em> and <em>evidence</em> answer different questions. A deliberately
@@ -100,7 +100,7 @@
       <dt>Units</dt><dd>V, A, ohm</dd>
       <dt>Validity</dt><dd>One ripple figure at all frequencies.</dd>
       <dt>Numerics</dt><dd>Closed form.</dd>
-      <dt>Known limitations</dt><dd>A flat target ignores the load's current spectrum; staying under it is sufficient, not necessary.</dd>
+      <dt>Known limitations</dt><dd>A flat target ignores the load's current spectrum; staying under it is neither sufficient nor necessary unless the impedance is flat.</dd>
       <dt>Evidence</dt><dd>check-models.js — Calculator: target impedance (the step through the target reproduces the ripple budget; scaling).</dd>
     </dl>
   </section>

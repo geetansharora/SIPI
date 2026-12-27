@@ -286,7 +286,7 @@
     </p>
 
     <p>
-      <strong>If it is marginal, slow the edge rather than adding a resistor.</strong> Reducing
+      <strong>If it is marginal, slow the edge rather than adding a resistor.</strong> Increasing
       t<sub>r</sub> is the only lever that moves the threshold itself, and on a control net it is
       free. See <a href="edge-rate-not-clock-rate.html">edge rate, not clock rate</a>.
     </p>
@@ -295,9 +295,10 @@
       <b>Using this to find a fault</b>
       <ul class="tight">
         <li><b>Ringing you did not expect.</b> Measure the period of the ringing, not its
-          amplitude. It should be 2T<sub>d</sub> — twice the one-way delay. Divide by
-          170 ps/inch and you get a length; if it matches a trace you know, that is the guilty
-          net. If it matches nothing, the resonance is somewhere you have not modelled — a
+          amplitude. It should be 4T<sub>d</sub>, four times the one-way delay: the first
+          echo makes the dip and the second makes the next peak. Divide the period by 4, then by about
+          170 ps/inch, and you get a length. A 3 inch trace rings with a period of about 2 ns. If the length matches a
+          trace you know, that is the guilty net. If it matches nothing, the resonance is somewhere you have not modelled — a
           connector, a cable, a package lead.</li>
         <li><b>A net that fails only on fast silicon.</b> The board did not change; the edge did.
           Compare t<sub>r</sub> between the working and failing parts before looking anywhere
@@ -322,9 +323,9 @@
         If the round trip is a fraction <i>k</i> of the rise time, then the echo arrives when the
         edge is a fraction <i>k</i> of the way through its transition, and roughly (1 − <i>k</i>)
         of the reflected amplitude adds to a waveform that is still moving. With
-        2T<sub>d</sub> = t<sub>r</sub>/3, about a third of the echo is absorbed into the edge and
-        two thirds appears as overshoot — which for a typical CMOS driver into an open end is
-        enough to be visible but usually not enough to be a problem. Tighten the rule to /6 and
+        2T<sub>d</sub> = t<sub>r</sub>/3, about two thirds of the echo is absorbed into the edge and
+        at most a third shows as overshoot. Real edges with rounded corners show much less, which for a
+        typical CMOS driver into an open end is usually not enough to be a problem. Tighten the rule to /6 and
         you are asking for the overshoot to be barely visible at all.
       </p>
 
@@ -339,7 +340,10 @@
         <li><strong>Capacitive loading.</strong> A receiver pin is not an open circuit; it is a
           few picofarads. That capacitance slows the edge locally and lowers the effective
           impedance of the line near it, which both changes the reflection and makes the
-          measured T<sub>d</sub> longer than the geometric one.</li>
+          measured T<sub>d</sub> longer than the geometric one. A strong driver into such a pin can
+          overshoot even below the limit: with a 10 Ω driver, a 1 ns edge and a 5 pF pin, a 50 Ω trace
+          right at the limit overshoots by 12–14% in a simple lossless model, depending on the edge&#8217;s
+          shape. Near the limit, simulate.</li>
         <li><strong>Lossy lines.</strong> The rule assumes the echo comes back at full strength.
           On a long, lossy channel it does not — loss attenuates the round trip twice over, and a
           16-inch backplane trace can be electrically very long and still barely ring. This is

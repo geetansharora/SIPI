@@ -347,6 +347,14 @@
       residual coupling. Evaluate the complete routed structure before assigning the benefit.
     </p>
 
+    <p>
+      <strong>A trace can couple to itself, too.</strong> A tightly folded length-matching trace couples
+      from one leg to the next, so its signal arrives early and the length you added buys less delay than
+      you expect. Keep the gap between the legs to
+      <a href="https://iconnect007.com/article/65583/beyond-design-a-new-slant-on-matchedlength-routing/65586/design" target="_blank" rel="noopener">at least
+      five trace widths</a> and route it on an inner layer, or simulate it.
+    </p>
+
     <div class="note">
       <b>Termination and timing complete the result</b>
       Coupling coefficients describe the interconnect, while the voltage observed at the victim also
@@ -480,6 +488,15 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/fundamentals/crosstalk.html" data-share-title="PCB Crosstalk: NEXT, FEXT, and Mutual Coupling"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fcrosstalk.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fcrosstalk.html&amp;text=PCB%20Crosstalk%3A%20NEXT%2C%20FEXT%2C%20and%20Mutual%20Coupling" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=PCB%20Crosstalk%3A%20NEXT%2C%20FEXT%2C%20and%20Mutual%20Coupling&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Fcrosstalk.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://iconnect007.com/article/65583/beyond-design-a-new-slant-on-matchedlength-routing/65586/design" target="_blank" rel="noopener">Olney, iConnect007 — matched-length routing (2012)</a> <span class="src__for">C-269</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/fundamentals/return-current-paths.html"><span class="dir">Previous</span><span>Return Current Paths: Reference Planes, Splits and Gaps</span></a>

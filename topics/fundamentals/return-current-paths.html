@@ -367,9 +367,9 @@
         whose returns are both forced through the same narrow opening now share that opening's
         inductance. They are coupled through the return path even though the traces are far
         apart — and no 2D field solve of the trace geometry will predict it.</li>
-      <li><strong>Emissions.</strong> A bigger loop is a better antenna, by exactly the ratio of
-        the areas. Most boards that fail radiated emissions fail because of a return path, not a
-        signal path.</li>
+      <li><strong>Emissions.</strong> A bigger loop is a better antenna, in proportion to its area, as
+        long as the loop is much smaller than a wavelength. A broken return path is a common reason for
+        failing radiated emissions.</li>
       <li><strong>Ground bounce and rail noise.</strong> The detour current flows through the
         plane's own inductance, and the voltage it develops there appears as noise on the
         reference for every other net using that plane. See
@@ -547,6 +547,15 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/fundamentals/return-current-paths.html" data-share-title="Return Current Paths: Reference Planes, Splits and Gaps"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Freturn-current-paths.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Freturn-current-paths.html&amp;text=Return%20Current%20Paths%3A%20Reference%20Planes%2C%20Splits%20and%20Gaps" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=Return%20Current%20Paths%3A%20Reference%20Planes%2C%20Splits%20and%20Gaps&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Ffundamentals%2Freturn-current-paths.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://ti.com/document-viewer/lit/html/SLVAEX2/GUID-04BC9DDD-A9D1-4D01-9AC1-5A3B716864E3" target="_blank" rel="noopener">TI SLVAEX2 — radiation from a small current loop</a> <span class="src__for">C-274</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/fundamentals/termination-schemes.html"><span class="dir">Previous</span><span>Termination Schemes: Series, Parallel, Thevenin and AC</span></a>

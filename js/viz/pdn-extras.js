@@ -253,7 +253,7 @@
     const p = { nbits: 16, ibit: 13, tr: 150, lret: 50, budget: 100 };
     const PRESETS = {
       x16:  { nbits: 16, ibit: 13, tr: 150, lret: 50, budget: 100, note: 'A x16 bus switching together through 50 pH of shared return. The mean slope gives 69 mV, but a raised-cosine edge peaks at pi/2 times its mean — so the worst instantaneous bounce is 109 mV, which is what the readout shows, against a 100 mV budget.' },
-      dbi:  { nbits: 8,  ibit: 13, tr: 150, lret: 50, budget: 100, note: 'Halving the number of bits switching together halves the di/dt, and so the bounce, at the cost of an extra DBI pin per byte. Data bus inversion is one way to bound that — though what a given DDR generation and mode actually limits (transitions, or bits at a level) needs checking against that spec, not assumed.' },
+      dbi:  { nbits: 8,  ibit: 13, tr: 150, lret: 50, budget: 100, note: 'Halving the number of bits switching together halves the di/dt, and so the bounce, at the cost of an extra DBI pin per byte. Data bus inversion is one way to bound that — the level-based kind in DDR4 lets at most 4 of a byte’s 9 lines, flag included, move the same way at once.' },
       gnd:  { nbits: 16, ibit: 13, tr: 150, lret: 20, budget: 100, note: 'More ground balls interleaved with the signals: 20 pH instead of 50. This is the biggest single lever, paid for in balls that could have carried signals, or a larger package.' },
       slow: { nbits: 16, ibit: 13, tr: 300, lret: 50, budget: 100, note: 'Slew-rate control instead. Halving di/dt halves the bounce — but it costs timing margin.' }
     };
