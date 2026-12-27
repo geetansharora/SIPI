@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/package-board/stackup-design.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,13 +68,55 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Eight layers &#183; four of them for signals</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 700 232" role="img" aria-label="An eight layer stackup showing signal layers each adjacent to a reference plane, a symmetric build, and a power-ground plane pair.">
-  <text class="lbl-hi" x="0" y="26">8 layers &#8212; and only four of them carry signals</text>
-  <rect class="dielectric" x="90" y="34" width="340" height="22"/><rect class="copper" x="150" y="34" width="34" height="8" rx="1"/><rect class="copper" x="212" y="34" width="34" height="8" rx="1"/><rect class="copper" x="300" y="34" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="42" text-anchor="end">L1</text><text class="lbl" x="440" y="42">signal &#183; microstrip · fast, but FEXT</text><rect class="dielectric" x="90" y="56" width="340" height="20"/><rect x="90" y="56" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="62" text-anchor="end">L2</text><text class="lbl" x="440" y="62">GND &#183; reference for L1 and L3</text><rect class="dielectric" x="90" y="76" width="340" height="22"/><rect class="copper" x="150" y="76" width="34" height="8" rx="1"/><rect class="copper" x="212" y="76" width="34" height="8" rx="1"/><rect class="copper" x="300" y="76" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="84" text-anchor="end">L3</text><text class="lbl" x="440" y="84">signal &#183; stripline · no FEXT</text><rect class="dielectric" x="90" y="98" width="340" height="20"/><rect x="90" y="98" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="104" text-anchor="end">L4</text><text class="lbl" x="440" y="104">PWR &#183; plane pair with L5</text><rect class="dielectric" x="90" y="118" width="340" height="20"/><rect x="90" y="118" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="124" text-anchor="end">L5</text><text class="lbl" x="440" y="124">GND &#183; thin dielectric here = better decaps</text><rect class="dielectric" x="90" y="138" width="340" height="22"/><rect class="copper" x="150" y="138" width="34" height="8" rx="1"/><rect class="copper" x="212" y="138" width="34" height="8" rx="1"/><rect class="copper" x="300" y="138" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="146" text-anchor="end">L6</text><text class="lbl" x="440" y="146">signal &#183; stripline</text><rect class="dielectric" x="90" y="160" width="340" height="20"/><rect x="90" y="160" width="340" height="6" fill="var(--muted)" opacity=".55"/><text class="lbl-hi" x="82" y="166" text-anchor="end">L7</text><text class="lbl" x="440" y="166">GND &#183; reference for L6 and L8</text><rect class="dielectric" x="90" y="180" width="340" height="22"/><rect class="copper" x="150" y="180" width="34" height="8" rx="1"/><rect class="copper" x="212" y="180" width="34" height="8" rx="1"/><rect class="copper" x="300" y="180" width="34" height="8" rx="1"/><text class="lbl-hi" x="82" y="188" text-anchor="end">L8</text><text class="lbl" x="440" y="188">signal &#183; microstrip</text>
-  
-  <text class="lbl-bad" x="0" y="220">layer count is set by reference planes, not by routing &#8212; and by having to come out of the press flat</text>
-</svg></div>
-    <figcaption><b>Routing capacity is only one input to the stackup layer count.</b> Every high-speed signal layer needs a solid reference plane immediately adjacent, because that plane is where the return current runs &#8212; and layers you add for references cost exactly as much as layers you add for routing. Symmetry is the second constraint and it is mechanical: an asymmetric build warps during lamination, which is why stackups jump 4, 6, 8, 10 rather than moving one at a time. The most powerful single number here is the distance from a trace to its plane, because it sets three things at once: impedance (closer means lower Z<sub>0</sub>), crosstalk (halving the height roughly quarters the coupling), and the quality of every return path and decoupling loop referenced to it. On a dense design that trade is worth taking &#8212; thin dielectric, narrow traces, more loss, far less crosstalk. On a long lossy channel it reverses.</figcaption>
+    <div class="figure__flow">
+<p class="figure__line figure__line--hi">8 layers &#8212; and only four of them carry signals</p>
+<svg viewBox="-1 0 362 173" style="--w:362;--k:1.25" role="img" aria-label="An eight layer stackup showing signal layers each adjacent to a reference plane, a symmetric build, and a power-ground plane pair.">
+  <rect class="dielectric" x="18" y="2" width="82" height="22"/>
+  <rect class="copper" x="28" y="2" width="14" height="8" rx="1"/>
+  <rect class="copper" x="48" y="2" width="14" height="8" rx="1"/>
+  <rect class="copper" x="74" y="2" width="14" height="8" rx="1"/>
+  <text class="lbl-hi" x="0" y="11">L1</text>
+  <text class="lbl" x="106" y="11">signal &#183; microstrip &#183; fast, but FEXT</text>
+  <rect class="dielectric" x="18" y="24" width="82" height="20"/>
+  <rect x="18" y="24" width="82" height="6" rx="0" fill="var(--muted)" opacity="0.55"/>
+  <text class="lbl-hi" x="0" y="33">L2</text>
+  <text class="lbl" x="106" y="33">GND &#183; reference for L1 and L3</text>
+  <rect class="dielectric" x="18" y="44" width="82" height="22"/>
+  <rect class="copper" x="28" y="44" width="14" height="8" rx="1"/>
+  <rect class="copper" x="48" y="44" width="14" height="8" rx="1"/>
+  <rect class="copper" x="74" y="44" width="14" height="8" rx="1"/>
+  <text class="lbl-hi" x="0" y="53">L3</text>
+  <text class="lbl" x="106" y="53">signal &#183; stripline &#183; no FEXT</text>
+  <rect class="dielectric" x="18" y="66" width="82" height="20"/>
+  <rect x="18" y="66" width="82" height="6" rx="0" fill="var(--muted)" opacity="0.55"/>
+  <text class="lbl-hi" x="0" y="75">L4</text>
+  <text class="lbl" x="106" y="75">PWR &#183; plane pair with L5</text>
+  <rect class="dielectric" x="18" y="86" width="82" height="20"/>
+  <rect x="18" y="86" width="82" height="6" rx="0" fill="var(--muted)" opacity="0.55"/>
+  <text class="lbl-hi" x="0" y="95">L5</text>
+  <text class="lbl" x="106" y="95">GND &#183; thin dielectric here = better decaps</text>
+  <rect class="dielectric" x="18" y="106" width="82" height="22"/>
+  <rect class="copper" x="28" y="106" width="14" height="8" rx="1"/>
+  <rect class="copper" x="48" y="106" width="14" height="8" rx="1"/>
+  <rect class="copper" x="74" y="106" width="14" height="8" rx="1"/>
+  <text class="lbl-hi" x="0" y="115">L6</text>
+  <text class="lbl" x="106" y="115">signal &#183; stripline</text>
+  <rect class="dielectric" x="18" y="128" width="82" height="20"/>
+  <rect x="18" y="128" width="82" height="6" rx="0" fill="var(--muted)" opacity="0.55"/>
+  <text class="lbl-hi" x="0" y="137">L7</text>
+  <text class="lbl" x="106" y="137">GND &#183; reference for L6 and L8</text>
+  <rect class="dielectric" x="18" y="148" width="82" height="22"/>
+  <rect class="copper" x="28" y="148" width="14" height="8" rx="1"/>
+  <rect class="copper" x="48" y="148" width="14" height="8" rx="1"/>
+  <rect class="copper" x="74" y="148" width="14" height="8" rx="1"/>
+  <text class="lbl-hi" x="0" y="157">L8</text>
+  <text class="lbl" x="106" y="157">signal &#183; microstrip</text>
+</svg>
+<div class="figure__aside">
+<p class="figure__line figure__line--bad">layer count is set by reference planes, not by routing &#8212; and by having to come out of the press flat</p>
+</div>
+</div>
+    <figcaption><b>Routing capacity is only one input to the stackup layer count.</b> Every high-speed signal layer needs a solid reference plane immediately adjacent, because that plane is where the return current runs &#8212; and layers you add for references cost exactly as much as layers you add for routing. Symmetry is the second constraint and it is mechanical: an asymmetric build warps during lamination, which is why stackups jump 4, 6, 8, 10 rather than moving one at a time. The most powerful single number here is the distance from a trace to its plane, because it sets three things at once: impedance (closer means lower Z<sub>0</sub>), crosstalk (halving the height roughly quarters the coupling once the traces are at least three heights apart), and the quality of every return path and decoupling loop referenced to it. On a dense design that trade is worth taking &#8212; thin dielectric, narrow traces, more loss, far less crosstalk. On a long lossy channel it reverses.</figcaption>
   </figure>
 
   <div class="prose">
@@ -160,8 +202,11 @@
         Z<sub>0</sub>, so a thinner dielectric needs a narrower trace for the same impedance — and a
         narrower trace has more conductor loss.</li>
       <li><strong>Crosstalk.</strong> Coupling between neighbours falls steeply as the plane gets closer,
-        because the field is pulled down to the reference instead of sideways. Halving the height
-        roughly quarters the coupling.</li>
+        because the field is pulled down to the reference instead of sideways. Once the traces
+        are at least three heights apart, centre to centre, halving the height roughly quarters the
+        coupling. Closer together it helps less. On a 2-layer board, where the plane is about 1.5 mm
+        away and the traces are much closer than that, the same step gives only about a third less:
+        33% for traces 0.4 mm apart.</li>
       <li><strong>Return path quality.</strong> A closer plane is a tighter loop for every via and every
         decoupling capacitor referenced to it.</li>
     </ul>
@@ -196,8 +241,8 @@
     <ul class="tight">
       <li><strong>Dielectric height does three jobs at once.</strong> It sets impedance with width,
         it sets how tightly the return current is held under the trace, and it sets crosstalk.
-        Those cannot be traded independently — halving the height quarters the coupling and needs a
-        narrower trace, which raises conductor loss.</li>
+        Those cannot be traded independently — halving the height cuts the coupling, by up to
+        four times, and needs a narrower trace, which raises conductor loss.</li>
       <li><strong>Total thickness sets your via stub problem.</strong> A thick board puts stub
         resonances in band; a thin one does not. See <a href="../fundamentals/vias.html">vias</a>.</li>
       <li><strong>Plane pair spacing sets PDN behaviour.</strong> Thin plane pairs add distributed
@@ -274,7 +319,8 @@
 
       <ul class="tight">
         <li>needs a <em>narrower</em> trace for the same impedance, which raises conductor loss;</li>
-        <li>reduces crosstalk roughly with the square of the height;</li>
+        <li>reduces crosstalk, roughly with the square of the height once the traces are at least three
+          heights apart, and by less when they are closer;</li>
         <li>tightens the return current distribution, making the design more tolerant of small
           plane imperfections;</li>
         <li>and reduces the loop area of every via transition on that layer.</li>
@@ -386,6 +432,7 @@
       <li><a href="https://www.signalintegrityjournal.com/ext/resources/article-images-2017/4103/4103_SIJ_GlassWeave.pdf" target="_blank" rel="noopener">Signal Integrity Journal — glass-weave skew measurements (2017)</a> <span class="src__for">C-266</span></li>
       <li><a href="https://www.isola-group.com/wp-content/uploads/Developments-in-Glass-Yarns-and-Fabric-Constructions.pdf" target="_blank" rel="noopener">Isola — glass yarns and fabric constructions</a> <span class="src__for">C-267</span></li>
       <li><a href="https://www.sonnetsoftware.com/sw-links/downloads/publications/IMS2010_Roughness.pdf" target="_blank" rel="noopener">Horn, Reynolds, Rautio — conductor profile effects (IMS 2010)</a> <span class="src__for">C-268</span></li>
+      <li><a href="https://learnemc.com/magnetic-field-coupling" target="_blank" rel="noopener">LearnEMC — magnetic field coupling</a> <span class="src__for">C-299</span></li>
       </ul>
       <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
     </section>

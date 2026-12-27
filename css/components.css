@@ -579,6 +579,46 @@ dialog.searchbox::backdrop { background: rgba(4, 8, 11, .58); }
 .figure__pair--stack, .figure__pair.figure__pair--stack { grid-template-columns: minmax(0, 1fr); }
 .figure__pair--stack svg { max-width: 34rem; }
 
+/* Several small drawings that share one figure: side by side on a laptop, one
+   above another on a phone. Each svg carries --w, its viewBox width, so a 10 px
+   label keeps the same size however the drawings wrap; --k enlarges a drawing
+   that stands alone. Keep --w at 362 or less, or its labels fall under 8.5 px on
+   a phone (tests/check-figure-text.js enforces the limit for every figure). */
+.figure__flow {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: var(--s4); box-sizing: border-box; margin-inline: auto;
+  max-width: calc(44rem + 2 * var(--s4)); padding: var(--s5) var(--s4) var(--s4);
+}
+.figure__flow--tight { column-gap: 0; }
+.figure .figure__flow svg { flex: 0 1 auto; width: min(100%, calc(var(--w) * var(--k, 1.04) * 1px)); max-width: none; }
+.figure__line, .figure__steps, .figure__list {
+  flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0; list-style: none;
+  font-family: var(--font-mono); font-size: .74rem; line-height: 1.55; color: var(--muted);
+}
+.figure__line--hi  { color: var(--ink); }
+.figure__line--sig { color: var(--signal); }
+.figure__line--ref { color: var(--reflect); }
+.figure__line--bad { color: var(--alarm); }
+.figure__line + .figure__line { margin-top: calc(-1 * var(--s2)); }
+.figure__aside { flex: 1 1 14rem; align-self: center; display: flex; flex-direction: column; gap: var(--s4); }
+.figure__aside > * { flex: none; }
+.figure__aside .figure__line { margin: 0; }
+.figure__steps b, .figure__list b { display: block; font-weight: 400; color: var(--ink); }
+.figure__steps { counter-reset: step; display: grid; gap: var(--s3); }
+.figure__steps li { counter-increment: step; position: relative; padding-left: 2.4rem; }
+.figure__steps li::before {
+  content: counter(step); position: absolute; left: 0; top: .15rem;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center;
+  color: var(--signal); background: color-mix(in oklab, var(--signal) 20%, transparent);
+}
+.figure__list { display: grid; gap: var(--s1); }
+.figure__list li { position: relative; padding-left: 1rem; }
+.figure__list li::before { content: "·"; position: absolute; left: .2rem; }
+@media (max-width: 40rem) {
+  .figure__body, .figure__pair, .figure__flow { padding-inline: var(--s2); }
+  .figure .figure__flow svg { width: min(100%, calc(var(--w) * 1.15px)); }
+}
+
 /* select control — same visual weight as a slider's row, for discrete choices
    where a range input would imply a continuum that does not exist */
 /* One dropdown for the whole site. Left to the browser, a select drew in the system

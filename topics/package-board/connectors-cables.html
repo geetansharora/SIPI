@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/package-board/connectors-cables.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,9 +68,9 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>The footprint is worse than the connector</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 680 250" role="img" aria-label="A connector launch region in cross-section showing pads, vias, antipads cut in the planes and the approaching trace, alongside the full cabled channel with two boards, two connectors and a cable.">
-  <g>
-    <text class="lbl-hi" x="0" y="28">the launch — the part the vendor cannot characterise</text>
+    <div class="figure__flow">
+<svg viewBox="-2 14 326 170" style="--w:326" role="img" aria-label="A connector launch in cross-section: pad, via, antipads cut in the planes, the approaching trace and the stub below the exit layer.">
+  <text class="lbl-hi" x="0" y="28">the launch — the part the vendor cannot characterise</text>
     <rect class="dielectric" x="0" y="42" width="300" height="96"/>
     <rect class="plane" x="0" y="70" width="96" height="6"/>
     <rect class="plane" x="150" y="70" width="150" height="6"/>
@@ -80,13 +80,13 @@
     <rect class="copper" x="112" y="42" width="12" height="96" rx="1"/>
     <rect class="copper" x="112" y="34" width="30" height="10" rx="2"/>
     <path class="edge dash" d="M96,70 L150,70 M96,112 L150,112" stroke="var(--alarm)"/>
-    <text class="lbl-bad" x="123" y="66" text-anchor="middle">antipad</text>
+    <text class="lbl-bad" x="130" y="97">antipad</text>
     <text class="lbl-bad" x="123" y="154" text-anchor="middle">stub below the exit layer</text>
     <text class="lbl-sig" x="230" y="46" text-anchor="middle">trace</text>
     <text class="lbl" x="0" y="176">pads · vias · antipads · approach geometry — all yours</text>
-  </g>
-  <g transform="translate(360,0)">
-    <text class="lbl-hi" x="0" y="28">and half the channel belongs to somebody else</text>
+</svg>
+<svg viewBox="-2 14 326 170" style="--w:326" role="img" aria-label="The full cabled channel: a board, a launch, a cable, another launch and another board.">
+  <text class="lbl-hi" x="0" y="28">and half the channel belongs to somebody else</text>
     <rect class="edge" x="0" y="48" width="60" height="30" rx="2" fill="var(--surface-2)"/>
     <text class="lbl" x="30" y="67" text-anchor="middle">board</text>
     <rect class="copper-2" x="60" y="52" width="16" height="22" rx="2"/>
@@ -101,8 +101,8 @@
     <text class="lbl" x="0" y="140">· intra-pair skew &#8594; mode conversion</text>
     <text class="lbl" x="0" y="156">· sample-to-sample variation</text>
     <text class="lbl" x="0" y="172">· bend radius, temperature, mating cycles</text>
-  </g>
-</svg></div>
+</svg>
+</div>
     <figcaption><b>Connector vendors characterise the part, while the board design determines the footprint and launch.</b> The pad geometry, via pattern, plane antipads, and approaching trace can form a larger discontinuity than the connector itself. Because the launch is three-dimensional, use a 3D model for it, then cascade that result with the vendor's connector model and a 2D model of the uniform trace. For a cabled interface, close the budget against the <em>worst compliant</em> cable and include mated-pair variation, since assemblies built from identical parts do not measure identically.</figcaption>
   </figure>
 

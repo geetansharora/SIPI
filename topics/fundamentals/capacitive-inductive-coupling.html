@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/fundamentals/capacitive-inductive-coupling.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -211,7 +211,7 @@
   <text class="lbl-hi" x="266" y="50">M</text>
   <text class="lbl" x="24" y="182">GND (return)</text>
   <text class="lbl-hi" x="200" y="194" text-anchor="middle">dI/dt changes the flux through the victim&#8217;s loop</text>
-  <text class="lbl" x="200" y="208" text-anchor="middle">it induces v = M&#183;dI/dt around the loop, whatever the node&#8217;s impedance</text>
+  <text class="lbl" x="200" y="208" text-anchor="middle">it induces v = M&#183;dI/dt in the loop, whatever the node&#8217;s impedance</text>
 </svg></div>
       </div>
       <figcaption><b>One pair of traces, two couplings.</b> At the top, the aggressor&#8217;s <b>voltage</b> sets up an electric field. Most of it ends on the ground plane, but the share that ends on the victim (amber, bold) is the mutual capacitance C&#8344;. Whenever that voltage changes, a current C&#8344;&#183;dV/dt flows into the victim, and it makes a voltage in proportion to whatever impedance the victim presents. At the bottom, the aggressor&#8217;s <b>current</b> sets up a magnetic field that circles it. The victim and the plane beneath it form a loop (dashed), and the share of the aggressor&#8217;s field that threads that loop is the mutual inductance M. Whenever the current changes, the flux through the loop changes, and it induces M&#183;dI/dt around the loop, in series, whatever the node&#8217;s impedance. Both fields are present at once. Which coupling you see depends on which one the aggressor is changing faster, and on the victim&#8217;s impedance.</figcaption>

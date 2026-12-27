@@ -32,6 +32,7 @@ const ADVANCE = 0.6;                       // IBM Plex Mono, em per character
    sit inside 0.78, descenders inside 0.22 -- so a box built from them contains
    every glyph a label uses without needing to know which letters it has. */
 const ASCENT = 0.78, DESCENT = 0.22;
+const MAX_WIDTH = 400;                     // viewBox units; see check 0
 
 /* Label class -> font size, read from the stylesheet rather than restated. */
 const css = fs.readFileSync(path.join(SRC, 'css', 'components.css'), 'utf8');
@@ -52,7 +53,7 @@ function pagesWithFigures() {
   const out = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (e.name === '.git' || e.name === 'node_modules' || e.name === 'tests') continue;
+      if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'tests') continue;
       const full = path.join(dir, e.name);
       if (e.isDirectory()) { walk(full); continue; }
       if (!e.name.endsWith('.html')) continue;
@@ -69,8 +70,9 @@ let svgCount = 0, textCount = 0;
 
 for (const [rel, html] of pagesWithFigures()) {
   for (const fig of html.split('<figure class="figure"').slice(1)) {
-    const svgM = fig.match(/<svg[^>]*viewBox="([^"]+)"[\s\S]*?<\/svg>/);
-    if (!svgM) continue;
+    /* Every drawing in the figure, not just the first: a pair or a flow holds
+       several. `fig` runs on to the next figure, so stop at its closing tag. */
+    for (const svgM of fig.split('</figure>')[0].matchAll(/<svg[^>]*viewBox="([^"]+)"[\s\S]*?<\/svg>/g)) {
     svgCount++;
     /* The right edge is minX + width, not width. Several figures start at a
        negative min-x to give a stroke room, and comparing against the width alone
@@ -79,6 +81,15 @@ for (const [rel, html] of pagesWithFigures()) {
     const vbRight = vb[0] + vb[2], vbW = vb[2];
     const vbTop = vb[1], vbBottom = vb[1] + vb[3], vbH = vb[3];
     const body = svgM[0];
+
+    /* 0. Too wide to read on a phone. A drawing scales down to the page, about
+          317 px of it on a 375 px phone, so its 10 px labels shrink with it: 8 px
+          at 400 units, 5 px at 700. Wider content belongs in several drawings
+          inside a .figure__flow, which stack on a phone. */
+    if (vbW > MAX_WIDTH && /<text\b/.test(body)) {
+      problems.push(`${rel}: a drawing is ${vbW} units wide, over the ${MAX_WIDTH} limit, `
+        + `so its labels shrink to about ${(3170 / vbW).toFixed(1)} px on a phone`);
+    }
 
     /* Every label, with the x/y it is drawn at and the width it will occupy.
 
@@ -187,6 +198,7 @@ for (const [rel, html] of pagesWithFigures()) {
             + `${Math.round(cur.left)} — they print on top of each other`);
         }
       }
+    }
     }
   }
 }

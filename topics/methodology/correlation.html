@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/methodology/correlation.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -67,27 +67,34 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>What a disagreement actually means</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 680 292" role="img" aria-label="Three instruments and the questions each answers, above an ordered checklist for deciding what a disagreement between simulation and measurement actually means.">
-  <g>
-    <text class="lbl-hi" x="0" y="32">three instruments, three questions</text>
-    <rect class="edge" x="0" y="44" width="210" height="58" rx="3" fill="var(--surface-2)"/>
-    <text class="lbl-hi" x="12" y="64">VNA</text><text class="lbl" x="12" y="80">S-parameters vs frequency</text>
-    <text class="lbl-sig" x="12" y="94">what the simulation produces too</text>
-    <rect class="edge" x="228" y="44" width="210" height="58" rx="3" fill="var(--surface-2)"/>
-    <text class="lbl-hi" x="240" y="64">TDR</text><text class="lbl" x="240" y="80">impedance vs distance</text>
-    <text class="lbl-sig" x="240" y="94">tells you WHICH via</text>
-    <rect class="edge" x="456" y="44" width="210" height="58" rx="3" fill="var(--surface-2)"/>
-    <text class="lbl-hi" x="468" y="64">Scope</text><text class="lbl" x="468" y="80">eyes, jitter, a running link</text>
-    <text class="lbl-sig" x="468" y="94">what the receiver experiences</text>
-  </g>
-  <g transform="translate(0,124)">
-    <text class="lbl-hi" x="0" y="0">when they disagree, work in this order</text>
-    <circle cx="14" cy="26" r="11" fill="var(--signal)" opacity=".22"/><text class="lbl-sig" x="14" y="30" text-anchor="middle">1</text><text class="lbl-hi" x="34" y="24">Are they the same question?</text><text class="lbl" x="34" y="40">same planes, ports, reference Z, de-embedding — most disagreements die here</text>
-    <circle cx="14" cy="70" r="11" fill="var(--signal)" opacity=".22"/><text class="lbl-sig" x="14" y="74" text-anchor="middle">2</text><text class="lbl-hi" x="34" y="68">Is the measurement clean?</text><text class="lbl" x="34" y="84">calibration, passivity, a ripple whose period matches the fixture</text>
-    <circle cx="14" cy="114" r="11" fill="var(--signal)" opacity=".22"/><text class="lbl-sig" x="14" y="118" text-anchor="middle">3</text><text class="lbl-hi" x="34" y="112">Does the disagreement have a shape?</text><text class="lbl" x="34" y="128">flat offset = length or material · growing with f = roughness or Df · narrow = a missing resonance</text>
-    <circle cx="14" cy="158" r="11" fill="var(--signal)" opacity=".22"/><text class="lbl-sig" x="14" y="162" text-anchor="middle">4</text><text class="lbl-hi" x="34" y="156">Only then, suspect the model.</text><text class="lbl" x="34" y="172">and the shape from step 3 usually names the missing physics</text>
-  </g>
-</svg></div>
+    <div class="figure__flow">
+<p class="figure__line figure__line--hi">three instruments, three questions</p>
+<svg viewBox="-1 43 212 60" style="--w:212" role="img" aria-label="VNA: S-parameters against frequency, which is what the simulation produces too.">
+  <rect class="edge" x="0" y="44" width="210" height="58" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="64">VNA</text>
+  <text class="lbl" x="12" y="80">S-parameters vs frequency</text>
+  <text class="lbl-sig" x="12" y="94">what the simulation produces too</text>
+</svg>
+<svg viewBox="-1 43 212 60" style="--w:212" role="img" aria-label="TDR: impedance against distance, which tells you which via is at fault.">
+  <rect class="edge" x="0" y="44" width="210" height="58" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="64">TDR</text>
+  <text class="lbl" x="12" y="80">impedance vs distance</text>
+  <text class="lbl-sig" x="12" y="94">tells you WHICH via</text>
+</svg>
+<svg viewBox="-1 43 212 60" style="--w:212" role="img" aria-label="Scope: eyes, jitter and a running link, which is what the receiver experiences.">
+  <rect class="edge" x="0" y="44" width="210" height="58" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="64">Scope</text>
+  <text class="lbl" x="12" y="80">eyes, jitter, a running link</text>
+  <text class="lbl-sig" x="12" y="94">what the receiver experiences</text>
+</svg>
+<p class="figure__line figure__line--hi">when they disagree, work in this order</p>
+<ol class="figure__steps">
+<li><b>Are they the same question?</b> same planes, ports, reference Z, de-embedding &#8212; most disagreements die here</li>
+<li><b>Is the measurement clean?</b> calibration, passivity, a ripple whose period matches the fixture</li>
+<li><b>Does the disagreement have a shape?</b> flat offset = length or material &#183; growing with f = roughness or Df &#183; narrow = a missing resonance</li>
+<li><b>Only then, suspect the model.</b> and the shape from step 3 usually names the missing physics</li>
+</ol>
+</div>
     <figcaption><b>Correlation is not agreement to the last decibel</b> &#8212; it is agreement within a stated tolerance over a stated band, for a stated reason. Most apparent disagreements turn out to be a measurement artefact or a model that was never asked the same question, which is why the ladder runs in that order: it is roughly the order of how often each turns out to be the cause. <b>Probing changes what you measure.</b> A probe is a circuit &#8212; its capacitance loads the node, its ground lead is an inductor, and together they form a resonance that appears in the measurement and not in the design. Before believing any anomaly, shorten the ground path and see whether it moves. Agree the tolerance in advance and in writing: insertion loss within a stated fraction of a decibel up to Nyquist, impedance within a stated percentage. Without a number agreed beforehand, &ldquo;correlated&rdquo; becomes a matter of whoever is more insistent &#8212; and the first time it matters is the worst time to negotiate it.</figcaption>
   </figure>
 

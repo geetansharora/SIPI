@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/methodology/field-solvers.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,27 +68,51 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Three assumptions &#183; and how to spend the expensive one</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 680 250" role="img" aria-label="Three classes of field solver compared by what each assumes about the geometry, alongside a diagram showing how a channel is partitioned so the slow solver runs on as little as possible.">
-  <text class="lbl-hi" x="0" y="34">solvers differ by what they assume about the geometry</text>
-  <rect class="edge" x="0" y="46" width="200" height="112" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="14" y="68">2D</text><text class="lbl-sig" x="186" y="68" text-anchor="end">seconds</text><text class="lbl" x="14" y="90">assumes:</text><text class="lbl-ref" x="14" y="106">the cross-section never changes</text><text class="lbl" x="14" y="130">exact for:</text><text class="lbl-sig" x="14" y="146">any uniform trace</text>
-  <rect class="edge" x="236" y="46" width="200" height="112" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="250" y="68">2.5D planar</text><text class="lbl-ref" x="422" y="68" text-anchor="end">minutes</text><text class="lbl" x="250" y="90">assumes:</text><text class="lbl-ref" x="250" y="106">flat layers, vertical vias</text><text class="lbl" x="250" y="130">exact for:</text><text class="lbl-sig" x="250" y="146">planes, cavities, PDN</text>
-  <rect class="edge" x="472" y="46" width="200" height="112" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="486" y="68">3D FEM/FDTD</text><text class="lbl-bad" x="658" y="68" text-anchor="end">hours</text><text class="lbl" x="486" y="90">assumes:</text><text class="lbl-ref" x="486" y="106">nothing</text><text class="lbl" x="486" y="130">exact for:</text><text class="lbl-sig" x="486" y="146">vias, launches, bondwires</text>
-  <g transform="translate(0,176)">
-    <text class="lbl-hi" x="0" y="0">the partition is the technique</text>
-    <rect x="0" y="12" width="70" height="24" rx="2" fill="var(--alarm)" opacity=".5"/>
-    <text class="lbl-hi" x="35" y="28" text-anchor="middle">3D</text>
-    <rect x="72" y="12" width="200" height="24" rx="2" fill="var(--signal)" opacity=".45"/>
-    <text class="lbl-hi" x="172" y="28" text-anchor="middle">2D — the long uniform trace</text>
-    <rect x="274" y="12" width="70" height="24" rx="2" fill="var(--alarm)" opacity=".5"/>
-    <text class="lbl-hi" x="309" y="28" text-anchor="middle">3D</text>
-    <rect x="346" y="12" width="200" height="24" rx="2" fill="var(--signal)" opacity=".45"/>
-    <text class="lbl-hi" x="446" y="28" text-anchor="middle">2D</text>
-    <rect x="548" y="12" width="70" height="24" rx="2" fill="var(--alarm)" opacity=".5"/>
-    <text class="lbl-hi" x="583" y="28" text-anchor="middle">3D</text>
-    <text class="lbl" x="0" y="56">breakout · via transitions · connector launch in 3D; everything between them in 2D; then cascade</text>
-    <text class="lbl-bad" x="0" y="74">and check convergence — a single 3D run with no mesh refinement is a number with unknown error bars</text>
-  </g>
-</svg></div>
+    <div class="figure__flow">
+<p class="figure__line figure__line--hi">solvers differ by what they assume about the geometry</p>
+<svg viewBox="-1 45 214 114" style="--w:214" role="img" aria-label="2D solver: seconds, assumes the cross-section never changes, exact for any uniform trace.">
+  <rect class="edge" x="0" y="46" width="212" height="112" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="68">2D</text>
+  <text class="lbl-sig" x="200" y="68" text-anchor="end">seconds</text>
+  <text class="lbl" x="12" y="90">assumes:</text>
+  <text class="lbl-ref" x="12" y="106">the cross-section never changes</text>
+  <text class="lbl" x="12" y="130">exact for:</text>
+  <text class="lbl-sig" x="12" y="146">any uniform trace</text>
+</svg>
+<svg viewBox="-1 45 214 114" style="--w:214" role="img" aria-label="2.5D planar solver: minutes, assumes flat layers and vertical vias, exact for planes, cavities and the PDN.">
+  <rect class="edge" x="0" y="46" width="212" height="112" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="68">2.5D planar</text>
+  <text class="lbl-ref" x="200" y="68" text-anchor="end">minutes</text>
+  <text class="lbl" x="12" y="90">assumes:</text>
+  <text class="lbl-ref" x="12" y="106">flat layers, vertical vias</text>
+  <text class="lbl" x="12" y="130">exact for:</text>
+  <text class="lbl-sig" x="12" y="146">planes, cavities, PDN</text>
+</svg>
+<svg viewBox="-1 45 214 114" style="--w:214" role="img" aria-label="3D FEM or FDTD solver: hours, assumes nothing, exact for vias, launches and bondwires.">
+  <rect class="edge" x="0" y="46" width="212" height="112" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="68">3D FEM/FDTD</text>
+  <text class="lbl-bad" x="200" y="68" text-anchor="end">hours</text>
+  <text class="lbl" x="12" y="90">assumes:</text>
+  <text class="lbl-ref" x="12" y="106">nothing</text>
+  <text class="lbl" x="12" y="130">exact for:</text>
+  <text class="lbl-sig" x="12" y="146">vias, launches, bondwires</text>
+</svg>
+<p class="figure__line figure__line--hi">the partition is the technique</p>
+<svg viewBox="-1 0 338 30" style="--w:338;--k:1.3" role="img" aria-label="A channel split into short 3D sections at the discontinuities and long 2D sections between them.">
+  <rect x="0" y="2" width="36" height="26" rx="2" fill="var(--alarm)" opacity="0.5"/>
+  <text class="lbl-hi" x="18" y="19" text-anchor="middle">3D</text>
+  <rect x="38" y="2" width="176" height="26" rx="2" fill="var(--signal)" opacity="0.45"/>
+  <text class="lbl-hi" x="126" y="19" text-anchor="middle">2D &#8212; the long uniform trace</text>
+  <rect x="216" y="2" width="36" height="26" rx="2" fill="var(--alarm)" opacity="0.5"/>
+  <text class="lbl-hi" x="234" y="19" text-anchor="middle">3D</text>
+  <rect x="254" y="2" width="44" height="26" rx="2" fill="var(--signal)" opacity="0.45"/>
+  <text class="lbl-hi" x="276" y="19" text-anchor="middle">2D</text>
+  <rect x="300" y="2" width="36" height="26" rx="2" fill="var(--alarm)" opacity="0.5"/>
+  <text class="lbl-hi" x="318" y="19" text-anchor="middle">3D</text>
+</svg>
+<p class="figure__line">breakout &#183; via transitions &#183; connector launch in 3D; everything between them in 2D; then cascade</p>
+<p class="figure__line figure__line--bad">and check convergence &#8212; a single 3D run with no mesh refinement is a number with unknown error bars</p>
+</div>
     <figcaption><b>Partition the channel according to its geometry.</b> Use 3D models for the breakout region, via transitions, and connector launch; use 2D models for the uniform trace segments between them; then cascade the S-parameters. This provides an accurate result efficiently and makes each block reusable across variants. A 2D model of a changing cross-section omits the discontinuity, so the result looks clean because the impairment is absent rather than small. A 3D result with an inadequate mesh has unknown error bars; check it through mesh convergence. A frequency-independent D<sub>k</sub> and D<sub>f</sub> model is non-causal and can produce energy before the excitation arrives, so use a suitable dispersive fit.</figcaption>
   </figure>
 

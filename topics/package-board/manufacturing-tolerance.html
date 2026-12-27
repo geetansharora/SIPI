@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/package-board/manufacturing-tolerance.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,9 +68,9 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Two ways the board differs from the drawing</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 680 250" role="img" aria-label="Two manufacturing effects: an etched trace is trapezoidal and narrower at the top than drawn, and a differential pair running parallel to the glass weave can have one conductor over glass and the other over resin.">
-  <g>
-    <text class="lbl-hi" x="0" y="28">etch — the trace you get is not the trace you drew</text>
+    <div class="figure__flow">
+<svg viewBox="-4 14 326 192" style="--w:326" role="img" aria-label="An etched trace is trapezoidal and narrower at the top than drawn, so its impedance is higher than the drawing says.">
+  <text class="lbl-hi" x="0" y="28">etch — the trace you get is not the trace you drew</text>
     <rect class="dielectric" x="0" y="80" width="280" height="46"/>
     <rect class="plane" x="0" y="126" width="280" height="8"/>
     <path class="edge dash" d="M96,60 L96,80 M184,60 L184,80" stroke="var(--muted)"/>
@@ -81,9 +81,9 @@
     <text class="lbl" x="0" y="160">narrower &#8594; less C &#8594; higher Z&#8320;</text>
     <text class="lbl" x="0" y="176">so artwork width &#8800; specified width</text>
     <text class="lbl-ref" x="0" y="200">this is a large slice of the &#177;10% tolerance</text>
-  </g>
-  <g transform="translate(370,0)">
-    <text class="lbl-hi" x="0" y="28">glass weave — length matching cannot fix this</text>
+</svg>
+<svg viewBox="-4 14 326 228" style="--w:326" role="img" aria-label="A differential pair running parallel to the glass weave, with one trace mostly over glass and slower, the other mostly over resin and faster.">
+  <text class="lbl-hi" x="0" y="28">glass weave — length matching cannot fix this</text>
     <rect class="dielectric" x="0" y="60" width="290" height="70"/>
     <rect x="0" y="63.5" width="290" height="30" fill="var(--muted)" opacity=".28"/><rect x="0" y="123.5" width="290" height="6.5" fill="var(--muted)" opacity=".28"/>
     <rect class="copper" x="0" y="74" width="290" height="9" rx="1"/>
@@ -95,8 +95,8 @@
     <text class="lbl" x="0" y="196">in the same orientation</text>
     <text class="lbl-sig" x="0" y="220">fix upstream: route 10–15° off the weave,</text>
     <text class="lbl-sig" x="0" y="236">or ask for two sheets of glass</text>
-  </g>
-</svg></div>
+</svg>
+</div>
     <figcaption><b>Etching removes copper downward and sideways at once</b>, so a finished trace is trapezoidal and narrower at the top than drawn. Narrower means less capacitance to the plane and therefore a higher Z<sub>0</sub> &#8212; which is why etch variation is one of the larger contributors to the &#177;10% a controlled-impedance build is specified to, and why the artwork width and the specified width are not the same number. <b>Glass weave skew is the one that length matching cannot fix.</b> Laminate is woven glass in resin and the two have different dielectric constants, so a trace running parallel to the weave can sit mostly over glass while its partner three mils away sits mostly over resin. Equal routed lengths, genuinely different velocities &#8212; and adding serpentines makes it worse, because they add length in the same orientation. Every real fix is upstream of layout: route at an angle to the weave, or ask for two sheets of glass next to the fastest layers; a spread or mechanically-flattened glass style helps too.</figcaption>
   </figure>
 

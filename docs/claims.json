@@ -1496,7 +1496,8 @@
       "statement": "Channel reach is up to 25 mm for UCIe-S and up to 2 mm for UCIe-A; UCIe-3D is vertical.",
       "pages": [
         "interfaces/chiplet-interconnects",
-        "interfaces/ucie"
+        "interfaces/ucie",
+        "package-board/package-families"
       ],
       "source_type": "public-rate",
       "source": "UCIe Consortium overview deck (2025), Key Metrics with UCIe 3.0",
@@ -5839,6 +5840,83 @@
       "owner": "Geetansh",
       "sourceCheckedBy": "Claude Opus 5.6",
       "sourceCheckedOn": "2026-12-26",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-296",
+      "statement": "An example organic package trace loses about 0.195 dB per mm at 53 GHz, and less at lower frequency.",
+      "pages": [
+        "package-board/package-families"
+      ],
+      "source_type": "vendor",
+      "source": "Ran, Katz, Ben-Artsi and Mellitz, IEEE P802.3dj contribution, November 2023, slide 4",
+      "conditions": "32 um wide trace, 45 um dielectric above and below; a simulated example, not a limit",
+      "status": "verified",
+      "note": "Slide 4 gives the figure, and its plot marks 53.125 GHz. 25 mm of it is about 5 dB there; read from the plot, about 2 dB at 16 GHz.",
+      "source_title": "IEEE P802.3dj — package model contribution, November 2023",
+      "source_url": "https://www.ieee802.org/3/dj/public/23_11/benartsi_3dj_01_2311.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.6",
+      "sourceCheckedOn": "2026-12-27",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-297",
+      "statement": "A low-loss host, such as a network card, is given an example allocation of 3.9 dB of package loss at 53 GHz.",
+      "pages": [
+        "tools/loss-budget"
+      ],
+      "source_type": "vendor",
+      "source": "Brown et al., IEEE P802.3dj contribution, November 2023, slide 8",
+      "conditions": "An example allocation in a proposal, not a measurement",
+      "status": "verified",
+      "note": "Slide 8, '3.9dB for package loss'. Slide 12 states the budget frequency, 53.125 GHz.",
+      "source_title": "IEEE P802.3dj — host and cable loss budget proposal, November 2023",
+      "source_url": "https://www.ieee802.org/3/dj/public/23_11/tracy_3dj_01a_2311.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.6",
+      "sourceCheckedOn": "2026-12-27",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-298",
+      "statement": "A large package with a 45 mm trace shows 9.48 dB of loss at 53 GHz.",
+      "pages": [
+        "tools/loss-budget"
+      ],
+      "source_type": "vendor",
+      "source": "Ran, Katz, Ben-Artsi and Mellitz, IEEE P802.3dj contribution, January 2024, slide 8",
+      "conditions": "Extracted (simulated) model of one large package",
+      "status": "verified",
+      "note": "Slide 8, 'Actual extraction result is 9.48dB at 53.125GHz'; slide 3 gives the 45 mm.",
+      "source_title": "IEEE P802.3dj — updated large-package model, January 2024",
+      "source_url": "https://www.ieee802.org/3/dj/public/24_01/benartsi_3dj_01_2401.pdf",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.6",
+      "sourceCheckedOn": "2026-12-27",
+      "humanReviewedBy": null,
+      "humanReviewedOn": null
+    },
+    {
+      "id": "C-299",
+      "statement": "For two thin parallel conductors at the same height h over a ground plane, with centres s apart, the mutual inductance per unit length is (mu0/4pi) ln(1 + (2h/s)^2). Halving h at fixed s therefore cuts it 2.32 times at s = h, 3.11 at s = 2h, 3.49 at s = 3h and 3.78 at s = 5h, tending to 4 as the traces move apart; at h = 1.5 mm and s = 0.4 mm it falls by 33%.",
+      "pages": [
+        "fundamentals/crosstalk",
+        "package-board/stackup-design"
+      ],
+      "source_type": "vendor",
+      "source": "LearnEMC, \"Introduction to Magnetic Field Coupling\", equation 4",
+      "conditions": "Thin conductors: radius small against height and spacing, so an estimate for real flat traces that sit close together. h in each ratio is the height before halving. Read as crosstalk, it assumes the trace is narrowed with the height to hold its impedance",
+      "status": "verified",
+      "note": "The source prints M12 = (mu0/4pi) ln(1 + 4 h1 h2 / s^2); with h1 = h2 = h that is the form above. The ratios and the 33% are our own arithmetic from it, ln(1 + (2h/s)^2) / ln(1 + (h/s)^2), recomputed in check-numbers.py for the two quoted on the pages. Between 0.25 and 0.5 mm spacing at h = 1.5 mm the reduction runs from 27% to 36%, which is the pages' 'about a third'.",
+      "source_title": "LearnEMC — magnetic field coupling",
+      "source_url": "https://learnemc.com/magnetic-field-coupling",
+      "owner": "Geetansh",
+      "sourceCheckedBy": "Claude Opus 5.6",
+      "sourceCheckedOn": "2026-12-27",
       "humanReviewedBy": null,
       "humanReviewedOn": null
     }

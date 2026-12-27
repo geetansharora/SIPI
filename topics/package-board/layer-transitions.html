@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/package-board/layer-transitions.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,9 +68,9 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Follow the return, not the signal</span></div>
-    <div class="figure__body"><svg viewBox="-4 12 660 170" role="img" aria-label="Three layer transitions compared by what the return current has to do: sharing one plane, hopping between two ground planes through a stitching via, or crossing from ground to power through a stitching capacitor.">
-<g transform="translate(0,0)">
-    <text class="lbl-hi" x="95" y="22" text-anchor="middle">Same plane either side</text>
+    <div class="figure__flow">
+<svg viewBox="-12 10 214 146" style="--w:214" role="img" aria-label="A layer change that shares one plane: the return simply crosses from one face of the plane to the other.">
+  <text class="lbl-hi" x="95" y="22" text-anchor="middle">Same plane either side</text>
     <rect class="dielectric" x="10" y="34" width="170" height="96"/>
     <rect class="plane" x="10" y="74" width="170" height="6"/>
     <rect class="copper" x="10" y="44" width="76" height="5"/>
@@ -78,8 +78,9 @@
     <rect class="copper" x="86" y="34" width="10" height="84" rx="1"/>
     <path class="flow" d="M60,74 L60,80 M130,80 L130,74"/><path class="flow" d="M60,77 L130,77"/>
     <text class="lbl-sig" x="95" y="150" text-anchor="middle">free &#8212; the return crosses the plane</text>
-  </g><g transform="translate(230,0)">
-    <text class="lbl-hi" x="95" y="22" text-anchor="middle">Two planes, both ground</text>
+</svg>
+<svg viewBox="-12 10 214 146" style="--w:214" role="img" aria-label="A layer change between two ground planes: the return hops through a stitching via placed close to the signal via.">
+  <text class="lbl-hi" x="95" y="22" text-anchor="middle">Two planes, both ground</text>
     <rect class="dielectric" x="10" y="34" width="170" height="96"/>
     <rect class="plane" x="10" y="60" width="170" height="6"/><rect class="plane" x="10" y="96" width="170" height="6"/>
     <rect class="copper" x="10" y="44" width="76" height="5"/>
@@ -87,8 +88,9 @@
     <rect class="copper" x="86" y="34" width="10" height="84" rx="1"/>
     <rect class="copper-2" x="118" y="60" width="8" height="42" rx="1"/><path class="flow-2" d="M60,63 L118,63 M126,99 L160,99"/>
     <text class="lbl-ref" x="95" y="150" text-anchor="middle">one stitching via, placed close</text>
-  </g><g transform="translate(460,0)">
-    <text class="lbl-hi" x="95" y="22" text-anchor="middle">Ground to power</text>
+</svg>
+<svg viewBox="-12 10 214 146" style="--w:214" role="img" aria-label="A layer change from ground to power: the return crosses through a stitching capacitor and its inductance.">
+  <text class="lbl-hi" x="95" y="22" text-anchor="middle">Ground to power</text>
     <rect class="dielectric" x="10" y="34" width="170" height="96"/>
     <rect class="plane" x="10" y="60" width="170" height="6"/><rect x="10" y="96" width="170" height="6" fill="var(--alarm)" opacity=".5"/>
     <rect class="copper" x="10" y="44" width="76" height="5"/>
@@ -96,8 +98,8 @@
     <rect class="copper" x="86" y="34" width="10" height="84" rx="1"/>
     <path class="flow-bad" d="M60,63 L40,63 C24,63 24,99 40,99 L160,99"/><rect class="bad" x="30" y="72" width="14" height="16" rx="2" opacity=".7"/>
     <text class="lbl-bad" x="95" y="150" text-anchor="middle">stitching cap &#8212; and its inductance</text>
-  </g>
-</svg></div>
+</svg>
+</div>
     <figcaption><b>Following the return current separates layer transitions into three cases.</b> With a shared reference, the return moves from one face of the plane to the other with little added path length. Two different ground planes need a <b>stitching via</b>, which is effective only if it is close: within a few tens of mils. A via on the other side of the component leaves a much larger loop. For a ground-to-power transition there is no DC path, so the return uses plane-pair capacitance or a <b>stitching capacitor</b> whose mounting inductance is in series with the return. Avoiding that transition is usually easier than correcting it later. Because schematic, netlist, and DRC views do not show the high-frequency return path directly, layout review needs an explicit return-path check.</figcaption>
   </figure>
 

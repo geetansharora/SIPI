@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/fundamentals/termination-schemes.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -67,49 +67,52 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Four ways to make one end look like the line</span></div>
-    <div class="figure__body"><svg viewBox="-6 -10 748 330" role="img" aria-label="Four termination schemes drawn as circuits: series resistance at the driver, parallel resistance to ground at the load, a Thevenin pair to the supply and ground, and on-die termination inside the receiver.">
-
-  <g transform="translate(0,0)">
-    <text class="lbl-hi" x="0" y="12">SERIES &#8212; at the driver</text>
+    <div class="figure__flow">
+<svg viewBox="-6 -8 332 170" style="--w:332;--k:1.02" role="img" aria-label="Series termination: a resistor at the driver, an open far end.">
+  <text class="lbl-hi" x="0" y="12">SERIES &#8212; at the driver</text>
     <path class="copper" d="M6,54 L30,68 L6,82 Z"/>
     <path class="edge" d="M30,68 L46,68"/>
     <rect class="edge" x="46" y="60" width="30" height="16" fill="var(--surface-2)"/><text class="lbl-ref" x="61" y="52" text-anchor="middle">R<tspan dy="2" font-size="8">s</tspan></text><path class="edge" d="M76,68 L92,68"/>
     <path d="M92,68 L236,68" stroke="var(--signal)" stroke-width="3" fill="none"/>
     <text class="lbl" x="164" y="60" text-anchor="middle">Z&#8320; = 50 &#937;</text>
     <path class="edge" d="M236,68 L258,68"/><path class="copper" d="M258,54 L282,68 L258,82 Z"/><text class="lbl" x="270" y="98" text-anchor="middle">open</text>
-    <text class="lbl" x="0" y="128">R<tspan dy="2" font-size="8">s</tspan><tspan dy="-2"> + R</tspan><tspan dy="2" font-size="8">driver</tspan><tspan dy="-2"> = Z&#8320;</tspan> &#183; no DC power &#183; far-end loads only</text>
-  </g>
-  <g transform="translate(370,0)">
-    <text class="lbl-hi" x="0" y="12">PARALLEL &#8212; at the load</text>
+  <text class="lbl" x="0" y="142">R<tspan dy="2" font-size="8">s</tspan><tspan dy="-2"> + R</tspan><tspan dy="2" font-size="8">driver</tspan><tspan dy="-2"> = Z&#8320;</tspan></text>
+  <text class="lbl" x="0" y="157">no DC power &#183; far-end loads only</text>
+</svg>
+<svg viewBox="-6 -8 332 170" style="--w:332;--k:1.02" role="img" aria-label="Parallel termination: a resistor to ground at the load.">
+  <text class="lbl-hi" x="0" y="12">PARALLEL &#8212; at the load</text>
     <path class="copper" d="M6,54 L30,68 L6,82 Z"/>
     <path class="edge" d="M30,68 L46,68"/>
     <path class="edge" d="M46,68 L92,68"/>
     <path d="M92,68 L236,68" stroke="var(--signal)" stroke-width="3" fill="none"/>
     <text class="lbl" x="164" y="60" text-anchor="middle">Z&#8320; = 50 &#937;</text>
     <path class="edge" d="M236,68 L266,68"/><path class="copper" d="M266,54 L290,68 L266,82 Z"/><path class="edge" d="M248,68 L248,86"/><rect class="edge" x="236" y="86" width="24" height="28" fill="var(--surface-2)"/><text class="lbl-ref" x="266" y="102">Z&#8320;</text><path class="edge" d="M248,114 m0,0 l0,9 m-8,0 l16,0 m-11,4 l6,0" fill="none"/>
-    <text class="lbl" x="0" y="128">&#915;&#8343; &#8594; 0 &#183; burns V&#8343;&#178;/Z&#8320; while high &#183; divider: V&#8347;&#183;R&#8343;/(R&#8347;+R&#8343;)</text>
-  </g>
-  <g transform="translate(0,178)">
-    <text class="lbl-hi" x="0" y="12">THEVENIN &#8212; split, biased</text>
+  <text class="lbl" x="0" y="142">&#915;&#8343; &#8594; 0 &#183; burns V&#8343;&#178;/Z&#8320; while high</text>
+  <text class="lbl" x="0" y="157">divider: V&#8347;&#183;R&#8343;/(R&#8347;+R&#8343;)</text>
+</svg>
+<svg viewBox="-6 -8 332 170" style="--w:332;--k:1.02" role="img" aria-label="Thevenin termination: a pair of resistors at the load, one to the supply and one to ground.">
+  <text class="lbl-hi" x="0" y="12">THEVENIN &#8212; split, biased</text>
     <path class="copper" d="M6,54 L30,68 L6,82 Z"/>
     <path class="edge" d="M30,68 L46,68"/>
     <path class="edge" d="M46,68 L92,68"/>
     <path d="M92,68 L236,68" stroke="var(--signal)" stroke-width="3" fill="none"/>
     <text class="lbl" x="164" y="60" text-anchor="middle">Z&#8320; = 50 &#937;</text>
     <path class="edge" d="M236,68 L266,68"/><path class="copper" d="M266,54 L290,68 L266,82 Z"/><path class="edge" d="M248,68 L248,50"/><rect class="edge" x="236" y="22" width="24" height="28" fill="var(--surface-2)"/><path class="edge" d="M248,22 L248,12 m-8,0 l16,0"/><text class="lbl-ref" x="266" y="38">R&#8321;</text><text class="lbl" x="248" y="6" text-anchor="middle">V<tspan dy="2" font-size="8">DD</tspan></text><path class="edge" d="M248,68 L248,86"/><rect class="edge" x="236" y="86" width="24" height="28" fill="var(--surface-2)"/><text class="lbl-ref" x="266" y="102">R&#8322;</text><path class="edge" d="M248,114 m0,0 l0,9 m-8,0 l16,0 m-11,4 l6,0" fill="none"/>
-    <text class="lbl" x="0" y="128">R&#8321;&#8741;R&#8322; = Z&#8320; &#183; draws current in both states &#183; legacy DDR C/A</text>
-  </g>
-  <g transform="translate(370,178)">
-    <text class="lbl-hi" x="0" y="12">ON-DIE &#8212; inside the receiver</text>
+  <text class="lbl" x="0" y="142">R&#8321;&#8741;R&#8322; = Z&#8320; &#183; draws current in both states</text>
+  <text class="lbl" x="0" y="157">legacy DDR C/A</text>
+</svg>
+<svg viewBox="-6 -8 332 170" style="--w:332;--k:1.02" role="img" aria-label="On-die termination: the resistor sits inside the receiver.">
+  <text class="lbl-hi" x="0" y="12">ON-DIE &#8212; inside the receiver</text>
     <path class="copper" d="M6,54 L30,68 L6,82 Z"/>
     <path class="edge" d="M30,68 L46,68"/>
     <path class="edge" d="M46,68 L92,68"/>
     <path d="M92,68 L236,68" stroke="var(--signal)" stroke-width="3" fill="none"/>
     <text class="lbl" x="164" y="60" text-anchor="middle">Z&#8320; = 50 &#937;</text>
     <path class="edge" d="M236,68 L246,68"/><rect x="246" y="34" width="72" height="72" rx="2" fill="var(--surface-2)" stroke="var(--signal)" stroke-dasharray="3 3"/><text class="lbl-sig" x="282" y="28" text-anchor="middle">receiver die</text><path class="copper" d="M288,54 L310,68 L288,82 Z"/><path class="edge" d="M260,68 L260,82"/><rect class="copper-2" x="252" y="82" width="16" height="16" rx="1"/><text class="lbl-ref" x="228" y="94" text-anchor="end">ODT</text>
-    <text class="lbl" x="0" y="128">no stub &#183; value trained at runtime &#183; per burst in memory</text>
-  </g>
-</svg></div>
+  <text class="lbl" x="0" y="142">no stub &#183; value trained at runtime</text>
+  <text class="lbl" x="0" y="157">per burst in memory</text>
+</svg>
+</div>
     <figcaption><b>Every scheme is the same idea in different packaging.</b> A reflection needs two mismatched ends to keep bouncing, so killing either coefficient is enough &#8212; and the choice between them is almost never about signal quality. <b>Series</b> costs one resistor and no DC current, but the far end is deliberately left unmatched, so anything tapped off the middle sees half amplitude for a round trip. <b>Parallel</b> and <b>Thevenin</b> both draw real current, which is why they disappeared from anything battery-powered. <b>On-die</b> wins on the thing the drawings make obvious: every board-mounted resistor sits a via and a stub away from the actual receiver, and at 8533 MT/s that parasitic inductance undoes most of what the termination was for. Putting it inside the pad removes the stub &#8212; and lets a memory controller switch it on only during a burst.</figcaption>
   </figure>
 

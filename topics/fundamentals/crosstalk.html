@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/fundamentals/crosstalk.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -232,10 +232,12 @@
     </div>
 
     <p>
-      The levers, in the order they are worth pulling: increase spacing (coupling falls roughly with
-      the square of separation, so 3× trace width buys most of what is available), move the pair
-      closer to its reference plane — halving the dielectric height roughly quarters the coupling —
-      reduce the coupled length, or bury the run. Spacing and a closer plane cut both NEXT and FEXT;
+      The levers, in the order they are worth pulling: increase spacing (once the traces are a few
+      heights apart, coupling falls roughly with the square of separation, so 3× trace width buys
+      most of what is available), move the pair
+      closer to its reference plane (once the traces are at least three heights apart, halving the
+      height roughly quarters the coupling; closer together it helps less), reduce the coupled
+      length, or bury the run. Spacing and a closer plane cut both NEXT and FEXT;
       a shorter run cuts FEXT, but only cuts NEXT once the run&#8217;s delay is shorter than about
       half the rise time. Guard traces are a distant last resort and are actively harmful unless
       stitched to ground densely along their whole length.
@@ -319,16 +321,17 @@
     </p>
 
     <p>
-      <strong>First, spacing.</strong> Coupling falls roughly with the square of separation, so the
-      first doubling buys most of what is available. Three times the trace width between centres is
+      <strong>First, spacing.</strong> Once the traces are a few heights apart, coupling falls roughly
+      with the square of separation, and more slowly when they are closer than that. The first doubling buys most of what is available. Three times the trace width between centres is
       the usual starting rule, and going beyond about five buys very little. This is the cheapest
       effective fix when the required spacing fits the routing constraints.
     </p>
 
     <p>
-      <strong>Second, get closer to the reference plane.</strong> Halving the dielectric height
-      roughly quarters the coupling, because the field that would have reached the neighbour
-      terminates on the plane instead. It also halves the trace width needed for the same
+      <strong>Second, get closer to the reference plane.</strong> The field that would have reached
+      the neighbour then ends on the plane instead. Once the traces are at least three heights apart,
+      centre to centre, halving the height roughly quarters the coupling. Closer together it helps
+      less: at one height apart, halving it cuts the coupling about 2.3 times. It also halves the trace width needed for the same
       impedance, which gives back some of the space spacing cost you. This is a stackup decision
       and often a better one than a routing decision.
     </p>
@@ -493,6 +496,7 @@
       <h2 class="section-rule"><span>Sources</span></h2>
       <ul class="sources__list">
       <li><a href="https://iconnect007.com/article/65583/beyond-design-a-new-slant-on-matchedlength-routing/65586/design" target="_blank" rel="noopener">Olney, iConnect007 — matched-length routing (2012)</a> <span class="src__for">C-269</span></li>
+      <li><a href="https://learnemc.com/magnetic-field-coupling" target="_blank" rel="noopener">LearnEMC — magnetic field coupling</a> <span class="src__for">C-299</span></li>
       </ul>
       <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
     </section>

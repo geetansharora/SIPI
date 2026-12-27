@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/power-integrity/what-is-the-pdn.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -69,22 +69,55 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>From regulator to transistor &#183; five stages, four fences</span></div>
-    <div class="figure__body"><svg viewBox="-4 24 720 190" role="img" aria-label="The power delivery chain from regulator to die: five stages separated by series inductance, each owning a band of frequencies, with a note that nothing on the board reaches above a few hundred megahertz.">
-  <rect class="edge" x="0" y="46" width="104" height="44" rx="2" fill="var(--surface-2)"/><text class="lbl-hi" x="52.0" y="64" text-anchor="middle">VRM</text><text class="lbl" x="52.0" y="78" text-anchor="middle">regulator</text><path class="edge" d="M104,68 l6,0 q4,-9 8,0 q4,-9 8,0 q4,-9 8,0 l6,0" fill="none"/><text class="lbl-ref" x="122" y="52" text-anchor="middle">L</text>
-  <rect class="edge" x="140" y="46" width="104" height="44" rx="2" fill="var(--surface-2)"/><text class="lbl-hi" x="192.0" y="64" text-anchor="middle">bulk caps</text><text class="lbl" x="192.0" y="78" text-anchor="middle">100 µF</text><path class="edge" d="M244,68 l6,0 q4,-9 8,0 q4,-9 8,0 q4,-9 8,0 l6,0" fill="none"/><text class="lbl-ref" x="262" y="52" text-anchor="middle">L</text>
-  <rect class="edge" x="280" y="46" width="104" height="44" rx="2" fill="var(--surface-2)"/><text class="lbl-hi" x="332.0" y="64" text-anchor="middle">board ceramics</text><text class="lbl" x="332.0" y="78" text-anchor="middle">100 nF</text><path class="edge" d="M384,68 l6,0 q4,-9 8,0 q4,-9 8,0 q4,-9 8,0 l6,0" fill="none"/><text class="lbl-ref" x="402" y="52" text-anchor="middle">L</text>
-  <rect class="edge" x="420" y="46" width="104" height="44" rx="2" fill="var(--surface-2)"/><text class="lbl-hi" x="472.0" y="64" text-anchor="middle">package</text><text class="lbl" x="472.0" y="78" text-anchor="middle">caps + planes</text><path class="edge" d="M524,68 l6,0 q4,-9 8,0 q4,-9 8,0 q4,-9 8,0 l6,0" fill="none"/><text class="lbl-ref" x="542" y="52" text-anchor="middle">L</text>
-  <rect class="edge" x="560" y="46" width="104" height="44" rx="2" fill="var(--surface-2)"/><text class="lbl-hi" x="612.0" y="64" text-anchor="middle">on-die C</text><text class="lbl" x="612.0" y="78" text-anchor="middle">silicon</text>
-  <rect x="0" y="122" width="104" height="16" rx="2" fill="var(--signal)" opacity=".20"/><text class="lbl-sig" x="52.0" y="134" text-anchor="middle">DC&#8211;100 kHz</text><text class="lbl" x="52.0" y="154" text-anchor="middle">loop bandwidth</text>
-  <rect x="140" y="122" width="104" height="16" rx="2" fill="var(--signal)" opacity=".20"/><text class="lbl-sig" x="192.0" y="134" text-anchor="middle">100 kHz&#8211;1 MHz</text><text class="lbl" x="192.0" y="154" text-anchor="middle">ESR, then ESL</text>
-  <rect x="280" y="122" width="104" height="16" rx="2" fill="var(--signal)" opacity=".20"/><text class="lbl-sig" x="332.0" y="134" text-anchor="middle">1 MHz&#8211;100 MHz</text><text class="lbl" x="332.0" y="154" text-anchor="middle">mounting inductance</text>
-  <rect x="420" y="122" width="104" height="16" rx="2" fill="var(--signal)" opacity=".20"/><text class="lbl-sig" x="472.0" y="134" text-anchor="middle">100 MHz&#8211;~500 MHz</text><text class="lbl" x="472.0" y="154" text-anchor="middle">package inductance</text>
-  <rect x="560" y="122" width="104" height="16" rx="2" fill="var(--signal)" opacity=".20"/><text class="lbl-sig" x="612.0" y="134" text-anchor="middle">above&#8211;that</text><text class="lbl" x="612.0" y="154" text-anchor="middle">silicon area</text>
-  <path class="edge dash" d="M402,36 L402,178" stroke="var(--alarm)"/>
-  <text class="lbl-bad" x="398" y="34" text-anchor="end">nothing left of here reaches the die fast enough</text>
-  <text class="lbl" x="0" y="196">each L is the fence: balls, vias, bumps, plane spreading</text>
-  <text class="lbl-sig" x="716" y="196" text-anchor="end">V(f) = I(f) &#215; Z(f)</text>
-</svg></div>
+    <div class="figure__flow">
+<svg viewBox="-2 0 268 366" style="--w:268;--k:1.35" role="img" aria-label="The power delivery chain from regulator to die: five stages separated by series inductance, each owning a band of frequencies, with a line above which nothing reaches the die fast enough.">
+  <rect class="edge" x="0" y="2" width="112" height="40" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="56" y="19" text-anchor="middle">VRM</text>
+  <text class="lbl" x="56" y="33" text-anchor="middle">regulator</text>
+  <rect x="140" y="5" width="122" height="17" rx="2" fill="var(--signal)" opacity="0.2"/>
+  <text class="lbl-sig" x="201" y="17" text-anchor="middle">DC&#8211;100 kHz</text>
+  <text class="lbl" x="201" y="36" text-anchor="middle">loop bandwidth</text>
+  <path class="edge" d="M56,42 l0,6 q9,4 0,8 q9,4 0,8 q9,4 0,8 l0,6" fill="none"/>
+  <text class="lbl-ref" x="38" y="63">L</text>
+  <rect class="edge" x="0" y="78" width="112" height="40" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="56" y="95" text-anchor="middle">bulk caps</text>
+  <text class="lbl" x="56" y="109" text-anchor="middle">100 &#181;F</text>
+  <rect x="140" y="81" width="122" height="17" rx="2" fill="var(--signal)" opacity="0.2"/>
+  <text class="lbl-sig" x="201" y="93" text-anchor="middle">100 kHz&#8211;1 MHz</text>
+  <text class="lbl" x="201" y="112" text-anchor="middle">ESR, then ESL</text>
+  <path class="edge" d="M56,118 l0,6 q9,4 0,8 q9,4 0,8 q9,4 0,8 l0,6" fill="none"/>
+  <text class="lbl-ref" x="38" y="139">L</text>
+  <rect class="edge" x="0" y="154" width="112" height="40" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="56" y="171" text-anchor="middle">board ceramics</text>
+  <text class="lbl" x="56" y="185" text-anchor="middle">100 nF</text>
+  <rect x="140" y="157" width="122" height="17" rx="2" fill="var(--signal)" opacity="0.2"/>
+  <text class="lbl-sig" x="201" y="169" text-anchor="middle">1 MHz&#8211;100 MHz</text>
+  <text class="lbl" x="201" y="188" text-anchor="middle">mounting inductance</text>
+  <path class="edge" d="M56,194 l0,15 q9,4 0,8 q9,4 0,8 q9,4 0,8 l0,15" fill="none"/>
+  <text class="lbl-ref" x="38" y="210">L</text>
+  <path class="edge dash" d="M0,221 L262,221" stroke="var(--alarm)"/>
+  <text class="lbl-bad" x="72" y="214">nothing above this line reaches</text>
+  <text class="lbl-bad" x="72" y="236">the die fast enough</text>
+  <rect class="edge" x="0" y="248" width="112" height="40" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="56" y="265" text-anchor="middle">package</text>
+  <text class="lbl" x="56" y="279" text-anchor="middle">caps + planes</text>
+  <rect x="140" y="251" width="122" height="17" rx="2" fill="var(--signal)" opacity="0.2"/>
+  <text class="lbl-sig" x="201" y="263" text-anchor="middle">100 MHz&#8211;~500 MHz</text>
+  <text class="lbl" x="201" y="282" text-anchor="middle">package inductance</text>
+  <path class="edge" d="M56,288 l0,6 q9,4 0,8 q9,4 0,8 q9,4 0,8 l0,6" fill="none"/>
+  <text class="lbl-ref" x="38" y="309">L</text>
+  <rect class="edge" x="0" y="324" width="112" height="40" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="56" y="341" text-anchor="middle">on-die C</text>
+  <text class="lbl" x="56" y="355" text-anchor="middle">silicon</text>
+  <rect x="140" y="327" width="122" height="17" rx="2" fill="var(--signal)" opacity="0.2"/>
+  <text class="lbl-sig" x="201" y="339" text-anchor="middle">above that</text>
+  <text class="lbl" x="201" y="358" text-anchor="middle">silicon area</text>
+</svg>
+<div class="figure__aside">
+<p class="figure__line">each L is the fence: balls, vias, bumps, plane spreading</p>
+<p class="figure__line figure__line--sig">V(f) = I(f) &#215; Z(f)</p>
+</div>
+</div>
     <figcaption><b>The PDN is an impedance, not a supply.</b> A digital circuit draws a broadband transient, and the wobble on the rail is that current multiplied by whatever the network presents at each frequency. What makes it hard is that Z(f) is built from physically separate hardware handing off from one stage to the next &#8212; and every handoff is a series inductance. Read the bands as ceilings rather than assignments: each stage stops working where its own inductance takes over, and past that the next stage down is on its own. The blunt corollary is marked in red. A first-droop problem &#8212; nanoseconds, roughly 50 to 200&#160;MHz depending on the package and the die &#8212; cannot be fixed by a board capacitor, however many you add or however close they sit. The charge physically cannot get there in time.</figcaption>
   </figure>
 

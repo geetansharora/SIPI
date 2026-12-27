@@ -25,13 +25,13 @@ HTTP, and it hides itself when it cannot fetch `topics.json`.
 | | |
 |---|---|
 | Topic pages | **83**, all `live`, each with a `deeper` section and its own review date |
-| Words | 207201; median 2381 per page |
+| Words | 208052; median 2381 per page |
 | Interactive panels | **66**, including four labs and twelve calculators |
-| SVG figures | 117 |
-| Arithmetic claims checked | **875** across 62 pages (`check-numbers.py`) |
+| SVG figures | 145 |
+| Arithmetic claims checked | **877** across 62 pages (`check-numbers.py`) |
 | Model assertions | **1567** (`check-models.js`), with **0 claims pending** |
 | Mutation coverage | **137 of 137** known defects have an assertion that provably catches them (`mutate.js`). This is regression coverage for defects already found, not a measure of what the gates would catch in general |
-| Specification claims | **304 tracked: 174 verified, 129 scoped, 1 awaiting a primary source** | <!-- generated from docs/claims.json -->
+| Specification claims | **308 tracked: 178 verified, 129 scoped, 1 awaiting a primary source** | <!-- generated from docs/claims.json -->
 
 ## How it is checked
 

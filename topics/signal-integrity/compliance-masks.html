@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/signal-integrity/compliance-masks.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -67,44 +67,44 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>One polygon, and the four places you could hold it up</span></div>
-    <div class="figure__body"><svg viewBox="-4 16 700 270" role="img" aria-label="An eye with a hexagonal compliance mask in its centre, alongside four different measurement points along a link, each of which produces a different picture of the same signal.">
-  <g transform="translate(0,30)">
-    <text class="lbl-hi" x="0" y="0">the mask is a keep-out, not a target</text>
-    <rect class="edge" x="0" y="14" width="270" height="160" fill="var(--surface-2)" opacity=".4"/>
-    <path d="M8,26 C60,26 78,86 135,86 C192,86 210,26 262,26" class="flow" opacity=".55"/>
-    <path d="M8,162 C60,162 78,86 135,86 C192,86 210,162 262,162" class="flow" opacity=".55"/>
-    <path d="M8,26 C60,26 78,86 135,86 C192,86 210,162 262,162" class="flow" opacity=".55"/>
-    <path d="M8,162 C60,162 78,86 135,86 C192,86 210,26 262,26" class="flow" opacity=".55"/>
-    <path d="M96,86 L118,56 L152,56 L174,86 L152,116 L118,116 Z" fill="var(--alarm)" opacity=".22" stroke="var(--alarm)"/>
-    <text class="lbl-bad" x="135" y="90" text-anchor="middle">no trace here</text>
-    <path class="edge" d="M118,132 L152,132" stroke="var(--reflect)"/>
-    <text class="lbl-ref" x="135" y="148" text-anchor="middle">width = timing</text>
-    <path class="edge" d="M186,56 L186,116" stroke="var(--reflect)"/>
-    <text class="lbl-ref" x="192" y="88">height = amplitude</text>
-    <text class="lbl" x="0" y="190">sloped corners encode the trade between them</text>
-  </g>
-
-  <g transform="translate(330,30)">
-    <text class="lbl-hi" x="0" y="0">&#8230;and where you measure is half the spec</text>
-    <g class="tick"><path d="M10,46 L330,46"/></g>
-    <circle cx="20" cy="46" r="6" fill="var(--signal)"/>
-    <circle cx="120" cy="46" r="6" fill="var(--signal)"/>
-    <circle cx="230" cy="46" r="6" fill="var(--signal)"/>
-    <circle cx="320" cy="46" r="6" fill="var(--signal)"/>
-    <text class="lbl" x="20" y="34" text-anchor="middle">Tx pin</text>
-    <text class="lbl" x="120" y="34" text-anchor="middle">after ref channel</text>
-    <text class="lbl" x="230" y="34" text-anchor="middle">Rx pad</text>
-    <text class="lbl" x="320" y="34" text-anchor="middle">after Rx EQ</text>
-    <text class="lbl-sig" x="20" y="70" text-anchor="middle">wide open</text>
-    <text class="lbl-sig" x="120" y="70" text-anchor="middle">Tx mask here</text>
-    <text class="lbl-bad" x="230" y="70" text-anchor="middle">often closed</text>
-    <text class="lbl-sig" x="320" y="70" text-anchor="middle">Rx mask here</text>
-    <text class="lbl" x="0" y="106">a closed eye at the pad is not a failure —</text>
-    <text class="lbl" x="0" y="122">it is why the receiver has a DFE</text>
-    <text class="lbl-bad" x="0" y="152">and the mask is judged against the 1e−12</text>
-    <text class="lbl-bad" x="0" y="168">contour, not the traces a scope drew</text>
-  </g>
-</svg></div>
+    <div class="figure__flow">
+<svg viewBox="-1 2 304 188" style="--w:304" role="img" aria-label="An open eye with a hexagonal compliance mask in the middle of the opening, clear of every trace. Its width is the timing requirement and its height the amplitude requirement.">
+  <text class="lbl-hi" x="0" y="14">the mask is a keep-out, not a target</text>
+  <rect class="edge" x="0" y="22" width="300" height="144" fill="var(--surface-2)" opacity=".4"/>
+  <path d="M4,34 L296,34" class="flow" opacity=".55"/>
+  <path d="M4,154 L296,154" class="flow" opacity=".55"/>
+  <path d="M4,34 L10,34 C28,34 32,154 50,154 L250,154 C268,154 272,34 290,34 L296,34" class="flow" opacity=".55"/>
+  <path d="M4,154 L10,154 C28,154 32,34 50,34 L250,34 C268,34 272,154 290,154 L296,154" class="flow" opacity=".55"/>
+  <path d="M105,94 L129,64 L171,64 L195,94 L171,124 L129,124 Z" fill="var(--alarm)" opacity=".22" stroke="var(--alarm)"/>
+  <text class="lbl-bad" x="150" y="98" text-anchor="middle">no trace here</text>
+  <path d="M105,131 L195,131" stroke="var(--reflect)" fill="none"/>
+  <text class="lbl-ref" x="150" y="145" text-anchor="middle">width = timing</text>
+  <path d="M202,64 L202,124" stroke="var(--reflect)" fill="none"/>
+  <text class="lbl-ref" x="207" y="91">height =</text>
+  <text class="lbl-ref" x="207" y="104">amplitude</text>
+  <text class="lbl" x="0" y="182">sloped corners encode the trade between them</text>
+</svg>
+<svg viewBox="-1 2 343 188" style="--w:343" role="img" aria-label="Four measurement points along a link: the transmitter pin, after the reference channel, the receiver pad where the eye is often closed, and after receiver equalisation.">
+  <text class="lbl-hi" x="0" y="14">&#8230;and where you measure is half the spec</text>
+  <g class="tick"><path d="M28,60 L304,60"/></g>
+  <circle cx="28" cy="60" r="6" fill="var(--signal)"/>
+  <text class="lbl" x="28" y="46" text-anchor="middle">Tx pin</text>
+  <text class="lbl-sig" x="28" y="82" text-anchor="middle">wide open</text>
+  <circle cx="122" cy="60" r="6" fill="var(--signal)"/>
+  <text class="lbl" x="122" y="46" text-anchor="middle">after ref channel</text>
+  <text class="lbl-sig" x="122" y="82" text-anchor="middle">Tx mask here</text>
+  <circle cx="220" cy="60" r="6" fill="var(--signal)"/>
+  <text class="lbl" x="220" y="46" text-anchor="middle">Rx pad</text>
+  <text class="lbl-bad" x="220" y="82" text-anchor="middle">often closed</text>
+  <circle cx="304" cy="60" r="6" fill="var(--signal)"/>
+  <text class="lbl" x="304" y="46" text-anchor="middle">after Rx EQ</text>
+  <text class="lbl-sig" x="304" y="82" text-anchor="middle">Rx mask here</text>
+  <text class="lbl" x="0" y="116">a closed eye at the pad is not a failure &#8212;</text>
+  <text class="lbl" x="0" y="131">it is why the receiver has a DFE</text>
+  <text class="lbl-bad" x="0" y="158">and the mask is judged against the 1e&#8722;12</text>
+  <text class="lbl-bad" x="0" y="173">contour, not the traces a scope drew</text>
+</svg>
+</div>
     <figcaption><b>A mask compresses a multi-dimensional requirement into one binary test</b>, which is its great virtue and the source of every argument about it. A receiver needs enough voltage to resolve a level and enough time to sample it, and the two trade against each other &#8212; so the polygon's width is the timing requirement, its height the amplitude requirement, and its sloped corners the acceptable exchange. &ldquo;Does it meet the mask?&rdquo; is not answerable without saying <em>where</em>, and through what. Modern serial standards deliberately permit a fully closed eye at the receiver pad, because the DFE is expected to open it. A mask quoted without its reference point and reference equaliser is not a specification. And a mask is normally evaluated against a <b>statistical</b> eye &#8212; contours of constant probability &#8212; at the 10<sup>&#8722;12</sup> contour specifically. Which is why a link can visibly clear the mask on a scope and still fail: the visible eye is the 10<sup>&#8722;6</sup> contour, and the one being judged is six decades further out.</figcaption>
   </figure>
 

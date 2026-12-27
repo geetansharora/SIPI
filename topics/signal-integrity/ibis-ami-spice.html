@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/signal-integrity/ibis-ami-spice.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,21 +68,43 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Three levels of buffer model &#183; and the two AMI entry points</span></div>
-    <div class="figure__body"><svg viewBox="-4 20 660 250" role="img" aria-label="Three levels of buffer model side by side — IBIS, IBIS-AMI and transistor-level SPICE — with what each represents and what it omits.">
-  <text class="lbl" x="0" y="38">accuracy &#8594; &#183; runtime &#8594; &#183; how much silicon IP it exposes &#8594;</text>
-  <rect class="edge" x="0" y="46" width="200" height="134" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="12" y="68">IBIS</text><text class="lbl-sig" x="188" y="68" text-anchor="end">fast</text><text class="lbl-sig" x="12" y="92">&#10003; V-I and V-T curves</text><text class="lbl-sig" x="12" y="108">&#10003; package parasitics</text><text class="lbl-sig" x="12" y="124">&#10003; die capacitance</text><text class="lbl" x="12" y="140">&#8212; no equalisation at all</text>
-  <rect class="edge" x="228" y="46" width="200" height="134" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="240" y="68">IBIS-AMI</text><text class="lbl-ref" x="416" y="68" text-anchor="end">workable</text><text class="lbl-sig" x="240" y="92">&#10003; everything IBIS has</text><text class="lbl-sig" x="240" y="108">&#10003; FFE / CTLE / DFE</text><text class="lbl-sig" x="240" y="124">&#10003; CDR behaviour</text><text class="lbl" x="240" y="140">&#8212; compiled — opaque</text>
-  <rect class="edge" x="456" y="46" width="200" height="134" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="468" y="68">SPICE</text><text class="lbl-bad" x="644" y="68" text-anchor="end">slow</text><text class="lbl-sig" x="468" y="92">&#10003; the actual circuit</text><text class="lbl-sig" x="468" y="108">&#10003; every non-linearity</text><text class="lbl" x="468" y="124">&#8212; orders slower</text><text class="lbl" x="468" y="140">&#8212; usually encrypted</text>
-  <g transform="translate(0,214)">
-    <rect class="edge" x="228" y="0" width="200" height="42" rx="3" fill="none" stroke="var(--signal)" stroke-dasharray="3 3"/>
-    <text class="lbl-sig" x="238" y="16">Init &#8594; LTI impulse response</text>
-    <text class="lbl-sig" x="238" y="32">GetWave &#8594; time domain, non-linear</text>
-    <text class="lbl" x="0" y="24">which one a model implements</text>
-    <text class="lbl" x="0" y="40">decides which flows you can run</text>
-    <text class="lbl-bad" x="656" y="24" text-anchor="end">check package parasitics are not counted twice</text>
-    <text class="lbl-bad" x="656" y="40" text-anchor="end">— by IBIS and by the extracted S-parameters</text>
-  </g>
-</svg></div>
+    <div class="figure__flow">
+<p class="figure__line">accuracy &#8594; &#183; runtime &#8594; &#183; how much silicon IP it exposes &#8594;</p>
+<svg viewBox="-1 45 212 108" style="--w:212" role="img" aria-label="IBIS: fast; V-I and V-T curves, package parasitics and die capacitance, but no equalisation.">
+  <rect class="edge" x="0" y="46" width="210" height="106" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="68">IBIS</text>
+  <text class="lbl-sig" x="198" y="68" text-anchor="end">fast</text>
+  <text class="lbl-sig" x="12" y="90">&#10003; V-I and V-T curves</text>
+  <text class="lbl-sig" x="12" y="106">&#10003; package parasitics</text>
+  <text class="lbl-sig" x="12" y="122">&#10003; die capacitance</text>
+  <text class="lbl" x="12" y="138">&#8212; no equalisation at all</text>
+</svg>
+<svg viewBox="-1 45 212 108" style="--w:212" role="img" aria-label="IBIS-AMI: workable; everything IBIS has plus FFE, CTLE, DFE and CDR behaviour, but compiled and opaque.">
+  <rect class="edge" x="0" y="46" width="210" height="106" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="68">IBIS-AMI</text>
+  <text class="lbl-ref" x="198" y="68" text-anchor="end">workable</text>
+  <text class="lbl-sig" x="12" y="90">&#10003; everything IBIS has</text>
+  <text class="lbl-sig" x="12" y="106">&#10003; FFE / CTLE / DFE</text>
+  <text class="lbl-sig" x="12" y="122">&#10003; CDR behaviour</text>
+  <text class="lbl" x="12" y="138">&#8212; compiled &#8212; opaque</text>
+</svg>
+<svg viewBox="-1 45 212 108" style="--w:212" role="img" aria-label="Transistor-level SPICE: slow; the actual circuit with every non-linearity, but orders slower and usually encrypted.">
+  <rect class="edge" x="0" y="46" width="210" height="106" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="12" y="68">SPICE</text>
+  <text class="lbl-bad" x="198" y="68" text-anchor="end">slow</text>
+  <text class="lbl-sig" x="12" y="90">&#10003; the actual circuit</text>
+  <text class="lbl-sig" x="12" y="106">&#10003; every non-linearity</text>
+  <text class="lbl" x="12" y="122">&#8212; orders slower</text>
+  <text class="lbl" x="12" y="138">&#8212; usually encrypted</text>
+</svg>
+<svg viewBox="-1 0 222 46" style="--w:222;--k:1.2" role="img" aria-label="The two AMI entry points: Init works on an LTI impulse response, GetWave works in the time domain and can be non-linear.">
+  <rect class="edge" x="0" y="1" width="220" height="42" rx="3" fill="none" stroke="var(--signal)" stroke-dasharray="3 3"/>
+  <text class="lbl-sig" x="10" y="18">Init &#8594; LTI impulse response</text>
+  <text class="lbl-sig" x="10" y="34">GetWave &#8594; time domain, non-linear</text>
+</svg>
+<p class="figure__line">which one a model implements decides which flows you can run</p>
+<p class="figure__line figure__line--bad">check package parasitics are not counted twice &#8212; by IBIS and by the extracted S-parameters</p>
+</div>
     <figcaption><b>A buffer model trades accuracy for runtime and for how much silicon IP it exposes.</b> IBIS describes the analogue front end behaviourally and has no concept of equalisation at all. IBIS-AMI adds the transmitter and receiver algorithms as compiled libraries &#8212; which is what makes modern serial-link simulation possible, because the equalisation <em>is</em> most of the link and no vendor will publish it in readable form. The two AMI entry points are the whole design. <code>Init</code> takes the channel's impulse response and returns a modified one &#8212; a purely LTI operation, which is exactly what a statistical flow needs. <code>GetWave</code> processes a real waveform and can be as non-linear as it likes, which is what a time-domain flow needs. What a model's flags declare it will <em>do</em> — whether Init returns a modified impulse response, and whether the waveform path is used — is what decides which simulations you can run, so check the flags rather than inferring from the entry points.</figcaption>
   </figure>
 

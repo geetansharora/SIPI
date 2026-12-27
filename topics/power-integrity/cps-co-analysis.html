@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/power-integrity/cps-co-analysis.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,39 +68,35 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Why the models have to be joined</span></div>
-    <div class="figure__body"><svg viewBox="-4 20 700 230" role="img" aria-label="Three models — die, package and board — shown side by side with the impedance peaks that live at the two boundaries between them, and a note that a model stopping at a boundary cannot contain that boundary's resonance.">
-  <rect class="edge" x="0" y="52" width="180" height="92" rx="3" fill="var(--surface-2)"/>
-  <text class="lbl-hi" x="90" y="72" text-anchor="middle">DIE — chip power model</text>
-  <text class="lbl" x="90" y="90" text-anchor="middle">on-die C · grid R</text>
-  <text class="lbl" x="90" y="106" text-anchor="middle">current profiles · bump map</text>
-  <text class="lbl-bad" x="90" y="130" text-anchor="middle">arrives last, trusted least</text>
-
-  <rect class="edge" x="256" y="52" width="180" height="92" rx="3" fill="var(--surface-2)"/>
-  <text class="lbl-hi" x="346" y="72" text-anchor="middle">PACKAGE</text>
-  <text class="lbl" x="346" y="90" text-anchor="middle">bumps · planes · caps</text>
-  <text class="lbl" x="346" y="106" text-anchor="middle">balls</text>
-
-  <rect class="edge" x="512" y="52" width="180" height="92" rx="3" fill="var(--surface-2)"/>
-  <text class="lbl-hi" x="602" y="72" text-anchor="middle">BOARD</text>
-  <text class="lbl" x="602" y="90" text-anchor="middle">planes · ceramics</text>
-  <text class="lbl" x="602" y="106" text-anchor="middle">bulk · VRM</text>
-
-  <path class="flow-bad" d="M180,98 L256,98"/>
-  <path class="flow-bad" d="M436,98 L512,98"/>
-  <circle cx="218" cy="98" r="13" fill="var(--alarm)" opacity=".22"/>
-  <circle cx="474" cy="98" r="13" fill="var(--alarm)" opacity=".22"/>
-  <text class="lbl-bad" x="218" y="168" text-anchor="middle">first-droop peak</text>
-  <text class="lbl" x="218" y="182" text-anchor="middle">package L × on-die C</text>
-  <text class="lbl" x="218" y="196" text-anchor="middle">about 50–200 MHz</text>
-  <text class="lbl-bad" x="474" y="168" text-anchor="middle">second peak</text>
-  <text class="lbl" x="474" y="182" text-anchor="middle">board C × package L</text>
-  <text class="lbl" x="474" y="196" text-anchor="middle">tens of MHz</text>
-
-  <path class="edge dash" d="M218,112 L218,156" stroke="var(--alarm)"/>
-  <path class="edge dash" d="M474,112 L474,156" stroke="var(--alarm)"/>
-  <text class="lbl-hi" x="346" y="228" text-anchor="middle">every peak lives at a boundary — so a model that stops at one cannot contain it</text>
-  <text class="lbl" x="346" y="42" text-anchor="middle">terminate any of these in a guess and you have guessed the answer</text>
-</svg></div>
+    <div class="figure__flow">
+<p class="figure__line">terminate any of these in a guess and you have guessed the answer</p>
+<svg viewBox="0 0 238 280" style="--w:238;--k:1.35" role="img" aria-label="Three models, die, package and board, with the impedance peaks that live at the two boundaries between them.">
+  <rect class="edge" x="1" y="1" width="236" height="78" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="119" y="19" text-anchor="middle">DIE &#8212; chip power model</text>
+  <text class="lbl" x="119" y="36" text-anchor="middle">on-die C &#183; grid R</text>
+  <text class="lbl" x="119" y="51" text-anchor="middle">current profiles &#183; bump map</text>
+  <text class="lbl-bad" x="119" y="69" text-anchor="middle">arrives last, trusted least</text>
+  <path class="flow-bad" d="M40,79 L40,133"/>
+  <circle cx="40" cy="106" r="12" fill="var(--alarm)" opacity=".22"/>
+  <text class="lbl-bad" x="62" y="95">first-droop peak</text>
+  <text class="lbl" x="62" y="109">package L &#215; on-die C</text>
+  <text class="lbl" x="62" y="123">about 50&#8211;200 MHz</text>
+  <rect class="edge" x="1" y="133" width="236" height="46" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="119" y="152" text-anchor="middle">PACKAGE</text>
+  <text class="lbl" x="119" y="168" text-anchor="middle">bumps &#183; planes &#183; caps &#183; balls</text>
+  <path class="flow-bad" d="M40,179 L40,233"/>
+  <circle cx="40" cy="206" r="12" fill="var(--alarm)" opacity=".22"/>
+  <text class="lbl-bad" x="62" y="195">second peak</text>
+  <text class="lbl" x="62" y="209">board C &#215; package L</text>
+  <text class="lbl" x="62" y="223">tens of MHz</text>
+  <rect class="edge" x="1" y="233" width="236" height="46" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="119" y="252" text-anchor="middle">BOARD</text>
+  <text class="lbl" x="119" y="268" text-anchor="middle">planes &#183; ceramics &#183; bulk &#183; VRM</text>
+</svg>
+<div class="figure__aside">
+<p class="figure__line figure__line--hi">every peak lives at a boundary &#8212; so a model that stops at one cannot contain it</p>
+</div>
+</div>
     <figcaption><b>The interfaces are the design.</b> Simulate the board PDN alone and you must terminate it in something at the balls &#8212; an ideal source, a lumped capacitor, an open &#8212; and whatever you choose <em>is</em> a guess about the package and die. Since a PDN's significant resonances sit at handoffs between two stages, a model that stops at a handoff cannot contain the resonance that lives there. It will produce a smooth, plausible impedance curve with the peak simply missing, and nothing about the result will look wrong. The practical shape is progressive rather than all-at-once: start with a lumped die model early enough that package and board decisions are still open &#8212; that alone locates the major resonances well enough to steer stackup and decoupling &#8212; then refine to a real chip power model when it exists, and reserve full co-analysis for the questions only it can answer.</figcaption>
   </figure>
 

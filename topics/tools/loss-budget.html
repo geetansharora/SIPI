@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/tools/loss-budget.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -92,6 +92,7 @@
       <li>The dielectric loss is 2.3&#183;f&#183;Df&#183;&#8730;Dk dB per inch with f in GHz: halving Df halves it.</li>
       <li>A wider trace lowers only the conductor term. It is a real fix only while the conductor term is the larger one.</li>
       <li>The <b>margin</b> is the budget minus the loss; a negative margin means the channel needs a better laminate, smoother copper, a shorter run or more equalisation.</li>
+      <li>The result covers the <b>board trace only</b>. Take each package&#8217;s loss off the channel budget first, and ask the chip maker for it: at 53 GHz, published examples run from about 4 to 9.5 dB each.</li>
     </ul>
     <p>Every value is in the address bar as you change it, so a link reproduces the calculation exactly.
       Type values with SI prefixes &#8212; <code>100n</code>, <code>2.2p</code>, <code>16G</code> &#8212; or
@@ -151,6 +152,8 @@
       <li><a href="https://industrial.panasonic.com/cdbs/www-data/pdf/EMB0000/ast-ind-232633.pdf" target="_blank" rel="noopener">Panasonic — MEGTRON 7 data sheet</a> <span class="src__for">C-30</span></li>
       <li><a href="https://www.rogerscorp.com/advanced-electronics-solutions/ro4000-series-laminates/ro4350b-laminates" target="_blank" rel="noopener">Rogers — RO4350B laminates</a> <span class="src__for">C-32</span></li>
       <li><a href="https://www.syst.com.cn/ajax/download.aspx?name=2021/01/20210119183954576.pdf" target="_blank" rel="noopener">Shengyi — S1141 technical data sheet</a> <span class="src__for">C-33</span></li>
+      <li><a href="https://www.ieee802.org/3/dj/public/23_11/tracy_3dj_01a_2311.pdf" target="_blank" rel="noopener">IEEE P802.3dj — host and cable loss budget proposal, November 2023</a> <span class="src__for">C-297</span></li>
+      <li><a href="https://www.ieee802.org/3/dj/public/24_01/benartsi_3dj_01_2401.pdf" target="_blank" rel="noopener">IEEE P802.3dj — updated large-package model, January 2024</a> <span class="src__for">C-298</span></li>
       </ul>
       <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
     </section>

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/methodology/reporting-margin.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,20 +68,36 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Same five numbers &#183; a factor of two apart</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 680 264" role="img" aria-label="Five independent timing contributors shown as bars, with worst-case stacking and root-sum-square stacking giving very different totals from the same numbers.">
-  <text class="lbl-hi" x="0" y="36">the same five numbers, two conventions</text>
-  <rect x="150" y="60" width="109" height="16" rx="2" fill="var(--signal)" opacity=".6"/><text class="lbl" x="142" y="72" text-anchor="end">driver corner</text><text class="lbl-hi" x="263" y="72">4.2 ps</text><rect x="150" y="82" width="81" height="16" rx="2" fill="var(--signal)" opacity=".6"/><text class="lbl" x="142" y="94" text-anchor="end">crosstalk</text><text class="lbl-hi" x="235" y="94">3.1 ps</text><rect x="150" y="104" width="62" height="16" rx="2" fill="var(--signal)" opacity=".6"/><text class="lbl" x="142" y="116" text-anchor="end">PDN noise</text><text class="lbl-hi" x="216" y="116">2.4 ps</text><rect x="150" y="126" width="47" height="16" rx="2" fill="var(--signal)" opacity=".6"/><text class="lbl" x="142" y="138" text-anchor="end">skew</text><text class="lbl-hi" x="201" y="138">1.8 ps</text><rect x="150" y="148" width="75" height="16" rx="2" fill="var(--signal)" opacity=".6"/><text class="lbl" x="142" y="160" text-anchor="end">jitter</text><text class="lbl-hi" x="229" y="160">2.9 ps</text>
-  <g transform="translate(0,186)">
-    <rect x="150" y="0" width="374" height="20" rx="2" fill="var(--alarm)" opacity=".55"/>
-    <text class="lbl-bad" x="142" y="14" text-anchor="end">worst case</text>
-    <text class="lbl-hi" x="528" y="14">14.4 ps</text>
-    <rect x="150" y="26" width="174" height="20" rx="2" fill="var(--reflect)" opacity=".65"/>
-    <text class="lbl-ref" x="142" y="40" text-anchor="end">root-sum-square</text>
-    <text class="lbl-hi" x="328" y="40">6.7 ps</text>
-    <text class="lbl" x="0" y="70">a factor of 2.1 between them — so the convention has to be stated, per contributor</text>
-    <text class="lbl-bad" x="0" y="88">and RSS is only valid for INDEPENDENT terms: a fast driver and a fast edge share a cause</text>
-  </g>
-</svg></div>
+    <div class="figure__flow">
+<p class="figure__line figure__line--hi">the same five numbers, two conventions</p>
+<svg viewBox="0 0 336 174" style="--w:336;--k:1.3" role="img" aria-label="Five independent timing contributors shown as bars, with worst-case stacking and root-sum-square stacking giving very different totals from the same numbers.">
+  <rect x="98" y="2" width="55.4" height="16" rx="2" fill="var(--signal)" opacity="0.6"/>
+  <text class="lbl" x="92" y="14" text-anchor="end">driver corner</text>
+  <text class="lbl-hi" x="157.4" y="14">4.2 ps</text>
+  <rect x="98" y="24" width="40.9" height="16" rx="2" fill="var(--signal)" opacity="0.6"/>
+  <text class="lbl" x="92" y="36" text-anchor="end">crosstalk</text>
+  <text class="lbl-hi" x="142.9" y="36">3.1 ps</text>
+  <rect x="98" y="46" width="31.7" height="16" rx="2" fill="var(--signal)" opacity="0.6"/>
+  <text class="lbl" x="92" y="58" text-anchor="end">PDN noise</text>
+  <text class="lbl-hi" x="133.7" y="58">2.4 ps</text>
+  <rect x="98" y="68" width="23.8" height="16" rx="2" fill="var(--signal)" opacity="0.6"/>
+  <text class="lbl" x="92" y="80" text-anchor="end">skew</text>
+  <text class="lbl-hi" x="125.8" y="80">1.8 ps</text>
+  <rect x="98" y="90" width="38.3" height="16" rx="2" fill="var(--signal)" opacity="0.6"/>
+  <text class="lbl" x="92" y="102" text-anchor="end">jitter</text>
+  <text class="lbl-hi" x="140.3" y="102">2.9 ps</text>
+  <rect x="98" y="124" width="190" height="20" rx="2" fill="var(--alarm)" opacity="0.55"/>
+  <text class="lbl-bad" x="92" y="138" text-anchor="end">worst case</text>
+  <text class="lbl-hi" x="292" y="138">14.4 ps</text>
+  <rect x="98" y="150" width="88.2" height="20" rx="2" fill="var(--reflect)" opacity="0.65"/>
+  <text class="lbl-ref" x="92" y="164" text-anchor="end">root-sum-square</text>
+  <text class="lbl-hi" x="190.2" y="164">6.7 ps</text>
+</svg>
+<div class="figure__aside">
+<p class="figure__line">a factor of 2.1 between them &#8212; so the convention has to be stated, per contributor</p>
+<p class="figure__line figure__line--bad">and RSS is only valid for INDEPENDENT terms: a fast driver and a fast edge share a cause</p>
+</div>
+</div>
     <figcaption><b>There is no neutral way to combine variations.</b> Worst-case stacking is guaranteed conservative and, for a channel with many independent contributors, describes a part that will essentially never be built. Root-sum-square reflects a realistic population &#8212; but only for genuinely independent terms, and the moment you RSS two things that share a cause (a fast driver and a fast edge, say) you have understated the risk. Neither is right in general; what matters is that the report says which was used, for which contributors, and why. <b>The single most useful line in a margin report is what was <em>not</em> included.</b> No crosstalk. Nominal package model. Two aggressors rather than sixteen. Every simulation excludes something, and naming the exclusions is what lets the next person judge whether the number applies to their question. One cultural note that outweighs the arithmetic: a report that always says &ldquo;pass&rdquo; stops being read. Reporting a negative margin with its sensitivity attached is worth more to a programme than a positive one that assumed the problem away.</figcaption>
   </figure>
 

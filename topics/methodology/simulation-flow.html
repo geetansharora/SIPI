@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/methodology/simulation-flow.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -67,21 +67,51 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Six stages, five handoffs</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 680 250" role="img" aria-label="A six stage channel simulation pipeline from stackup through field solving, cascading and channel simulation to a margin report, annotated with the handoffs where it usually breaks.">
-  <text class="lbl-hi" x="0" y="34">every stage hands the next one a file — and that is where it breaks</text>
-  <rect class="edge" x="0" y="52" width="98" height="60" rx="3" fill="var(--surface-2)"/><text class="lbl-sig" x="49" y="70" text-anchor="middle">1</text><text class="lbl-hi" x="49" y="86" text-anchor="middle">stackup</text><text class="lbl" x="49" y="102" text-anchor="middle">geometry</text><path class="flow" d="M98,82 L112,82"/><rect class="edge" x="112" y="52" width="98" height="60" rx="3" fill="var(--surface-2)"/><text class="lbl-sig" x="161" y="70" text-anchor="middle">2</text><text class="lbl-hi" x="161" y="86" text-anchor="middle">2D solve</text><text class="lbl" x="161" y="102" text-anchor="middle">RLGC, Z₀</text><path class="flow" d="M210,82 L224,82"/><rect class="edge" x="224" y="52" width="98" height="60" rx="3" fill="var(--surface-2)"/><text class="lbl-sig" x="273" y="70" text-anchor="middle">3</text><text class="lbl-hi" x="273" y="86" text-anchor="middle">3D solve</text><text class="lbl" x="273" y="102" text-anchor="middle">vias, launches</text><path class="flow" d="M322,82 L336,82"/>
-  <rect class="edge" x="336" y="52" width="98" height="60" rx="3" fill="var(--surface-2)"/><text class="lbl-sig" x="385" y="70" text-anchor="middle">4</text><text class="lbl-hi" x="385" y="86" text-anchor="middle">cascade</text><text class="lbl" x="385" y="102" text-anchor="middle">one channel</text><path class="flow" d="M434,82 L448,82"/><rect class="edge" x="448" y="52" width="98" height="60" rx="3" fill="var(--surface-2)"/><text class="lbl-sig" x="497" y="70" text-anchor="middle">5</text><text class="lbl-hi" x="497" y="86" text-anchor="middle">channel sim</text><text class="lbl" x="497" y="102" text-anchor="middle">an eye</text><path class="flow" d="M546,82 L560,82"/><rect class="edge" x="560" y="52" width="98" height="60" rx="3" fill="var(--surface-2)"/><text class="lbl-sig" x="609" y="70" text-anchor="middle">6</text><text class="lbl-hi" x="609" y="86" text-anchor="middle">report</text><text class="lbl" x="609" y="102" text-anchor="middle">margin</text>
-  <g transform="translate(0,140)">
-    <text class="lbl-bad" x="0" y="0">rarely inside a solver. Almost always at a handoff:</text>
-    <text class="lbl" x="0" y="20">· package parasitics counted twice — by IBIS and by the extracted S-parameters</text>
-    <text class="lbl" x="0" y="36">· port order scrambled in the cascade, so lanes are silently swapped</text>
-    <text class="lbl" x="0" y="52">· different reference impedances between blocks</text>
-    <text class="lbl" x="0" y="68">· an S-parameter file with no DC point, so the simulator extrapolates one badly</text>
-    <text class="lbl-bad" x="0" y="92">each produces a plausible number</text>
-  </g>
-  <path class="edge dash" d="M0,128 L672,128" stroke="var(--border)"/>
-  <text class="lbl-sig" x="672" y="236" text-anchor="end">every stage has a cheap early version — run those instead of running this once, late</text>
-</svg></div>
+    <div class="figure__flow figure__flow--tight">
+<p class="figure__line figure__line--hi">every stage hands the next one a file &#8212; and that is where it breaks</p>
+<svg viewBox="0 0 336 64" style="--w:336" role="img" aria-label="Stages one to three of a channel simulation: stackup, 2D solve and 3D solve, each handing a file to the next.">
+  <rect class="edge" x="0" y="2" width="98" height="60" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-sig" x="49" y="20" text-anchor="middle">1</text>
+  <text class="lbl-hi" x="49" y="36" text-anchor="middle">stackup</text>
+  <text class="lbl" x="49" y="52" text-anchor="middle">geometry</text>
+  <path class="flow" d="M98,32 L112,32"/>
+  <rect class="edge" x="112" y="2" width="98" height="60" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-sig" x="161" y="20" text-anchor="middle">2</text>
+  <text class="lbl-hi" x="161" y="36" text-anchor="middle">2D solve</text>
+  <text class="lbl" x="161" y="52" text-anchor="middle">RLGC, Z&#8320;</text>
+  <path class="flow" d="M210,32 L224,32"/>
+  <rect class="edge" x="224" y="2" width="98" height="60" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-sig" x="273" y="20" text-anchor="middle">3</text>
+  <text class="lbl-hi" x="273" y="36" text-anchor="middle">3D solve</text>
+  <text class="lbl" x="273" y="52" text-anchor="middle">vias, launches</text>
+  <path class="flow" d="M322,32 L336,32"/>
+</svg>
+<svg viewBox="0 0 336 64" style="--w:336" role="img" aria-label="Stages four to six: cascade, channel simulation and the margin report.">
+  <rect class="edge" x="0" y="2" width="98" height="60" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-sig" x="49" y="20" text-anchor="middle">4</text>
+  <text class="lbl-hi" x="49" y="36" text-anchor="middle">cascade</text>
+  <text class="lbl" x="49" y="52" text-anchor="middle">one channel</text>
+  <path class="flow" d="M98,32 L112,32"/>
+  <rect class="edge" x="112" y="2" width="98" height="60" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-sig" x="161" y="20" text-anchor="middle">5</text>
+  <text class="lbl-hi" x="161" y="36" text-anchor="middle">channel sim</text>
+  <text class="lbl" x="161" y="52" text-anchor="middle">an eye</text>
+  <path class="flow" d="M210,32 L224,32"/>
+  <rect class="edge" x="224" y="2" width="98" height="60" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-sig" x="273" y="20" text-anchor="middle">6</text>
+  <text class="lbl-hi" x="273" y="36" text-anchor="middle">report</text>
+  <text class="lbl" x="273" y="52" text-anchor="middle">margin</text>
+</svg>
+<p class="figure__line figure__line--bad">rarely inside a solver. Almost always at a handoff:</p>
+<ul class="figure__list">
+<li>package parasitics counted twice &#8212; by IBIS and by the extracted S-parameters</li>
+<li>port order scrambled in the cascade, so lanes are silently swapped</li>
+<li>different reference impedances between blocks</li>
+<li>an S-parameter file with no DC point, so the simulator extrapolates one badly</li>
+</ul>
+<p class="figure__line figure__line--bad">each produces a plausible number</p>
+<p class="figure__line figure__line--sig">every stage has a cheap early version &#8212; run those instead of running this once, late</p>
+</div>
     <figcaption><b>Channel simulation is a pipeline, and its interfaces deserve the same care as its solvers.</b> Geometry becomes field-solver models, models cascade into a channel, the channel meets a buffer model, and each stage passes the next a file whose conventions must agree. Run inexpensive versions early, while stackup, layout, and topology choices remain open: a 2D solve on an estimated stackup can bound trace length before layout, while a lumped die model can locate major PDN resonances before substrate design. State which model version and omissions produced each result. &ldquo;Estimated stackup, vendor connector model, no crosstalk&rdquo; can support an early decision, but it does not establish sign-off margin.</figcaption>
   </figure>
 

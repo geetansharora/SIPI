@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/signal-integrity/channel-budgeting.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,20 +68,40 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>One budget, six owners &#183; and four impairments that are not in it</span></div>
-    <div class="figure__body"><svg viewBox="-4 20 680 210" role="img" aria-label="A stacked bar dividing a 36 decibel channel budget between transmitter package, breakout, system board trace, connector, add-in card and receiver package, with the board trace being the largest single share.">
-  <text class="lbl-hi" x="0" y="40">36 dB end-to-end at 16 GHz &#8212; who spends it</text>
-  <rect x="0.0" y="56" width="64.2" height="40" fill="var(--signal)" opacity="0.75"/><rect x="0.0" y="56" width="64.2" height="40" fill="none" stroke="var(--surface)" stroke-width="1.5"/><rect x="64.2" y="56" width="27.5" height="40" fill="var(--muted)" opacity="0.35"/><rect x="64.2" y="56" width="27.5" height="40" fill="none" stroke="var(--surface)" stroke-width="1.5"/><rect x="91.7" y="56" width="311.7" height="40" fill="var(--reflect)" opacity="0.75"/><rect x="91.7" y="56" width="311.7" height="40" fill="none" stroke="var(--surface)" stroke-width="1.5"/><rect x="403.3" y="56" width="27.5" height="40" fill="var(--muted)" opacity="0.35"/><rect x="403.3" y="56" width="27.5" height="40" fill="none" stroke="var(--surface)" stroke-width="1.5"/><rect x="430.8" y="56" width="165.0" height="40" fill="var(--signal)" opacity="0.75"/><rect x="430.8" y="56" width="165.0" height="40" fill="none" stroke="var(--surface)" stroke-width="1.5"/><rect x="595.8" y="56" width="64.2" height="40" fill="var(--signal)" opacity="0.75"/><rect x="595.8" y="56" width="64.2" height="40" fill="none" stroke="var(--surface)" stroke-width="1.5"/><text class="lbl-hi" x="32.1" y="112" text-anchor="middle">3.5 dB</text><text class="lbl" x="32.1" y="128" text-anchor="middle">Tx</text><text class="lbl-hi" x="77.9" y="112" text-anchor="middle">1.5 dB</text><text class="lbl" x="77.9" y="128" text-anchor="middle">Tx</text><text class="lbl-hi" x="247.5" y="112" text-anchor="middle">17 dB</text><text class="lbl" x="247.5" y="128" text-anchor="middle">system board trace</text><text class="lbl-hi" x="417.1" y="112" text-anchor="middle">1.5 dB</text><text class="lbl" x="417.1" y="128" text-anchor="middle">connector</text><text class="lbl-hi" x="513.3" y="112" text-anchor="middle">9 dB</text><text class="lbl" x="513.3" y="128" text-anchor="middle">add-in card</text><text class="lbl-hi" x="627.9" y="112" text-anchor="middle">3.5 dB</text><text class="lbl" x="627.9" y="128" text-anchor="middle">Rx</text>
-  <path class="edge" d="M0,48 L660,48" stroke="var(--border)"/>
-  <g>
-    <path class="edge dash" d="M91,142 L91,166" stroke="var(--reflect)"/>
-    <path class="edge dash" d="M356,142 L356,166" stroke="var(--reflect)"/>
-    <path class="flow-2" d="M91,158 L356,158"/>
-    <text class="lbl-ref" x="223" y="180" text-anchor="middle">17 dB left for the board &#247; 1.3 dB/in &#8776; 13 inches of trace</text>
-    <text class="lbl" x="223" y="196" text-anchor="middle">that number, not the 36 dB, is what floorplanning needs</text>
-  </g>
-  <text class="lbl-bad" x="660" y="180" text-anchor="end">not in this bar: return loss, crosstalk,</text>
-  <text class="lbl-bad" x="660" y="194" text-anchor="end">resonances, jitter, PDN noise</text>
-</svg></div>
+    <div class="figure__flow">
+<p class="figure__line figure__line--hi">36 dB end-to-end at 16 GHz &#8212; who spends it</p>
+<svg viewBox="0 0 340 164" style="--w:340;--k:1.3" role="img" aria-label="A 36 decibel channel budget divided between transmitter package, breakout, system board trace, connector, add-in card and receiver package, each bar starting where the last one ends. The board trace is the largest share.">
+  <path class="tick" d="M116,25 L300,25" stroke="var(--grid)"/>
+  <rect x="116" y="2" width="17.8" height="18" rx="2" fill="var(--signal)" opacity="0.75"/>
+  <text class="lbl" x="110" y="15" text-anchor="end">Tx package</text>
+  <text class="lbl-hi" x="137.8" y="15">3.5 dB</text>
+  <path class="tick" d="M116,53 L300,53" stroke="var(--grid)"/>
+  <rect x="133.8" y="30" width="7.6" height="18" rx="2" fill="var(--muted)" opacity="0.35"/>
+  <text class="lbl" x="110" y="43" text-anchor="end">breakout</text>
+  <text class="lbl-hi" x="145.5" y="43">1.5 dB</text>
+  <path class="tick" d="M116,81 L300,81" stroke="var(--grid)"/>
+  <rect x="141.5" y="58" width="86.7" height="18" rx="2" fill="var(--reflect)" opacity="0.75"/>
+  <text class="lbl" x="110" y="71" text-anchor="end">system board trace</text>
+  <text class="lbl-hi" x="232.2" y="71">17 dB</text>
+  <path class="tick" d="M116,109 L300,109" stroke="var(--grid)"/>
+  <rect x="228.2" y="86" width="7.6" height="18" rx="2" fill="var(--muted)" opacity="0.35"/>
+  <text class="lbl" x="110" y="99" text-anchor="end">connector</text>
+  <text class="lbl-hi" x="239.8" y="99">1.5 dB</text>
+  <path class="tick" d="M116,137 L300,137" stroke="var(--grid)"/>
+  <rect x="235.8" y="114" width="45.9" height="18" rx="2" fill="var(--signal)" opacity="0.75"/>
+  <text class="lbl" x="110" y="127" text-anchor="end">add-in card</text>
+  <text class="lbl-hi" x="285.8" y="127">9 dB</text>
+  <path class="tick" d="M116,165 L300,165" stroke="var(--grid)"/>
+  <rect x="281.8" y="142" width="17.8" height="18" rx="2" fill="var(--signal)" opacity="0.75"/>
+  <text class="lbl" x="110" y="155" text-anchor="end">Rx package</text>
+  <text class="lbl-hi" x="303.6" y="155">3.5 dB</text>
+</svg>
+<div class="figure__aside">
+<p class="figure__line figure__line--ref">17 dB left for the board &#247; 1.3 dB/in &#8776; 13 inches of trace</p>
+<p class="figure__line">that number, not the 36 dB, is what floorplanning needs</p>
+<p class="figure__line figure__line--bad">not in this budget: return loss, crosstalk, resonances, jitter, PDN noise</p>
+</div>
+</div>
     <figcaption><b>A budget is an allocation of insertion loss at Nyquist between everyone who gets to spend it.</b> Work backwards from what the receiver's reference equaliser can recover, subtract the blocks you do not own, and what is left divided by the loss per inch is the answer floorplanning actually needs. The failure mode is rarely arithmetic. It is that the same few decibels get spent twice &#8212; the package team assumes a nominal board, the board team assumes the package meets its allocation, and each block passes its own review while the system fails. Budgets need owners written next to them and a re-total whenever any block changes. And note what the bar does not contain. Return loss, crosstalk, a via-stub notch and jitter are separate budgets; running out of any of them fails the link no matter how the decibels add up.</figcaption>
   </figure>
 

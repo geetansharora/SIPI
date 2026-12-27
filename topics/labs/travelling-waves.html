@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/labs/travelling-waves.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -406,15 +406,13 @@
     </p>
 
     <figure class="figure">
-      <svg viewBox="0 0 760 130" role="img"
-           aria-label="Four cross-sections. One: a trace over a continuous plane, return current concentrated directly beneath it. Two: the same trace crossing a gap in the plane, the return current forced to detour around the gap, enclosing a much larger loop. Three: a layer transition with a return via placed close to the signal via, keeping the loop small. Four: the same transition with the return via far away, enclosing a large loop.">
-        <defs>
+      <div class="figure__flow">
+<svg viewBox="4 4 180 118" style="--w:180;--k:0.9" role="img" aria-label="A trace over a continuous plane, with the return current concentrated directly beneath it.">
+  <defs>
           <marker id="rp-arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto">
             <path d="M0 0 L8 4 L0 8 z" class="copper"/>
           </marker>
         </defs>
-
-        <!-- 1 · continuous plane -->
         <text class="lbl-hi" x="8" y="16">1 · continuous reference</text>
         <rect class="dielectric" x="8" y="24" width="170" height="46"/>
         <rect class="plane" x="8" y="64" width="170" height="8"/>
@@ -424,9 +422,9 @@
         <text class="lbl" x="8" y="92">the return sits under the</text>
         <text class="lbl" x="8" y="104">signal — the lowest-</text>
         <text class="lbl" x="8" y="116">inductance path, not shortest</text>
-
-        <!-- 2 · a gap -->
-        <text class="lbl-hi" x="196" y="16">2 · a gap in the plane</text>
+</svg>
+<svg viewBox="192 4 180 118" style="--w:180;--k:0.9" role="img" aria-label="The same trace crossing a gap in the plane: the return detours round the gap and encloses a much larger loop.">
+  <text class="lbl-hi" x="196" y="16">2 · a gap in the plane</text>
         <rect class="dielectric" x="196" y="24" width="170" height="46"/>
         <rect class="plane" x="196" y="64" width="64" height="8"/>
         <rect class="plane" x="302" y="64" width="64" height="8"/>
@@ -436,9 +434,9 @@
         <text class="lbl" x="196" y="92">the current has nowhere</text>
         <text class="lbl" x="196" y="104">to be, so it detours — and</text>
         <text class="lbl" x="196" y="116">the loop it encloses radiates</text>
-
-        <!-- 3 · transition, return via close -->
-        <text class="lbl-hi" x="392" y="16">3 · layer change, via close</text>
+</svg>
+<svg viewBox="388 4 180 118" style="--w:180;--k:0.9" role="img" aria-label="A layer change with a return via close to the signal via, keeping the loop small.">
+  <text class="lbl-hi" x="392" y="16">3 · layer change, via close</text>
         <rect class="dielectric" x="392" y="24" width="170" height="46"/>
         <rect class="plane" x="392" y="44" width="170" height="6"/>
         <rect class="plane" x="392" y="64" width="170" height="6"/>
@@ -450,9 +448,9 @@
         <text class="lbl" x="392" y="92">a via nearby lets the return</text>
         <text class="lbl" x="392" y="104">change layer with the signal,</text>
         <text class="lbl" x="392" y="116">so the loop stays small</text>
-
-        <!-- 4 · transition, return via far -->
-        <text class="lbl-hi" x="588" y="16">4 · the same, via far away</text>
+</svg>
+<svg viewBox="584 4 180 118" style="--w:180;--k:0.9" role="img" aria-label="The same layer change with the return via far away, enclosing a large loop.">
+  <text class="lbl-hi" x="588" y="16">4 · the same, via far away</text>
         <rect class="dielectric" x="588" y="24" width="164" height="46"/>
         <rect class="plane" x="588" y="44" width="164" height="6"/>
         <rect class="plane" x="588" y="64" width="164" height="6"/>
@@ -464,8 +462,8 @@
         <text class="lbl" x="588" y="92">the return still changes</text>
         <text class="lbl" x="588" y="104">layer, but the long way —</text>
         <text class="lbl" x="588" y="116">that added loop is series L</text>
-
-      </svg>
+</svg>
+</div>
       <figcaption>
         <b>Four return paths, drawn rather than solved.</b> The lumped model above has
         no opinion about any of this — it has two terminals. A gap in the reference or a

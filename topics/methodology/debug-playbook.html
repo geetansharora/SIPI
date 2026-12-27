@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/methodology/debug-playbook.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,31 +68,52 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Four questions that eliminate most of the table</span></div>
-    <div class="figure__body"><svg viewBox="-4 14 680 300" role="img" aria-label="A decision tree for narrowing a high-speed failure: one instance or all of them, is it data dependent, does it move with corner, and is the eye closed or clean with rare errors.">
-  <text class="lbl-hi" x="0" y="32">narrow the space before you reach for the symptom table</text>
-  <rect class="edge" x="220" y="46" width="240" height="30" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="340.0" y="65" text-anchor="middle">One instance, or all of them?</text>
-  <path class="edge" d="M280,76 L280,91.0 L90,91.0 L90,106" fill="none"/><text class="lbl" x="185.0" y="87.0" text-anchor="middle">one</text><path class="edge" d="M400,76 L400,91.0 L590,91.0 L590,106" fill="none"/><text class="lbl" x="495.0" y="87.0" text-anchor="middle">all</text>
-  <rect x="10" y="106" width="160" height="26" rx="3" fill="var(--alarm)" opacity=".35"/><text class="lbl-hi" x="90.0" y="123" text-anchor="middle">a physical defect</text>
-  <rect class="edge" x="480" y="106" width="200" height="30" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="580.0" y="125" text-anchor="middle">Data dependent?</text>
-  <path class="edge" d="M530,136 L530,151.0 L400,151.0 L400,166" fill="none"/><text class="lbl" x="465.0" y="147.0" text-anchor="middle">yes</text><path class="edge" d="M630,136 L630,151.0 L640,151.0 L640,166" fill="none"/><text class="lbl" x="635.0" y="147.0" text-anchor="middle">no</text>
-  <rect x="300" y="166" width="200" height="26" rx="3" fill="var(--reflect)" opacity=".35"/><text class="lbl-hi" x="400.0" y="183" text-anchor="middle">ISI · crosstalk · SSN</text>
-  <rect class="edge" x="540" y="166" width="140" height="30" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="610.0" y="185" text-anchor="middle">Moves with corner?</text>
-  <path class="edge" d="M580,196 L580,211.0 L470,211.0 L470,226" fill="none"/><text class="lbl" x="525.0" y="207.0" text-anchor="middle">yes</text><path class="edge" d="M650,196 L650,211.0 L640,211.0 L640,226" fill="none"/><text class="lbl" x="645.0" y="207.0" text-anchor="middle">no</text>
-  <rect x="370" y="226" width="200" height="26" rx="3" fill="var(--reflect)" opacity=".35"/><text class="lbl-hi" x="470.0" y="243" text-anchor="middle">timing drift · training</text>
-  <rect class="edge" x="560" y="226" width="120" height="30" rx="3" fill="var(--surface-2)"/><text class="lbl-hi" x="620.0" y="245" text-anchor="middle">Eye closed?</text>
-  <path class="edge" d="M590,256 L590,271.0 L500,271.0 L500,286" fill="none"/><text class="lbl" x="545.0" y="267.0" text-anchor="middle">yes</text><path class="edge" d="M660,256 L660,271.0 L650,271.0 L650,286" fill="none"/><text class="lbl" x="655.0" y="267.0" text-anchor="middle">no</text>
-  <rect x="400" y="286" width="200" height="26" rx="3" fill="var(--signal)" opacity=".35"/><text class="lbl-hi" x="500.0" y="303" text-anchor="middle">channel problem</text>
-  <rect x="560" y="286" width="120" height="26" rx="3" fill="var(--alarm)" opacity=".35"/><text class="lbl-hi" x="620.0" y="303" text-anchor="middle">tails — noise</text>
-  <g transform="translate(0,150)">
-    <text class="lbl-bad" x="0" y="0">change ONE thing</text>
-    <text class="lbl" x="0" y="18">changing three at once is almost always</text>
-    <text class="lbl" x="0" y="34">slower: if it improves you have learned</text>
-    <text class="lbl" x="0" y="50">nothing about which change did it</text>
-    <text class="lbl-sig" x="0" y="76">and keep the log — the log is what</text>
-    <text class="lbl-sig" x="0" y="92">makes the next occurrence take an hour</text>
-    <text class="lbl-sig" x="0" y="108">instead of a week</text>
-  </g>
-</svg></div>
+    <div class="figure__flow">
+<p class="figure__line figure__line--hi">narrow the space before you reach for the symptom table</p>
+<svg viewBox="-2 0 344 280" style="--w:344" role="img" aria-label="A decision tree of four questions: one instance or all of them, is it data dependent, does it move with corner, and is the eye closed or clean with rare errors.">
+  <rect class="edge" x="0" y="2" width="122" height="38" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="61" y="18" text-anchor="middle">One instance,</text>
+  <text class="lbl-hi" x="61" y="32" text-anchor="middle">or all of them?</text>
+  <path class="edge" d="M122,21 L180,21"/>
+  <text class="lbl" x="151" y="16" text-anchor="middle">one</text>
+  <rect x="180" y="7" width="160" height="28" rx="3" fill="var(--alarm)" opacity="0.35"/>
+  <text class="lbl-hi" x="260" y="25" text-anchor="middle">a physical defect</text>
+  <path class="edge" d="M61,40 L61,64"/>
+  <text class="lbl" x="68" y="56">all</text>
+  <rect class="edge" x="0" y="64" width="122" height="38" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="61" y="87" text-anchor="middle">Data dependent?</text>
+  <path class="edge" d="M122,83 L180,83"/>
+  <text class="lbl" x="151" y="78" text-anchor="middle">yes</text>
+  <rect x="180" y="69" width="160" height="28" rx="3" fill="var(--reflect)" opacity="0.35"/>
+  <text class="lbl-hi" x="260" y="87" text-anchor="middle">ISI &#183; crosstalk &#183; SSN</text>
+  <path class="edge" d="M61,102 L61,126"/>
+  <text class="lbl" x="68" y="118">no</text>
+  <rect class="edge" x="0" y="126" width="122" height="38" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="61" y="142" text-anchor="middle">Moves with</text>
+  <text class="lbl-hi" x="61" y="156" text-anchor="middle">corner?</text>
+  <path class="edge" d="M122,145 L180,145"/>
+  <text class="lbl" x="151" y="140" text-anchor="middle">yes</text>
+  <rect x="180" y="131" width="160" height="28" rx="3" fill="var(--reflect)" opacity="0.35"/>
+  <text class="lbl-hi" x="260" y="149" text-anchor="middle">timing drift &#183; training</text>
+  <path class="edge" d="M61,164 L61,188"/>
+  <text class="lbl" x="68" y="180">no</text>
+  <rect class="edge" x="0" y="188" width="122" height="38" rx="3" fill="var(--surface-2)"/>
+  <text class="lbl-hi" x="61" y="211" text-anchor="middle">Eye closed?</text>
+  <path class="edge" d="M122,207 L180,207"/>
+  <text class="lbl" x="151" y="202" text-anchor="middle">yes</text>
+  <rect x="180" y="193" width="160" height="28" rx="3" fill="var(--signal)" opacity="0.35"/>
+  <text class="lbl-hi" x="260" y="211" text-anchor="middle">channel problem</text>
+  <path class="edge" d="M61,226 L61,250"/>
+  <text class="lbl" x="68" y="242">no</text>
+  <rect x="0" y="250" width="122" height="28" rx="3" fill="var(--alarm)" opacity="0.35"/>
+  <text class="lbl-hi" x="61" y="268" text-anchor="middle">tails &#8212; noise</text>
+</svg>
+<div class="figure__aside">
+<p class="figure__line figure__line--bad">change ONE thing</p>
+<p class="figure__line">changing three at once is almost always slower: if it improves you have learned nothing about which change did it</p>
+<p class="figure__line figure__line--sig">and keep the log &#8212; the log is what makes the next occurrence take an hour instead of a week</p>
+</div>
+</div>
     <figcaption><b>Most high-speed debugging is pattern matching, and the table on this page is the shortcut.</b> But before reaching for it, four questions eliminate most of the possibilities, and they are ordered by how cheap they are to answer. <b>One instance or all of them?</b> One board or one lane means a defect; every board means a design margin problem &#8212; and these two have almost no overlap in cause. <b>Is it data dependent?</b> If a pattern change moves it, the mechanism is ISI, crosstalk or SSN. <b>Does it move with corner?</b> Voltage and temperature dependence points at timing, drift and training. <b>Is the eye closed, or clean with occasional errors?</b> A visibly closed eye is a channel problem. A clean eye with rare errors is a <em>tail</em> problem &#8212; noise, supply, or something rare &#8212; and no amount of channel work will touch it. The strongest temptation in a bring-up lab is to change three things at once because the schedule is tight. It is almost always slower, and you carry two modifications of unknown value into production.</figcaption>
   </figure>
 

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/signal-integrity/de-embedding.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,22 +68,33 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Getting the device out of the measurement</span></div>
-    <div class="figure__body"><svg viewBox="-4 20 660 250" role="img" aria-label="Three rows showing what a VNA measures, the two-times-thru structure used to characterise the fixture, and the device that remains after de-embedding.">
-  <text class="lbl" x="0" y="38">what the VNA measures</text>
-  <rect x="0" y="48" width="140" height="30" rx="2" fill="var(--reflect)" opacity=".75"/><text class="lbl-hi" x="70.0" y="67" text-anchor="middle">launch + fixture</text><rect x="140" y="48" width="340" height="30" rx="2" fill="var(--signal)" opacity=".75"/><text class="lbl-hi" x="310.0" y="67" text-anchor="middle">device under test</text><rect x="480" y="48" width="140" height="30" rx="2" fill="var(--reflect)" opacity=".75"/><text class="lbl-hi" x="550.0" y="67" text-anchor="middle">fixture + launch</text>
-  <path class="edge" d="M0,44 L0,86 M620,44 L620,86" stroke="var(--muted)"/>
-  <text class="lbl" x="660" y="66" text-anchor="end">cal plane</text>
-
-  <text class="lbl" x="0" y="118">the 2x-thru: two fixture halves, back to back</text>
-  <rect x="0" y="128" width="140" height="30" rx="2" fill="var(--reflect)" opacity=".75"/><text class="lbl-hi" x="70.0" y="147" text-anchor="middle">fixture</text><rect x="140" y="128" width="140" height="30" rx="2" fill="var(--reflect)" opacity=".75"/><text class="lbl-hi" x="210.0" y="147" text-anchor="middle">fixture</text>
-  <text class="lbl" x="292" y="147">measure it, split it, subtract one half from each side</text>
-
-  <text class="lbl" x="0" y="198">what you report</text>
-  <rect x="140" y="208" width="340" height="30" rx="2" fill="var(--signal)" opacity=".75"/><text class="lbl-hi" x="310.0" y="227" text-anchor="middle">device under test</text>
-  <path class="edge dash" d="M140,204 L140,244 M480,204 L480,244" stroke="var(--signal)"/>
-  <text class="lbl-bad" x="660" y="222" text-anchor="end">check passivity and normalisation when</text>
-  <text class="lbl-bad" x="660" y="238" text-anchor="end">a passive path appears above 0 dB</text>
-</svg></div>
+    <div class="figure__flow">
+<svg viewBox="-2 0 340 240" style="--w:340;--k:1.3" role="img" aria-label="What a VNA measures, the two-times-thru structure used to characterise the fixture, and the device that remains after de-embedding.">
+  <text class="lbl" x="0" y="12">what the VNA measures</text>
+  <rect x="0" y="22" width="100" height="30" rx="2" fill="var(--reflect)" opacity="0.75"/>
+  <text class="lbl-hi" x="50" y="41" text-anchor="middle">launch + fixture</text>
+  <rect x="100" y="22" width="136" height="30" rx="2" fill="var(--signal)" opacity="0.75"/>
+  <text class="lbl-hi" x="168" y="41" text-anchor="middle">device under test</text>
+  <rect x="236" y="22" width="100" height="30" rx="2" fill="var(--reflect)" opacity="0.75"/>
+  <text class="lbl-hi" x="286" y="41" text-anchor="middle">fixture + launch</text>
+  <path class="edge" d="M0,18 L0,60 M336,18 L336,60" stroke="var(--muted)"/>
+  <text class="lbl" x="0" y="72">cal plane</text>
+  <text class="lbl" x="336" y="72" text-anchor="end">cal plane</text>
+  <text class="lbl" x="0" y="104">the 2x-thru: two fixture halves, back to back</text>
+  <rect x="0" y="114" width="100" height="30" rx="2" fill="var(--reflect)" opacity="0.75"/>
+  <text class="lbl-hi" x="50" y="133" text-anchor="middle">fixture</text>
+  <rect x="102" y="114" width="100" height="30" rx="2" fill="var(--reflect)" opacity="0.75"/>
+  <text class="lbl-hi" x="152" y="133" text-anchor="middle">fixture</text>
+  <text class="lbl" x="0" y="160">measure it, split it, subtract one half from each side</text>
+  <text class="lbl" x="0" y="192">what you report</text>
+  <rect x="100" y="202" width="136" height="30" rx="2" fill="var(--signal)" opacity="0.75"/>
+  <text class="lbl-hi" x="168" y="221" text-anchor="middle">device under test</text>
+  <path class="edge dash" d="M100,198 L100,238 M236,198 L236,238" stroke="var(--signal)"/>
+</svg>
+<div class="figure__aside">
+<p class="figure__line figure__line--bad">check passivity and normalisation when a passive path appears above 0 dB</p>
+</div>
+</div>
     <figcaption><b>A measurement includes everything between its reference planes.</b> A VNA calibrated at the cable ends also measures the connector, launch, and fixture trace leading to the structure of interest. A 2x-thru estimates the two fixture halves so their complex networks can be removed; its accuracy depends on symmetry and the split method. TRL instead uses fabricated standards and can move the calibration plane directly when those standards are well designed. Passivity and causality checks identify important nonphysical results, while re-embedding the extracted DUT between the fixture models tests whether the process reconstructs the raw measurement.</figcaption>
   </figure>
 

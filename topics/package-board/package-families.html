@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/package-board/package-families.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -67,34 +67,38 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Five answers to one question &#183; how to get off a die without adding inductance</span></div>
-    <div class="figure__body"><svg viewBox="-4 0 712 160" role="img" aria-label="Five packaging families in cross-section, ordered by connection inductance: wirebond with long bond wires at the die edge, flip-chip with a bump array, fan-out wafer-level with a redistribution layer, a 2.5D silicon interposer, and chiplets connected die to die.">
-<g transform="translate(0,0)">
-    <text class="lbl-hi" x="60" y="16" text-anchor="middle">Wirebond</text>
+    <div class="figure__flow">
+<svg viewBox="-1 4 122 144" style="--w:122" role="img" aria-label="Wirebond: long bond wires at the die edge only, with high inductance.">
+  <text class="lbl-hi" x="60" y="16" text-anchor="middle">Wirebond</text>
     <rect class="dielectric" x="10" y="86" width="100" height="14"/><rect class="copper" x="36" y="66" width="48" height="16" rx="1"/><path class="flow-bad" d="M36,68 C22,44 18,60 14,86"/><path class="flow-bad" d="M84,68 C98,44 102,60 106,86"/><text class="lbl" x="60" y="60" text-anchor="middle">die</text>
     <text class="lbl" x="60" y="126" text-anchor="middle">edge only</text>
     <text class="lbl-bad" x="60" y="142" text-anchor="middle">high L</text>
-  </g><g transform="translate(148,0)">
-    <text class="lbl-hi" x="60" y="16" text-anchor="middle">Flip-chip FCBGA</text>
+</svg>
+<svg viewBox="-1 4 122 144" style="--w:122" role="img" aria-label="Flip-chip FCBGA: the die face down on bumps over its whole area, with low inductance.">
+  <text class="lbl-hi" x="60" y="16" text-anchor="middle">Flip-chip FCBGA</text>
     <rect class="dielectric" x="10" y="86" width="100" height="14"/><rect class="copper" x="24" y="56" width="72" height="18" rx="1"/><circle cx="30" cy="80" r="3.5" fill="var(--signal)"/><circle cx="41" cy="80" r="3.5" fill="var(--signal)"/><circle cx="52" cy="80" r="3.5" fill="var(--signal)"/><circle cx="63" cy="80" r="3.5" fill="var(--signal)"/><circle cx="74" cy="80" r="3.5" fill="var(--signal)"/><circle cx="85" cy="80" r="3.5" fill="var(--signal)"/><circle cx="96" cy="80" r="3.5" fill="var(--signal)"/><text class="lbl" x="60" y="50" text-anchor="middle">die, face down</text>
     <text class="lbl" x="60" y="126" text-anchor="middle">bumps over the area</text>
     <text class="lbl-sig" x="60" y="142" text-anchor="middle">low L</text>
-  </g><g transform="translate(296,0)">
-    <text class="lbl-hi" x="60" y="16" text-anchor="middle">FOWLP</text>
+</svg>
+<svg viewBox="-1 4 122 144" style="--w:122" role="img" aria-label="Fan-out wafer-level package: a redistribution layer and no substrate, with the shortest paths and low inductance.">
+  <text class="lbl-hi" x="60" y="16" text-anchor="middle">FOWLP</text>
     <rect class="dielectric" x="10" y="92" width="100" height="8"/><rect class="copper" x="26" y="58" width="68" height="18" rx="1"/><rect x="14" y="76" width="92" height="10" fill="var(--reflect)" opacity=".5"/><text class="lbl" x="60" y="52" text-anchor="middle">die</text><text class="lbl-ref" x="60" y="110" text-anchor="middle">RDL, no substrate</text>
     <text class="lbl" x="60" y="126" text-anchor="middle">shortest paths</text>
     <text class="lbl-sig" x="60" y="142" text-anchor="middle">low L</text>
-  </g><g transform="translate(444,0)">
-    <text class="lbl-hi" x="60" y="16" text-anchor="middle">2.5D interposer</text>
+</svg>
+<svg viewBox="-1 4 122 144" style="--w:122" role="img" aria-label="2.5D interposer: a die and HBM side by side on silicon, with thousands of nets and low inductance.">
+  <text class="lbl-hi" x="60" y="16" text-anchor="middle">2.5D interposer</text>
     <rect class="dielectric" x="8" y="92" width="104" height="8"/><rect x="14" y="74" width="92" height="14" fill="var(--reflect)" opacity=".45"/><rect class="copper" x="18" y="54" width="40" height="16" rx="1"/><rect class="copper" x="64" y="54" width="40" height="16" rx="1"/><circle cx="20" cy="72" r="2" fill="var(--signal)"/><circle cx="27" cy="72" r="2" fill="var(--signal)"/><circle cx="34" cy="72" r="2" fill="var(--signal)"/><circle cx="41" cy="72" r="2" fill="var(--signal)"/><circle cx="48" cy="72" r="2" fill="var(--signal)"/><circle cx="55" cy="72" r="2" fill="var(--signal)"/><circle cx="62" cy="72" r="2" fill="var(--signal)"/><circle cx="69" cy="72" r="2" fill="var(--signal)"/><circle cx="76" cy="72" r="2" fill="var(--signal)"/><circle cx="83" cy="72" r="2" fill="var(--signal)"/><circle cx="90" cy="72" r="2" fill="var(--signal)"/><circle cx="97" cy="72" r="2" fill="var(--signal)"/><circle cx="104" cy="72" r="2" fill="var(--signal)"/><text class="lbl" x="60" y="48" text-anchor="middle">die + HBM</text>
     <text class="lbl" x="60" y="126" text-anchor="middle">thousands of nets</text>
     <text class="lbl-sig" x="60" y="142" text-anchor="middle">low L</text>
-  </g><g transform="translate(592,0)">
-    <text class="lbl-hi" x="60" y="16" text-anchor="middle">Chiplets / UCIe</text>
+</svg>
+<svg viewBox="-1 4 122 144" style="--w:122" role="img" aria-label="Chiplets with UCIe: two dies millimetres apart, joined by a wide and slow link with low inductance.">
+  <text class="lbl-hi" x="60" y="16" text-anchor="middle">Chiplets / UCIe</text>
     <rect class="dielectric" x="8" y="92" width="104" height="8"/><rect x="14" y="76" width="92" height="12" fill="var(--reflect)" opacity=".45"/><rect class="copper" x="16" y="54" width="42" height="18" rx="1"/><rect class="copper" x="64" y="54" width="42" height="18" rx="1"/><path class="flow" d="M58,64 L64,64"/><text class="lbl-sig" x="61" y="48" text-anchor="middle">mm apart</text>
     <text class="lbl" x="60" y="126" text-anchor="middle">wide and slow</text>
     <text class="lbl-sig" x="60" y="142" text-anchor="middle">low L</text>
-  </g>
-</svg></div>
+</svg>
+</div>
     <figcaption><b>Two numbers decide what a package can do electrically:</b> the inductance per connection and the number of connections. Everything else &#8212; cost, thermal, mechanical &#8212; matters enormously in practice but does not change that story. <b>Wirebond</b> connects only around the die perimeter, so count scales with edge length, and every connection is a millimetre of thin wire &#8212; nanohenries. That is fatal twice: it limits edge rates, and it puts a hard ceiling on how fast the PDN can deliver charge. <b>Flip-chip</b> inverts the die onto a bump array over its whole face, so connections scale with <em>area</em> and each is a short solder bump. That is the change that made wide, fast interfaces possible &#8212; and it is why the bump map is a power-integrity document as much as a signal one. <b>Interposers and chiplets</b> change the question rather than answer it better: once connections cost almost nothing, the efficient design is very wide, comparatively slow and very short, which is the opposite of the serial-link trend.</figcaption>
   </figure>
 
@@ -165,7 +169,7 @@
           <tr><td>Flip-chip FCBGA</td><td>bump array over the whole die</td><td>low — tens of pH</td><td>high pin count, high speed</td></tr>
           <tr><td>FOWLP</td><td>redistribution layer, no substrate</td><td>low, and very short</td><td>thin, mobile, good PI</td></tr>
           <tr><td>2.5D interposer</td><td>microbump to silicon interposer</td><td>very low, very fine pitch</td><td><a href="../interfaces/hbm4.html">HBM</a>, thousands of nets</td></tr>
-          <tr><td>Chiplets / UCIe</td><td>die-to-die, sub-millimetre reach</td><td>lowest</td><td>enormous parallel bandwidth</td></tr>
+          <tr><td>Chiplets / UCIe</td><td>die-to-die, up to 2 mm (advanced package) or 25 mm (standard package)</td><td>lowest</td><td>enormous parallel bandwidth</td></tr>
         </tbody>
       </table>
     </div>
@@ -200,7 +204,8 @@
       Once connections cost almost nothing electrically and can be counted in thousands, the efficient
       design is a very wide, comparatively slow, very short link — the opposite of the serial-link
       trend. UCIe die-to-die traffic runs over reaches measured in millimetres, where loss is
-      irrelevant and the constraints become power per bit and crosstalk density.
+      small on an advanced package, though not negligible over the 25 mm of a standard one, and the
+      main constraints become power per bit and crosstalk density.
     </p>
 
     <div class="note">
@@ -326,6 +331,16 @@
 
   <!-- share:foot:start --><div class="share share--foot" data-share data-share-url="https://sipi.work/topics/package-board/package-families.html" data-share-title="IC Package Types: Wirebond, Flip-Chip, FOWLP, Chiplets"><span class="share__label">Share</span><a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fpackage-families.html" target="_blank" rel="noopener">LinkedIn</a><a class="share__btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fpackage-families.html&amp;text=IC%20Package%20Types%3A%20Wirebond%2C%20Flip-Chip%2C%20FOWLP%2C%20Chiplets" target="_blank" rel="noopener">X</a><a class="share__btn" href="mailto:?subject=IC%20Package%20Types%3A%20Wirebond%2C%20Flip-Chip%2C%20FOWLP%2C%20Chiplets&amp;body=https%3A%2F%2Fsipi.work%2Ftopics%2Fpackage-board%2Fpackage-families.html" target="_blank" rel="noopener">Email</a><button class="share__btn" type="button" data-act="copy-link">Copy link</button><button class="share__btn" type="button" data-act="share-native" hidden>Share…</button></div><!-- share:foot:end -->
 
+<!-- sources:start -->
+    <section class="sources">
+      <h2 class="section-rule"><span>Sources</span></h2>
+      <ul class="sources__list">
+      <li><a href="https://www.uciexpress.org/_files/ugd/0c1418_b4744fe368c94e3e9c7eaa13ead632bf.pdf" target="_blank" rel="noopener">UCIe Consortium — overview deck, 2025, with the key metrics for UCIe 3.0</a> <span class="src__for">C-67</span></li>
+      <li><a href="https://www.ieee802.org/3/dj/public/23_11/benartsi_3dj_01_2311.pdf" target="_blank" rel="noopener">IEEE P802.3dj — package model contribution, November 2023</a> <span class="src__for">C-296</span></li>
+      </ul>
+      <p class="sources__note">Rows marked with a claim id are tracked in <a href="../../docs/claims.md">the claim ledger</a>, which records what each source can and cannot establish.</p>
+    </section>
+    <!-- sources:end -->
   <!-- pager:start -->
   <nav class="pager" aria-label="Previous and next topic">
     <a class="prev" href="../../topics/signal-integrity/receiver-and-clock.html"><span class="dir">Previous</span><span>CDR, Jitter Transfer and Jitter Tolerance (JTOL)</span></a>

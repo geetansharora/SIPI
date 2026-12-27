@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="../../css/base.css?v=1e3ae753">
-<link rel="stylesheet" href="../../css/components.css?v=85d4d7ad">
+<link rel="stylesheet" href="../../css/components.css?v=7b39e4f1">
   <!-- meta:start -->
   <link rel="canonical" href="https://sipi.work/topics/power-integrity/ir-drop-electromigration.html">
   <link rel="describedby" href="https://sipi.work/llms.txt" type="text/markdown">
@@ -68,29 +68,32 @@
   <!-- ───────────── the picture ───────────── -->
   <figure class="figure">
     <div class="figure__bar"><span>Current does not distribute evenly &#183; and DC drop comes off the top</span></div>
-    <div class="figure__body"><svg viewBox="0 20 640 210" role="img" aria-label="A ball grid seen from above, shaded by current density: the balls nearest the die hotspot carry several times their nominal share while the outer balls carry very little.">
+    <div class="figure__flow">
+<svg viewBox="24 22 252 196" style="--w:252;--k:1.15" role="img" aria-label="A ball grid seen from above, shaded by current density: the balls nearest the die hotspot carry several times their nominal share while the outer balls carry very little.">
   <rect class="edge" x="42" y="26" width="216" height="150" rx="3" fill="var(--surface-2)"/>
   <circle cx="60" cy="44" r="8" fill="var(--signal)" opacity=".35"/><circle cx="90" cy="44" r="8" fill="var(--signal)" opacity=".35"/><circle cx="120" cy="44" r="8" fill="var(--signal)" opacity=".35"/><circle cx="150" cy="44" r="8" fill="var(--signal)" opacity=".35"/><circle cx="180" cy="44" r="8" fill="var(--signal)" opacity=".35"/><circle cx="210" cy="44" r="8" fill="var(--signal)" opacity=".35"/><circle cx="240" cy="44" r="8" fill="var(--signal)" opacity=".35"/><circle cx="60" cy="72" r="8" fill="var(--signal)" opacity=".35"/><circle cx="90" cy="72" r="8" fill="var(--signal)" opacity=".35"/><circle cx="120" cy="72" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="150" cy="72" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="180" cy="72" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="210" cy="72" r="8" fill="var(--signal)" opacity=".35"/><circle cx="240" cy="72" r="8" fill="var(--signal)" opacity=".35"/><circle cx="60" cy="100" r="8" fill="var(--signal)" opacity=".35"/><circle cx="90" cy="100" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="120" cy="100" r="8" fill="var(--alarm)" opacity=".95"/><circle cx="150" cy="100" r="8" fill="var(--alarm)" opacity=".95"/><circle cx="180" cy="100" r="8" fill="var(--alarm)" opacity=".95"/><circle cx="210" cy="100" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="240" cy="100" r="8" fill="var(--signal)" opacity=".35"/><circle cx="60" cy="128" r="8" fill="var(--signal)" opacity=".35"/><circle cx="90" cy="128" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="120" cy="128" r="8" fill="var(--alarm)" opacity=".95"/><circle cx="150" cy="128" r="8" fill="var(--alarm)" opacity=".95"/><circle cx="180" cy="128" r="8" fill="var(--alarm)" opacity=".95"/><circle cx="210" cy="128" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="240" cy="128" r="8" fill="var(--signal)" opacity=".35"/><circle cx="60" cy="156" r="8" fill="var(--signal)" opacity=".35"/><circle cx="90" cy="156" r="8" fill="var(--signal)" opacity=".35"/><circle cx="120" cy="156" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="150" cy="156" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="180" cy="156" r="8" fill="var(--reflect)" opacity=".7"/><circle cx="210" cy="156" r="8" fill="var(--signal)" opacity=".35"/><circle cx="240" cy="156" r="8" fill="var(--signal)" opacity=".35"/>
   <text class="lbl" x="150" y="194" text-anchor="middle">power balls, seen from above</text>
-  <g transform="translate(310,0)">
-    <text class="lbl-hi" x="0" y="40">Where the budget goes</text>
+  
+  <text class="lbl-bad" x="150" y="212" text-anchor="middle">the average is not the check &#8212; the map is</text>
+</svg>
+<svg viewBox="-2 26 306 160" style="--w:306;--k:1.15" role="img" aria-label="Where the DC drop budget goes: board planes, vias and balls, package, and the on-die power grid, which takes the largest share.">
+  <text class="lbl-hi" x="0" y="40">Where the budget goes</text>
     <rect x="0" y="52" width="300" height="18" rx="2" fill="var(--muted)" opacity=".30"/>
     <rect x="0" y="52" width="46" height="18" rx="2" fill="var(--signal)" opacity=".8"/>
-    <text class="lbl" x="306" y="64" text-anchor="end">board planes</text>
+    <text class="lbl" x="294" y="64" text-anchor="end">board planes</text>
     <rect x="0" y="76" width="300" height="18" rx="2" fill="var(--muted)" opacity=".30"/>
     <rect x="0" y="76" width="92" height="18" rx="2" fill="var(--signal)" opacity=".8"/>
-    <text class="lbl" x="306" y="88" text-anchor="end">vias and balls</text>
+    <text class="lbl" x="294" y="88" text-anchor="end">vias and balls</text>
     <rect x="0" y="100" width="300" height="18" rx="2" fill="var(--muted)" opacity=".30"/>
     <rect x="0" y="100" width="70" height="18" rx="2" fill="var(--signal)" opacity=".8"/>
-    <text class="lbl" x="306" y="112" text-anchor="end">package</text>
+    <text class="lbl" x="294" y="112" text-anchor="end">package</text>
     <rect x="0" y="124" width="300" height="18" rx="2" fill="var(--muted)" opacity=".30"/>
     <rect x="0" y="124" width="150" height="18" rx="2" fill="var(--alarm)" opacity=".8"/>
-    <text class="lbl-bad" x="306" y="136" text-anchor="end">on-die power grid</text>
+    <text class="lbl-bad" x="294" y="136" text-anchor="end">on-die power grid</text>
     <text class="lbl" x="0" y="164">37.5 mV of budget, and the DC drop takes a slice</text>
     <text class="lbl-bad" x="0" y="180">before any transient noise has happened at all</text>
-  </g>
-  <text class="lbl-bad" x="150" y="212" text-anchor="middle">the average is not the check &#8212; the map is</text>
-</svg></div>
+</svg>
+</div>
     <figcaption><b>IR drop can consume rail margin before any dynamic event occurs.</b> On a 0.75 V rail at 5% ripple the entire budget is 37.5 mV; if the DC path from the regulator's sense point to the transistor takes 20 mV, less remains for droop, resonances, and SSN. Current crowds toward balls on the lower-resistance path to a hotspot, so a rail can meet its average current-density limit while a smaller set of balls carries several times the average. The same density affects electromigration, which is a <em>lifetime</em> specification rather than an immediate functional measurement. Because lifetime depends exponentially on temperature, the relevant check includes the hot operating corner rather than nominal junction temperature alone.</figcaption>
   </figure>
 
